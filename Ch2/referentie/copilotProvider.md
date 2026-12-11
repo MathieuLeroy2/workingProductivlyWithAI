@@ -2,7 +2,7 @@
 
 Dit is de docentroute voor **VS Code Copilot Chat**. Je voegt het VIVES LLM-cluster één keer toe als aangepast model. Daarna kies je **Qwen 35B** in de gewone modelkiezer wanneer je een chat start.
 
-Gebruik dit als aanvulling op de korte agentdemo in [stap 3 van het leerpad](../leerpad.md#3-zoek-een-bestand-op-naam-en-een-regel-op-inhoud). De studenten hoeven dit niet zelf te doen; in Ch5 koppelen ze een eigen agent aan de editor.
+Gebruik dit als aanvulling op de korte agentdemo in [stap 3 van het leerpad](../leerpad.md#voor-de-docent). De studenten hoeven dit niet zelf te doen; in Ch5 koppelen ze een eigen agent aan de editor.
 
 ## Voor je begint
 

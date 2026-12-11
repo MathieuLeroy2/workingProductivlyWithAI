@@ -12,77 +12,82 @@
     ".obsidian/\n" +
     "*.tmp";
 
-  var COMMIT_EEN = "Eerste checkpoint van de oefenvault";
-  var COMMIT_TWEE = "Deadline van de derde taak in de samenvatting";
+  var PLANNINGSREGEL = "- **Planning.** De derde taak heeft geen opgegeven deadline.";
+  var AGENDARIJ = "| Vrijdag 11 december 2026 | 16.00–17.00 uur | Definitieve presentatie | B204 |";
 
-  var PLANNINGSREGEL =
-    "- **Planning.** De derde taak heeft geen opgegeven deadline.";
+  var VERSLAG =
+    "Opruiming klaar. Ik heb vier verbeteringen gedaan:\n" +
+    "1. voorbereiding/labo2.md: kapotte bronlink hersteld.\n" +
+    "2. voorbereiding/labo2.md: herinnering voor het labojournaal toegevoegd.\n" +
+    "3. agenda.md: labo 2 ingepland.\n" +
+    "4. lesnotities.md: het einduur van het overleg verduidelijkt.";
 
-  var AGENDARIJ =
-    "| Vrijdag 11 december 2026 | 16.00–17.00 uur | Definitieve presentatie | B204 |";
+  var DIFF_OPRUIMING =
+    " M agenda.md\n" +
+    " D berichten/2026-12-09-groep.md\n" +
+    " M lesnotities.md\n" +
+    " M voorbereiding/labo2.md\n" +
+    "\n" +
+    "agenda.md\n" +
+    "+| Dinsdag 15 december 2026 | 8.30–11.30 uur | Labo 2 sensorproject | E1.07 |\n" +
+    "\n" +
+    "berichten/2026-12-09-groep.md (deleted)\n" +
+    "-Wie zet zijn schakelschema al in de gedeelde map? ... Ik denk dat labo 2 nog altijd in E1.07 is.\n" +
+    "\n" +
+    "lesnotities.md\n" +
+    "-Het feedbackoverleg vindt plaats op woensdag 9 december 2026 van 14.00 tot 14.30 uur in lokaal B204.\n" +
+    "+Het feedbackoverleg vindt plaats op woensdag 9 december 2026 van 14.00 tot 15.00 uur in lokaal B204.\n" +
+    "\n" +
+    "voorbereiding/labo2.md\n" +
+    "-- Labo 2: ... lokaal E2.12. [Bron](../berichten/2026-12-10-docnet.md)\n" +
+    "+- Labo 2: ... lokaal E2.12. [Bron](../berichten/2026-12-10-docent.md)\n" +
+    "+- Neem je labojournaal mee naar labo 2. [Bron](../berichten/2026-12-07-docent.md)";
 
-  var COMMANDO_EERST =
-    "git init\n" +
-    "git config --local user.name 'Noor Voorbeeld'\n" +
-    "git config --local user.email 'noor@example.invalid'\n" +
-    "git status";
+  var BERICHTEN = [
+    ["2026-12-07-docent.md", "Labo 2 van het sensorproject is op dinsdag 15 december 2026 van 8.30 tot 11.30 uur in lokaal E1.07. Neem je labojournaal mee."],
+    ["2026-12-08-secretariaat.md", "Het gastcollege over industriële sensoren op donderdag 17 december 2026 om 13.30 uur vindt plaats in auditorium A."],
+    ["2026-12-09-groep.md", "Wie zet zijn schakelschema al in de gedeelde map? Graag vóór maandagavond, dan kan ik ernaar kijken. Ik denk dat labo 2 nog altijd in E1.07 is."],
+    ["2026-12-10-docent.md", "Update: labo 2 verhuist wegens onderhoud naar lokaal E2.12. Dag en uur blijven hetzelfde."]
+  ];
 
-  var COMMANDO_STAGING =
-    "git add .\n" +
-    "git status";
+  function opdracht(items) {
+    return '<div class="block note"><h3>Opdracht</h3><ol>' +
+      items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ol></div>";
+  }
+  function uitleg(title, html) {
+    return '<div class="block learn"><h3>' + title + "</h3>" + html + "</div>";
+  }
+  function hulp(title, html) {
+    return '<details class="solution"><summary>' + title + "</summary>" + html + "</details>";
+  }
+  function editors(vs, zed) {
+    return "<ul><li><strong>VS Code:</strong> " + vs + "</li><li><strong>Zed:</strong> " + zed + "</li></ul>";
+  }
+  function tabel(rows) {
+    return '<div class="table-wrap"><table>' + rows.map(function (r, i) {
+      var tag = i === 0 ? "th" : "td";
+      return "<tr>" + r.map(function (c) { return "<" + tag + ">" + c + "</" + tag + ">"; }).join("") + "</tr>";
+    }).join("") + "</table></div>";
+  }
 
-  var COMMANDO_COMMIT =
-    "git commit -m '" + COMMIT_EEN + "'\n" +
-    "git status";
-
-  var COMMANDO_LOG =
-    "git log --oneline\n" +
-    "git log";
-
-  var COMMANDO_HERVAT =
-    "git status\n" +
-    "git log --oneline";
-
-  var COMMANDO_RESTORE =
-    "git restore agenda.md\n" +
-    "git status --short";
-
-  var COMMANDO_RESTORE_BEWIJS =
-    "git diff -- agenda.md\n" +
-    "git diff --stat";
-
-  var COMMANDO_RESTORE_STAGED =
-    "git restore --staged agenda.md\n" +
-    "git restore agenda.md";
-
-  var COMMANDO_RESTORE_OUD =
-    "git checkout HEAD -- agenda.md";
-
-  var COMMANDO_IGNORE =
-    "git status --short\n" +
-    "git status --ignored --short";
-
-  var COMMANDO_TWEEDE_COMMIT =
-    "git add samenvatting.md\n" +
-    "git status\n" +
-    "git diff --staged\n" +
-    "git commit -m '" + COMMIT_TWEE + "'\n" +
-    "git log --oneline\n" +
-    "git status";
-
-  var COMMANDO_REMOTE =
-    "git remote add origin 'https://github.com/<oefenaccount>/miniVaultOefening.git'\n" +
-    "git remote -v\n" +
-    "git push -u origin main";
-
-  var COMMANDO_PULL_CLONE =
-    "git pull --ff-only\n" +
-    "git clone 'https://github.com/<oefenaccount>/miniVaultOefening.git' ../miniVaultOefeningKopie";
-
-  var COMMANDO_EINDE =
-    "git log --oneline\n" +
-    "git status\n" +
-    "git diff";
+  var SVG_ROADMAP = `
+<svg viewBox="0 0 760 190" role="img" aria-labelledby="rmTitle rmDesc">
+  <title id="rmTitle">Route van het leerpad in twee weken</title>
+  <desc id="rmDesc">Week 4 omvat stap 1 tot 4: Git controleren, repository maken, ruis negeren en het eerste checkpoint. Week 5 omvat stap 5 tot 8: wijzigingen aanbrengen, diff lezen, terugzetten en vastleggen, en daarna de uitdaging.</desc>
+  <defs><marker id="rmArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0f766e"/></marker></defs>
+  <rect x="20" y="30" width="330" height="130" rx="12" fill="#ffffff" stroke="#d3dee3"/>
+  <text x="185" y="60" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">Week 4</text>
+  <text x="185" y="86" text-anchor="middle" font-size="13" fill="#4a5c66">Stap 1–4</text>
+  <text x="185" y="112" text-anchor="middle" font-size="13" fill="#14232b">Repository en .gitignore</text>
+  <text x="185" y="132" text-anchor="middle" font-size="13" fill="#14232b">Eerste checkpoint</text>
+  <rect x="410" y="30" width="330" height="130" rx="12" fill="#ffffff" stroke="#d3dee3"/>
+  <text x="575" y="60" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">Week 5</text>
+  <text x="575" y="86" text-anchor="middle" font-size="13" fill="#4a5c66">Stap 5–8 en de uitdaging</text>
+  <text x="575" y="112" text-anchor="middle" font-size="13" fill="#14232b">Diff lezen, gericht terugzetten</text>
+  <text x="575" y="132" text-anchor="middle" font-size="13" fill="#14232b">Uitdaging: de opruimactie</text>
+  <line x1="350" y1="95" x2="408" y2="95" stroke="#0f766e" stroke-width="2" marker-end="url(#rmArrow)"/>
+  <text x="380" y="180" text-anchor="middle" font-size="13" fill="#4a5c66">Alles lokaal, in de terminal van VS Code of Zed.</text>
+</svg>`;
 
   var SVG_DRIE_LAGEN = `
 <svg viewBox="0 0 760 230" role="img" aria-labelledby="dlTitle dlDesc">
@@ -149,822 +154,363 @@
   <text x="680" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#14232b">commit</text>
 </svg>`;
 
-  var SVG_REMOTE = `
-<svg viewBox="0 0 760 260" role="img" aria-labelledby="rmTitle rmDesc">
-  <title id="rmTitle">Remote, branch en pull request</title>
-  <desc id="rmDesc">De lokale repository stuurt met push naar de remote. Op de branch verduidelijkVersieafspraak staat één wijziging. Een pull request stelt voor die wijziging in main op te nemen.</desc>
-  <defs><marker id="rmArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0f766e"/></marker></defs>
-  <rect x="20" y="90" width="180" height="70" rx="10" fill="#ffffff" stroke="#d3dee3"/>
-  <text x="110" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#14232b">Lokale repo</text>
-  <text x="110" y="140" text-anchor="middle" font-size="12" fill="#4a5c66">miniVaultOefening</text>
-  <line x1="200" y1="125" x2="270" y2="125" stroke="#0f766e" stroke-width="2" marker-end="url(#rmArrow)"/>
-  <text x="235" y="113" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">push</text>
-  <rect x="280" y="80" width="200" height="90" rx="10" fill="#e3f4f1" stroke="#0f766e" stroke-width="2"/>
-  <text x="380" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="#0b5a54">Remote · origin</text>
-  <text x="380" y="130" text-anchor="middle" font-size="12" fill="#4a5c66">GitHub-oefenrepo</text>
-  <text x="380" y="150" text-anchor="middle" font-size="12" fill="#4a5c66">alleen fictieve gegevens</text>
-  <line x1="480" y1="110" x2="550" y2="70" stroke="#0f766e" stroke-width="2" marker-end="url(#rmArrow)"/>
-  <line x1="480" y1="140" x2="550" y2="180" stroke="#0f766e" stroke-width="2" marker-end="url(#rmArrow)"/>
-  <rect x="560" y="40" width="180" height="60" rx="10" fill="#ffffff" stroke="#0f766e"/>
-  <text x="650" y="65" text-anchor="middle" font-size="13" font-weight="700" fill="#0b5a54">main</text>
-  <text x="650" y="85" text-anchor="middle" font-size="12" fill="#4a5c66">base van de PR</text>
-  <rect x="560" y="150" width="180" height="60" rx="10" fill="#ffffff" stroke="#0f766e"/>
-  <text x="650" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="#0b5a54">verduidelijkVersieafspraak</text>
-  <text x="650" y="195" text-anchor="middle" font-size="12" fill="#4a5c66">compare van de PR</text>
-  <text x="380" y="235" text-anchor="middle" font-size="13" fill="#4a5c66">De pull request toont de diff in Files changed; een merge neemt de wijziging op in main.</text>
-</svg>`;
-
   window.COURSE = {
     id: "ch3",
     kicker: "Hoofdstuk 3 · Elektronica-ICT",
     title: "Basis Git",
-    mission: "Leg de oefenvault vast als Git-checkpoint en herstel één ongewenste wijziging zonder de rest te raken.",
+    mission: "Zet je vault onder Git en kijk in vijftien minuten na wat een agent er écht in veranderde.",
     objectives: [
-      "Maak een eerste commit.",
-      "Lees een diff.",
-      "Herstel alleen het juiste bestand."
+      "Maak een checkpoint van je vault.",
+      "Lees in een diff wat er veranderde.",
+      "Zet alleen de foute wijzigingen terug."
     ],
     intro: {
       eyebrow: "Hoofdstuk 3 · Elektronica-ICT · eerste jaar",
       title: "Basis Git",
       lead:
-        "In Ch2 opende je <code>miniVaultOefening</code> in VS Code of Zed. Je zocht een passage en maakte een voorbereiding met een archiefkopie. Nu wil je precies kunnen vergelijken wat er in een bestand verandert.",
+        "Je past een notitie aan en een uur later weet je niet meer wat je precies veranderde. Of een AI-agent «ruimt je map op» en zegt dat alles beter is. Klopt dat?",
       body:
-        "<p>In dit hoofdstuk leg je vast welke toestand je wilt bewaren. Je maakt een <strong>checkpoint</strong>, bekijkt wat er sindsdien veranderde en herstelt één bestand zonder je andere werk te verliezen. Dat gebeurt volledig lokaal. De docent toont daarna hoe je met een remote, een branch en een pull request een wijziging kunt delen en laten nakijken. Een GitHub-account is voor de kernopdracht niet nodig.</p>" +
-        '<div class="block note"><h3>Wat heb je hieraan?</h3>' +
-        "<p>Je hebt een notitie aangepast, maar je weet niet meer wat je precies veranderde. Een medestudent vraagt je vorige versie terug, of je hebt per ongeluk een alinea overschreven die je nodig had. Je probeert het uit je hoofd te reconstrueren, maar je weet niet meer welke versie de juiste was. Zonder geschiedenis begin je van nul.</p>" +
-        "<p>In dit hoofdstuk leer je een checkpoint maken: een moment waarop je werk vastligt en waar je altijd naar terug kunt. Je leert een diff lezen, zodat je ziet wat er sindsdien veranderde, en je herstelt één fout zonder je andere werk te verliezen. Zo wordt je werk een reeks veilige tussenstanden in plaats van één map waarin je maar moet hopen dat niets stuk is.</p>" +
-        "</div>" +
+        "<p>Zonder geschiedenis kun je het niet nagaan en niets terugzetten. In dit hoofdstuk zet je je vault onder <strong>Git</strong>: je maakt een checkpoint, ziet precies wat er sindsdien veranderde en zet alleen terug wat fout is.</p>" +
+        '<div class="block note"><h3>Wat je aan het eind kunt</h3>' +
+        "<p>In vijftien minuten de opruimactie van een agent nakijken, de drie foute wijzigingen terugzetten en de goede bewaren. Dat heb je vanaf Ch5 nodig, wanneer een agent echt in je bestanden werkt.</p></div>" +
         '<div class="block learn"><h3>Zo werkt dit pakket</h3><ul>' +
-        "<li>Je doorloopt <strong>vijftien stappen</strong> in twee weken. Elke stap heeft een controlepunt.</li>" +
-        "<li><strong>Volgende</strong> wordt actief zodra je het controlepunt van de stap hebt afgerond.</li>" +
-        "<li>Je kunt eerdere stappen altijd opnieuw openen. Je voortgang wordt bewaard, ook als je tussentijds stopt.</li>" +
-        "<li>Je verdient <strong>XP en badges</strong> per afgeronde stap. Je hebt <strong>geen GitHub-account nodig</strong> voor de kernopdracht.</li>" +
+        "<li><strong>Acht stappen</strong> over twee weken en een <strong>uitdaging</strong> als eindcontrole.</li>" +
+        "<li>Je werkt in de terminal van VS Code of Zed, in <code>miniVaultOefening</code> uit Ch2. Je hebt <strong>geen GitHub-account</strong> nodig.</li>" +
+        "<li>Je voortgang wordt bewaard, ook als je tussentijds stopt.</li>" +
         "</ul></div>" +
-        fig(SVG_DRIE_LAGEN, "De werkmap, de staging en de geschiedenis. Met git add en git commit ga je vooruit; met git restore haal je een bestand terug.") +
-        "<h2>Je oefenvault</h2>" +
-        "<p>Je werkt verder in <code>miniVaultOefening</code> uit Ch2. Heb je die map niet meer, download dan de oefenvault hieronder. Ze bevat de vijf bestanden uit Ch1 en de twee bestanden uit Ch2.</p>" +
+        fig(SVG_ROADMAP, "Week 4: een checkpoint maken. Week 5: bekijken, terugzetten en de uitdaging.") +
+        "<p>Heb je <code>miniVaultOefening</code> niet meer? Download de map zoals ze er na Ch2 uitziet en pak ze uit in een map waar je mag schrijven.</p>" +
         '<p><a class="btn-download" href="downloads/miniVaultOefening.zip" download>⬇ Download miniVaultOefening.zip</a></p>' +
-        '<p class="field-help">Pak de zip uit naar een werkmap waarin je mag schrijven. De map heet daarna <code>miniVaultOefening</code>.</p>' +
         '<div class="block note"><h3>Wat blijft waar?</h3>' +
         "<p>Wat je in dit pakket typt, blijft op je eigen toestel. Naar het LMS gaan alleen je voortgang, je behaalde controlepunten en je voltooiing. Er is geen score.</p></div>" +
         '<details class="solution"><summary>Tijdsindeling voor de live lessen</summary>' +
-        '<div class="table-wrap"><table>' +
-        "<tr><th>Verstreken tijd</th><th>Week 4</th><th>Week 5</th></tr>" +
-        "<tr><td>0–40 min</td><td>Hervatten en stap 1 · Git controleren</td><td>Hervatten en stap 7 · Status en geschiedenis</td></tr>" +
-        "<tr><td>40–90 min</td><td>Stap 2 · Repository initialiseren</td><td>Stap 8–9 · Twee wijzigingen aanbrengen</td></tr>" +
-        "<tr><td>90–120 min</td><td>Stap 3 · .gitignore toevoegen</td><td>Stap 10 · Diff lezen</td></tr>" +
-        "<tr><td>120–135 min</td><td>Pauze</td><td>Pauze</td></tr>" +
-        "<tr><td>135–180 min</td><td>Stap 4–5 · Staging en eerste commit</td><td>Stap 11–12 · Herstellen en ignore controleren</td></tr>" +
-        "<tr><td>180–215 min</td><td>Stap 6 · Geschiedenis lezen</td><td>Stap 13 · Staging controleren en committen</td></tr>" +
-        "<tr><td>215–235 min</td><td>Werkmap, staging en commit toelichten</td><td>Stap 14 · Remote, branch en PR demonstreren</td></tr>" +
-        "<tr><td>235–240 min</td><td>Hervatpunt controleren</td><td>Stap 15 · Lokale eindcontrole</td></tr>" +
-        "</table></div></details>"
+        tabel([
+          ["Verstreken tijd", "Week 4", "Week 5"],
+          ["0–40 min", "Stap 1 · Terminal en Git", "Stap 5 · Twee wijzigingen"],
+          ["40–90 min", "Stap 2 · Repository maken", "Stap 6 · Diff lezen"],
+          ["90–120 min", "Stap 3 · .gitignore en oefen.tmp", "Stap 7 · Alleen agenda.md terugzetten"],
+          ["120–135 min", "Pauze", "Pauze"],
+          ["135–190 min", "Stap 4 · Staging en eerste commit", "Stap 8 · Verbetering vastleggen"],
+          ["190–240 min", "Stap 4 · Drie lagen en git log", "Uitdaging, nabespreking en docentdemo"]
+        ]) + "</details>"
     },
     steps: [
       {
-        title: "Controleer je beginsituatie",
-        learn:
-          "De <strong>geïntegreerde terminal</strong> is het venster in je editor waarin je opdrachten typt. Op Windows gebruik je PowerShell; op macOS of Linux volstaat de standaardshell, bijvoorbeeld Zsh of Bash. De Git-opdrachten werken in beide routes.",
+        title: "Open de terminal en controleer Git",
+        learn: "Je typt alle Git-opdrachten in de terminal van je editor, in de hoofdmap van je vault.",
         do:
-          "<ol>" +
-          "<li>Open de hoofdmap <code>miniVaultOefening</code> in VS Code of Zed, zoals in Ch2. In VS Code kies je <strong>Terminal → New Terminal</strong>. In Zed open je het opdrachtpalet met <strong>Ctrl+Shift+P</strong> of <strong>Cmd+Shift+P</strong> en kies je <code>workspace: new terminal</code>.</li>" +
-          "<li>Controleer de huidige map en de Git-versie. De paduitvoer moet eindigen op <code>Vault Ch2</code> gevolgd door <code>miniVaultOefening</code>. Staat de terminal elders, open dan een nieuwe terminal bij de juiste projectmap.</li>" +
-          "</ol>" +
-          "<p>Typ alleen de regels in de codeblokken en druk na elke regel op Enter.</p>" +
-          "<p><strong>Windows PowerShell</strong></p>" +
-          cb("Get-Location\ngit --version") +
-          "<p><strong>macOS en Linux</strong></p>" +
-          cb("pwd\ngit --version") +
-          '<div class="block warn"><h3>Gaat er iets mis?</h3><p>Als <code>git</code> niet wordt herkend, installeer Git voor je platform of gebruik de door de opleiding voorziene installatie. Heropen daarna de editor zodat de terminal het commando kan vinden. <a href="https://git-scm.com/downloads" target="_blank" rel="noopener">Git · Downloads</a></p></div>' +
-          "<p>Je krijgt iets als <code>git version 2.43.0</code>. De versie mag afwijken. Eén commando uit dit hoofdstuk, <code>git restore</code>, bestaat pas vanaf <strong>Git 2.23</strong>. Is jouw versie ouder, gebruik dan de variant die bij stap 11 staat.</p>" +
-          '<p class="field-help">Officiële naslag: <a href="https://code.visualstudio.com/docs/terminal/getting-started" target="_blank" rel="noopener">VS Code · Terminal</a> · <a href="https://zed.dev/docs/terminal#opening-terminals" target="_blank" rel="noopener">Zed · Terminal</a>.</p>',
-        success:
-          "Je werkmap is <code>miniVaultOefening</code>, <code>git --version</code> geeft een versienummer en je ziet daar <code>lesnotities.md</code> en <code>To-do.md</code>.",
+          opdracht([
+            "Open <code>miniVaultOefening</code> in je editor via <strong>File → Open Recent</strong>.",
+            "Open een terminal:" + editors("<strong>Terminal → New Terminal</strong>.", "<strong>Ctrl+Shift+P</strong> (macOS: <strong>Cmd+Shift+P</strong>) en kies <code>workspace: new terminal</code>."),
+            "Typ <code>pwd</code> (macOS, Linux) of <code>Get-Location</code> (Windows PowerShell) en druk op <strong>Enter</strong>.",
+            "Typ <code>git --version</code> en druk op <strong>Enter</strong>."
+          ]) +
+          uitleg("Zo typ je opdrachten", '<p>Typ alleen de regels uit de codeblokken, één per keer, telkens gevolgd door <strong>Enter</strong>. Ze zijn gelijk in PowerShell, Zsh en Bash. <a href="https://git-scm.com/downloads" target="_blank" rel="noopener">Git · Downloads</a></p>') +
+          hulp("Hulp bij deze stap",
+            "<ul><li><strong><code>git</code> wordt niet herkend:</strong> installeer Git of gebruik de installatie van de opleiding. Sluit daarna de editor en open hem opnieuw.</li>" +
+            "<li><strong>Versie ouder dan 2.23:</strong> <code>git restore</code> bestaat nog niet. Gebruik in stap 7 <code>git checkout HEAD -- agenda.md</code>.</li>" +
+            "<li><strong>Je hebt <code>miniVaultOefening</code> niet meer:</strong> gebruik de download op de startpagina.</li></ul>"),
+        success: "Het pad eindigt op <code>miniVaultOefening</code> en je ziet een versienummer, zoals <code>git version 2.43.0</code>.",
         xp: 10,
-        badge: { id: "ch3-beginsituatie", label: "Beginsituatie gecontroleerd", icon: "🧭" },
+        badge: { id: "ch3-start", label: "Gereedschap klaar", icon: "🧰" },
         items: [
-          {
-            type: "single",
-            q: "Welke map moet je in de terminal als werkmap zien?",
-            options: ["miniVaultOefening", "Vault Ch2", "De bovenliggende map"],
-            correct: 0,
-            ok: "Juist. De terminal start in de hoofdmap van de oefenvault.",
-            no: "Nog niet. Het pad moet eindigen op Vault Ch2 gevolgd door miniVaultOefening."
-          },
-          { type: "selfcheck", text: "Ik heb de geïntegreerde terminal geopend in de hoofdmap miniVaultOefening." },
-          {
-            type: "single",
-            q: "Vanaf welke Git-versie bestaat git restore?",
-            options: ["2.23", "1.8", "3.0"],
-            correct: 0,
-            ok: "Juist. Is je versie ouder, gebruik dan git checkout HEAD -- agenda.md.",
-            no: "Nog niet. git restore bestaat vanaf Git 2.23."
-          },
-          { type: "selfcheck", text: "git --version geeft een versienummer en ik zie lesnotities.md en To-do.md in de map." }
+          { type: "selfcheck", text: "Mijn terminal staat in miniVaultOefening en git --version geeft een versienummer." }
         ]
       },
       {
-        title: "Initialiseer de repository",
-        learn:
-          "Een <strong>repository</strong> is een map waarvan Git de geschiedenis bijhoudt. Je maakt er één van je oefenvault. Voer dit uit in de hoofdmap van <code>miniVaultOefening</code>, niet in een submap.",
+        title: "Maak van je vault een repository",
+        learn: "Een repository is een map waarvan Git de geschiedenis bijhoudt.",
         do:
-          cb(COMMANDO_EERST) +
-          "<p>Git maakt een verborgen map <code>.git</code>. Daarin bewaart het de geschiedenis en de instellingen van deze repository. De fictieve auteur geldt met <code>--local</code> alleen voor deze oefenvault.</p>" +
-          '<div class="block warn"><h3>Let op</h3><p>Wijzig of verwijder <code>.git</code> niet, want daarin staat je checkpoint. Maak ook geen tweede repository in een submap.</p></div>' +
-          "<p>De uitvoer van <code>git status</code> noemt een branch, bijvoorbeeld <code>main</code> of <code>master</code>. Beide namen zijn normaal; de standaard verschilt per Git-versie en per instelling. Gebruik verder de naam die jouw terminal toont. Alle bestanden staan onder <strong>Untracked files</strong>. Git ziet ze wel, maar houdt ze nog niet bij.</p>",
-        success:
-          "<code>git status</code> zegt dat er nog geen commits zijn en toont je Markdown-bestanden als untracked. Je ziet ook de mappen <code>voorbereiding</code> en <code>archief</code>.",
+          opdracht([
+            "Typ deze vier regels, één per keer:" +
+              cb("git init\ngit config --local user.name 'Noor Voorbeeld'\ngit config --local user.email 'noor@example.invalid'\ngit status"),
+            "Zoek in de uitvoer de kop <strong>Untracked files</strong>."
+          ]) +
+          uitleg("Wat gebeurde er?",
+            "<p><code>git init</code> maakt een verborgen map <code>.git</code>. Daar staan straks al je checkpoints in, dus wijzig of verwijder die map niet. De naam en het e-mailadres zijn fictief en gelden met <code>--local</code> alleen voor deze map.</p>" +
+            "<p><strong>Untracked</strong> betekent: Git ziet het bestand, maar houdt het nog niet bij. Je branch heet <code>main</code> of <code>master</code>; beide zijn normaal.</p>"),
+        success: "<code>git status</code> meldt <strong>No commits yet</strong> en toont onder <strong>Untracked files</strong> je bestanden en de mappen <code>archief/</code>, <code>berichten/</code> en <code>voorbereiding/</code>.",
         xp: 10,
-        badge: { id: "ch3-repo", label: "Repository gestart", icon: "🗂️" },
+        badge: { id: "ch3-init", label: "Repository gemaakt", icon: "🌱" },
         items: [
           {
             type: "single",
-            q: "Wat maakt git init van je map?",
-            options: ["Een repository waarvan Git de geschiedenis bijhoudt", "Een kopie op GitHub", "Een nieuwe map zonder bestanden"],
+            q: "Je ziet To-do.md onder Untracked files. Wat betekent dat?",
+            options: [
+              "Git ziet het bestand, maar houdt het nog niet bij.",
+              "Het bestand is beschadigd.",
+              "Het bestand zit al in een commit."
+            ],
             correct: 0,
-            ok: "Juist. Git begint de geschiedenis van deze map bij te houden.",
-            no: "Nog niet. git init maakt van de huidige map een repository."
-          },
-          {
-            type: "single",
-            q: "Waar bewaart Git de geschiedenis en de instellingen van deze repository?",
-            options: [".git", "README.md", "staging.md"],
-            correct: 0,
-            ok: "Juist. In de verborgen map .git.",
-            no: "Nog niet. Git gebruikt een verborgen map in de hoofdmap."
-          },
-          { type: "selfcheck", text: "Ik heb git init en de lokale user.name en user.email uitgevoerd in de hoofdmap." },
-          {
-            type: "single",
-            q: "Je branch heet master in plaats van main. Wat doe je?",
-            options: ["Ik gebruik de naam die git status toont.", "Ik hernoem de map.", "Ik verwijder .git en begin opnieuw."],
-            correct: 0,
-            ok: "Juist. Beide namen zijn normaal; gebruik wat je terminal toont.",
-            no: "Nog niet. De branchnaam verschilt per Git-versie en instelling."
+            ok: "Juist. Pas na git add en git commit houdt Git het bij.",
+            no: "Nog niet. Untracked betekent: gezien, maar nog niet gevolgd."
           }
         ]
       },
       {
-        title: "Houd lokale werkbestanden buiten Git",
-        learn:
-          "Obsidian maakt een map <code>.obsidian</code> met eigen instellingen. Tijdelijke bestanden met de extensie <code>.tmp</code> horen evenmin in je geschiedenis. Je legt die afspraak vast in een bestand met de naam <code>.gitignore</code>.",
+        title: "Houd ruis buiten Git",
+        learn: "In .gitignore zet je wat nooit in je geschiedenis mag komen.",
         do:
-          "<p>Maak in de hoofdmap van <code>miniVaultOefening</code> een tekstbestand <code>.gitignore</code> met deze inhoud:</p>" +
-          cb(GITIGNORE) +
-          "<p>Elke regel is een patroon. Een <code>#</code> begint een opmerking. Een schuine streep op het einde duidt een map aan. De ster <code>*</code> staat voor een willekeurig stuk tekst, dus <code>*.tmp</code> dekt elk bestand dat op <code>.tmp</code> eindigt. Git past deze regels toe op bestanden die het nog niet volgt.</p>" +
-          "<p>Toon daarna opnieuw de status.</p>" +
-          cb("git status") +
-          "<p><code>.gitignore</code> zelf verschijnt als untracked bestand. Dat is de bedoeling: je neemt de afspraak mee in je eerste commit. Een map <code>.obsidian</code> of een bestaand <code>.tmp</code>-bestand staat niet in de lijst.</p>",
-        success:
-          "Je ziet <code>.gitignore</code> in de lijst met untracked bestanden. Je ziet geen <code>.obsidian/</code> en geen enkel bestand op <code>.tmp</code>.",
+          opdracht([
+            "Maak in de hoofdmap van <code>miniVaultOefening</code> een bestand <code>.gitignore</code> (met de punt vooraan) met deze inhoud, en sla op:" + cb(GITIGNORE),
+            "Maak in de hoofdmap een leeg bestand <code>oefen.tmp</code>.",
+            "Typ:" + cb("git status --short")
+          ]) +
+          uitleg("Hoe lees je .gitignore?",
+            "<p>Eén patroon per regel. Een <code>/</code> op het einde betekent een map, <code>*</code> staat voor «eender welke tekst», en <code>#</code> begint een opmerking. Obsidian bewaart in <code>.obsidian/</code> zijn eigen instellingen; <code>.tmp</code>-bestanden zijn wegwerpbestanden.</p>" +
+            "<p><code>??</code> betekent untracked. Wil je zien wat Git bewust negeert, typ dan <code>git status --ignored --short</code>: daar staat <code>oefen.tmp</code> met <code>!!</code>.</p>") +
+          hulp("Hulp bij deze stap",
+            "<ul><li><strong><code>oefen.tmp</code> staat er toch:</strong> controleer of <code>.gitignore</code> echt zo heet en in de hoofdmap staat. Op Windows mag het niet <code>.gitignore.txt</code> heten.</li>" +
+            "<li><strong>Je ziet <code>.gitignore</code> niet in je bestandsbeheerder:</strong> bestanden met een punt vooraan zijn soms verborgen. Maak het in de editor.</li></ul>"),
+        success: "<code>.gitignore</code> staat in de lijst met <code>??</code> ervoor, en <code>oefen.tmp</code> staat er níét in.",
         xp: 10,
-        badge: { id: "ch3-ignore", label: "Ignore-afspraak", icon: "🚫" },
+        badge: { id: "ch3-ignore", label: "Ruis buiten", icon: "🧹" },
         items: [
           {
             type: "single",
-            q: "Welke regel negeert elk bestand dat op .tmp eindigt?",
-            options: ["*.tmp", ".obsidian/", "# *.tmp"],
+            q: "Een agent schrijft zijn log naar opruimverslag.tmp in je vault. Komt dat bestand in je volgende commit na git add . ?",
+            options: [
+              "Nee, *.tmp in .gitignore houdt het erbuiten.",
+              "Ja, git add . neemt alles mee.",
+              "Alleen als het bestand leeg is."
+            ],
             correct: 0,
-            ok: "Juist. De ster staat voor een willekeurig stuk tekst.",
-            no: "Nog niet. Een # begint een opmerking; je zoekt het patroon met een ster."
-          },
-          {
-            type: "single",
-            q: "Wat betekent een schuine streep op het einde, zoals .obsidian/?",
-            options: ["Een map", "Een opmerking", "Een verplicht bestand"],
-            correct: 0,
-            ok: "Juist. De schuine streep duidt een map aan.",
-            no: "Nog niet. Kijk naar de uitleg over de schuine streep."
-          },
-          { type: "selfcheck", text: "Ik heb .gitignore in de hoofdmap aangemaakt met de twee regels." },
-          {
-            type: "single",
-            q: "Staat .gitignore zelf in de lijst met untracked bestanden?",
-            options: ["Ja, je commit de afspraak mee.", "Nee, Git negeert het bestand zelf.", "Alleen als je het eerst commit."],
-            correct: 0,
-            ok: "Juist. .gitignore is zelf nog untracked tot je het commit.",
-            no: "Nog niet. De afspraak hoort zelf ook in de eerste commit."
+            ok: "Juist. Elk bestand dat op .tmp eindigt, wordt genegeerd.",
+            no: "Nog niet. Kijk naar de regel *.tmp: de ster staat voor eender welke tekst."
           }
         ]
       },
       {
-        title: "Zet bestanden klaar in de staging",
-        learn:
-          "Git kent drie lagen. De <strong>werkmap</strong> is de map zoals je ze in de editor ziet. De <strong>staging</strong> is de selectie die je voor de volgende commit klaarzet. Een <strong>commit</strong> is een vastgelegde toestand met een korte boodschap.",
+        title: "Leg je eerste checkpoint vast",
+        learn: "Een commit legt vast wat in de staging staat. Daar kun je altijd naar terug.",
         do:
-          '<div class="table-wrap"><table>' +
-          "<tr><th>Laag</th><th>Wat het is</th><th>Waarmee beheer je ze?</th></tr>" +
-          "<tr><td>Werkmap</td><td>De bestanden op schijf, met al je wijzigingen</td><td>Je editor of de terminal</td></tr>" +
-          "<tr><td>Staging</td><td>Wat in de volgende commit meegaat</td><td><code>git add</code></td></tr>" +
-          "<tr><td>Commit</td><td>Een bewaarde toestand in de geschiedenis</td><td><code>git commit</code></td></tr>" +
-          "</table></div>" +
-          "<p>Zet nu alles klaar wat Git mag volgen. De punt staat voor de huidige map.</p>" +
-          cb(COMMANDO_STAGING) +
-          "<p>De bestanden staan nu onder <strong>Changes to be committed</strong>. Git toont ook de bestanden in <code>voorbereiding</code> en <code>archief</code>. Wil je liever één bestand klaarzetten, noem het dan bij naam, bijvoorbeeld <code>git add samenvatting.md</code>.</p>",
-        success:
-          "Je ziet je Markdown-bestanden, <code>.gitignore</code> en de twee submappen onder «Changes to be committed». Er staat geen <code>.obsidian/</code> en geen <code>.tmp</code>-bestand tussen.",
+          opdracht([
+            "Zet alles klaar en kijk wat er klaarstaat:" + cb("git add .\ngit status"),
+            "Controleer dat onder <strong>Changes to be committed</strong> geen <code>.tmp</code>-bestand en geen <code>.obsidian/</code> staat.",
+            "Leg het checkpoint vast en bekijk de geschiedenis:" + cb("git commit -m 'Eerste checkpoint van de oefenvault'\ngit log --oneline")
+          ]) +
+          uitleg("Drie lagen",
+            fig(SVG_DRIE_LAGEN, "Met git add zet je klaar, met git commit leg je vast. Met git restore haal je een bestand terug.") +
+            "<p>De punt in <code>git add .</code> staat voor «alles in deze map». Je kunt ook één bestand klaarzetten: <code>git add samenvatting.md</code>. De code vooraan in <code>git log --oneline</code> is de <strong>hash</strong>, de unieke naam van je commit; die is bij iedereen anders.</p>" +
+            '<p class="field-help">Vergelijk je uitvoer met de <a href="downloads/verwachteUitvoer.md" download>verwachte uitvoer</a>. Je mag de terminal nu sluiten; volgende week begin je met stap 5.</p>'),
+        success: "<code>git log --oneline</code> toont één regel met jouw boodschap, en <code>git status</code> meldt <strong>nothing to commit, working tree clean</strong>.",
         xp: 10,
-        badge: { id: "ch3-staging", label: "Staging gevuld", icon: "📥" },
+        badge: { id: "ch3-commit", label: "Eerste checkpoint", icon: "📌" },
         items: [
           {
             type: "single",
-            q: "Waarmee zet je bestanden klaar in de staging?",
-            options: ["git add", "git commit", "git log"],
+            q: "Je wijzigt na git add nog een regel in agenda.md en commit meteen. Wat zit er in de commit?",
+            options: [
+              "De versie van agenda.md op het moment van git add.",
+              "De nieuwste versie, met je laatste regel.",
+              "Niets, de commit mislukt."
+            ],
             correct: 0,
-            ok: "Juist. git add vult de staging.",
-            no: "Nog niet. git commit legt vast wat al in de staging staat."
+            ok: "Juist. Een commit bevat wat in de staging staat. Typ opnieuw git add om de nieuwste versie mee te nemen.",
+            no: "Nog niet. De commit neemt de staging, niet wat er nu op schijf staat."
           },
-          {
-            type: "multi",
-            q: "Welke bestanden horen onder Changes to be committed?",
-            options: [".gitignore", "agenda.md", "voorbereiding/overlegVoorbereiding.md", "archief/overlegVoorbereidingWeek2.md", ".obsidian/app.json", "oefen.tmp"],
-            correct: [0, 1, 2, 3],
-            ok: "Juist. De gevolgde bestanden en mappen, zonder genegeerde bestanden.",
-            no: "Nog niet. .obsidian en .tmp zijn genegeerd en horen er niet bij."
-          },
-          { type: "selfcheck", text: "Ik heb git add . en git status uitgevoerd en zie de bestanden onder Changes to be committed." }
+          { type: "selfcheck", text: "git log --oneline toont mijn eerste commit en mijn werkmap is schoon." }
         ]
       },
       {
-        title: "Leg je eerste commit vast",
-        learn:
-          "Een commit krijgt een korte boodschap. Schrijf wat de toestand bevat, niet wat je van plan bent. Houd de boodschap kort en in de tegenwoordige tijd.",
+        title: "Breng twee wijzigingen aan",
+        learn: "Eén wijziging klopt, de andere is fout. Straks zet je alleen de foute terug.",
         do:
-          cb(COMMANDO_COMMIT) +
-          "<p>Git toont hoeveel bestanden en regels er in de commit zitten. Daarna meldt <code>git status</code> dat er niets meer te committen is: <strong>working tree clean</strong>. De staging is leeg en de werkmap komt overeen met de laatste commit.</p>",
-        success:
-          "De commit is gelukt en <code>git status</code> zegt «nothing to commit, working tree clean». Je kunt nu altijd naar deze toestand terug.",
+          opdracht([
+            "Open <code>miniVaultOefening</code> en een terminal zoals in stap 1, en typ <code>git status</code>. Je werkmap hoort schoon te zijn.",
+            "Open <code>samenvatting.md</code> en zet deze regel vóór de regel <code>[Lesnotities](lesnotities.md)</code>, met een lege regel ertussen. Sla op." + cb(PLANNINGSREGEL),
+            "Open <code>agenda.md</code> en zet deze rij onder de rij van het feedbackoverleg. Sla op." + cb(AGENDARIJ),
+            "Typ:" + cb("git status --short")
+          ]) +
+          uitleg("Welke is fout?",
+            "<p>De planningsregel klopt: de lesnotities geven voor de derde taak geen deadline. De agendarij is fout: de lesnotities noemen geen datum, uur of lokaal voor de presentatie. Het is de valkuil uit Ch1: B204 hoort bij het overleg, niet bij de presentatie.</p>" +
+            "<p><code> M</code> betekent: gewijzigd, maar nog niet klaargezet.</p>"),
+        success: "Je ziet twee regels: <code> M agenda.md</code> en <code> M samenvatting.md</code>.",
         xp: 10,
-        badge: { id: "ch3-eerste-commit", label: "Eerste checkpoint", icon: "💾" },
+        badge: { id: "ch3-wijzig", label: "Twee wijzigingen", icon: "✏️" },
         items: [
-          {
-            type: "single",
-            q: "Wat legt een commit vast?",
-            options: ["De toestand van de staging op dat moment", "Alle bestanden op schijf, ook genegeerde", "Alleen de bestandsnamen"],
-            correct: 0,
-            ok: "Juist. Een commit bevat wat in de staging staat.",
-            no: "Nog niet. Wat alleen in de werkmap staat, gaat niet mee."
-          },
-          {
-            type: "single",
-            q: "Wat meldt git status na een geslaagde commit?",
-            options: ["nothing to commit, working tree clean", "No commits yet", "Changes to be committed"],
-            correct: 0,
-            ok: "Juist. De staging is leeg en de werkmap is schoon.",
-            no: "Nog niet. Na de commit is er niets meer klaar te zetten."
-          },
-          { type: "selfcheck", text: "Mijn eerste commit is gelukt en git status meldt een schone werkmap." }
-        ]
-      },
-      {
-        title: "Bekijk de geschiedenis",
-        learn:
-          "De korte vorm van <code>git log</code> toont per commit een verkorte code en de boodschap. De volledige vorm toont ook de auteur, de datum en de volledige code. Die code is de <strong>hash</strong>: een unieke naam voor de commit. <code>HEAD</code> wijst naar de commit waarop je nu staat.",
-        do:
-          cb(COMMANDO_LOG) +
-          "<p>Vergelijk je uitvoer met het <a href=\"downloads/verwachteUitvoer.md\" download>voorbeeld van de verwachte uitvoer</a>; hashes en datums verschillen altijd.</p>" +
-          '<div class="block note"><h3>Hervatpunt voor volgende week</h3><p>Sluit de terminal gerust. Je repository blijft in <code>miniVaultOefening</code> staan. Volgende week begin je met stap 7.</p></div>',
-        success:
-          "Je ziet je eigen commit met de boodschap die je typte. Je kunt de hash en de branchnaam aanwijzen.",
-        xp: 10,
-        badge: { id: "ch3-geschiedenis", label: "Geschiedenis gelezen", icon: "📜" },
-        items: [
-          {
-            type: "single",
-            q: "Wat is een hash?",
-            options: ["Een unieke naam voor een commit", "De naam van je branch", "De map met instellingen"],
-            correct: 0,
-            ok: "Juist. Elke commit krijgt een unieke code.",
-            no: "Nog niet. De hash staat voor de commit, niet voor de branch."
-          },
-          {
-            type: "single",
-            q: "Waar wijst HEAD naar?",
-            options: ["De commit waarop je nu staat", "De remote", "De staging"],
-            correct: 0,
-            ok: "Juist. HEAD wijst naar je huidige commit.",
-            no: "Nog niet. HEAD volgt de commit waarop je nu staat."
-          },
-          { type: "selfcheck", text: "Ik zie mijn eigen commit en kan de hash en branchnaam aanwijzen." },
-          {
-            type: "number",
-            q: "Hoeveel commits toont git log --oneline na stap 5?",
-            answer: 1,
-            ok: "Juist. Je hebt één checkpoint gemaakt.",
-            no: "Nog niet. Tel de regels in git log --oneline."
-          }
-        ]
-      },
-      {
-        title: "Hervat en bekijk de beginsituatie",
-        learn:
-          "Je hervat in dezelfde map. Controleer eerst de werkmap en de geschiedenis voordat je iets wijzigt of herstelt.",
-        do:
-          "<p>Open de hoofdmap van <code>miniVaultOefening</code> in je editor en open een nieuwe geïntegreerde terminal zoals in stap 1. Controleer de werkmap met <code>Get-Location</code> in PowerShell of met <code>pwd</code> op macOS en Linux.</p>" +
-          cb(COMMANDO_HERVAT) +
-          '<div class="block warn"><h3>Let op</h3><p>Je werkmap hoort schoon te zijn en je ziet je eerste commit. Is de werkmap niet schoon, lees dan eerst welke bestanden gewijzigd zijn. Herstel niets voordat je weet wat er veranderd is.</p></div>',
-        success:
-          "<code>git status</code> meldt een schone werkmap en <code>git log --oneline</code> toont je checkpoint uit week 4.",
-        xp: 10,
-        badge: { id: "ch3-hervat", label: "Hervat", icon: "🔄" },
-        items: [
-          {
-            type: "single",
-            q: "Je werkmap is niet schoon bij het hervatten. Wat doe je eerst?",
-            options: ["Lezen welke bestanden gewijzigd zijn", "Meteen alles herstellen", "Een nieuwe repository maken"],
-            correct: 0,
-            ok: "Juist. Eerst begrijpen wat er veranderd is.",
-            no: "Nog niet. Herstel niets voordat je weet wat er veranderd is."
-          },
-          { type: "selfcheck", text: "git status meldt een schone werkmap en git log --oneline toont mijn checkpoint." },
-          {
-            type: "number",
-            q: "Hoeveel commits zie je bij het hervatten?",
-            answer: 1,
-            ok: "Juist. Je checkpoint uit week 4 staat er nog.",
-            no: "Nog niet. Tel de regels in git log --oneline."
-          }
-        ]
-      },
-      {
-        title: "Breng een gewenste wijziging aan",
-        learn:
-          "Je brengt een echte verbetering aan in <code>samenvatting.md</code>. De lesnotities geven voor de derde taak geen deadline.",
-        do:
-          "<p>Open <code>samenvatting.md</code> in je editor. Voeg vóór de bronlink deze regel toe, met een lege regel tussen de nieuwe regel en de bronlink:</p>" +
-          cb(PLANNINGSREGEL) +
-          "<p>Bewaar het bestand en bekijk de status.</p>" +
-          cb("git status --short") +
-          "<p>De korte vorm toont twee tekens per bestand. <code> M</code> betekent: gewijzigd in de werkmap, nog niet in de staging. Je ziet nu alleen <code>samenvatting.md</code>.</p>",
-        success:
-          "<code>git status --short</code> toont <code> M samenvatting.md</code>. De nieuwe regel staat in het bestand en de bronlink staat er nog onder.",
-        xp: 10,
-        badge: { id: "ch3-gewenst", label: "Gewenste wijziging", icon: "✏️" },
-        items: [
-          {
-            type: "single",
-            q: "Wat betekent ' M samenvatting.md'?",
-            options: ["Gewijzigd in de werkmap, nog niet gestaged", "Gestaged en gecommit", "Genegeerd"],
-            correct: 0,
-            ok: "Juist. De spatie voor de M betekent: nog niet in de staging.",
-            no: "Nog niet. Kijk naar de positie van de letters in de korte status."
-          },
-          { type: "selfcheck", text: "Ik heb de planningsregel met een lege regel voor de bronlink toegevoegd." },
-          {
-            type: "single",
-            q: "Waar komt de nieuwe regel in samenvatting.md?",
-            options: ["Vóór de bronlink, met een lege regel ertussen", "Helemaal bovenaan", "Na de bronlink"],
-            correct: 0,
-            ok: "Juist. Zo blijft de bronlink onderaan staan.",
-            no: "Nog niet. De opdracht zegt: vóór de bronlink, met een lege regel ertussen."
-          }
-        ]
-      },
-      {
-        title: "Breng een ongewenste wijziging aan",
-        learn:
-          "Deze rij lijkt bruikbaar, maar de lesnotities bevestigen die datum, tijd en plaats niet. Het is dezelfde fout als in Ch1: een bestaand lokaal B204 wordt aan een verzonnen afspraak gekoppeld.",
-        do:
-          "<p>Open <code>agenda.md</code>. Voeg in de tabel een tweede rij toe:</p>" +
-          cb(AGENDARIJ) +
-          "<p>Bewaar het bestand en bekijk opnieuw de status.</p>" +
-          cb("git status --short"),
-        success:
-          "Je ziet nu twee regels: <code> M agenda.md</code> en <code> M samenvatting.md</code>. Beide wijzigingen staan alleen in de werkmap. Er is nog niets gestaged of gecommit.",
-        xp: 10,
-        badge: { id: "ch3-ongewenst", label: "Ongewenste wijziging", icon: "⚠️" },
-        items: [
-          {
-            type: "single",
-            q: "Waarom is de presentatierij een ongewenste wijziging?",
-            options: ["De lesnotities bevestigen die datum, tijd en plaats niet.", "De rij staat in de verkeerde taal.", "De tabel heeft te veel kolommen."],
-            correct: 0,
-            ok: "Juist. B204 hoort bij het overleg, niet bij een verzonnen presentatie.",
-            no: "Nog niet. Vergelijk de rij met wat de lesnotities over de presentatie zeggen."
-          },
-          { type: "selfcheck", text: "Ik heb de presentatierij toegevoegd en zie nu twee gewijzigde bestanden." },
-          {
-            type: "multi",
-            q: "Welke twee bestanden zijn nu gewijzigd?",
-            options: ["agenda.md", "samenvatting.md", "lesnotities.md", "To-do.md"],
-            correct: [0, 1],
-            ok: "Juist. Alleen agenda.md en samenvatting.md zijn gewijzigd.",
-            no: "Nog niet. Kijk naar de twee regels in git status --short."
-          }
+          { type: "selfcheck", text: "git status --short toont M agenda.md en M samenvatting.md." }
         ]
       },
       {
         title: "Lees de diff",
-        learn:
-          "Een <strong>diff</strong> toont het verschil tussen twee toestanden. Zonder argumenten vergelijkt <code>git diff</code> je werkmap met de staging. Omdat je nog niets hebt gestaged, is dat het verschil met je laatste commit.",
+        learn: "Een diff toont precies wat er veranderde sinds je laatste commit.",
         do:
-          cb("git diff") +
-          "<p>Lees de uitvoer van boven naar beneden. De eerste regels noemen de bestandsnamen. Daarna volgen blokken met een regelnummer tussen <code>@@</code>. Regels met een minteken horen bij de oude toestand, regels met een plusteken bij de nieuwe.</p>" +
-          '<div class="table-wrap"><table>' +
-          "<tr><th>Teken</th><th>Betekenis</th></tr>" +
-          "<tr><td><code>--- a/agenda.md</code></td><td>De oude versie van het bestand</td></tr>" +
-          "<tr><td><code>+++ b/agenda.md</code></td><td>De nieuwe versie van het bestand</td></tr>" +
-          "<tr><td><code>@@ -3,6 +3,7 @@</code></td><td>Een blok vanaf regel 3; de nieuwe versie heeft één regel meer</td></tr>" +
-          "<tr><td><code>-</code> voor een regel</td><td>Deze regel verdwijnt of verandert</td></tr>" +
-          "<tr><td><code>+</code> voor een regel</td><td>Deze regel komt erbij</td></tr>" +
-          "</table></div>" +
-          fig(SVG_DIFF, "Lees eerst de bestandsnaam, dan het blok met regelnummers, dan de regels met min en plus.") +
-          "<p>In de diff zie je bij <code>agenda.md</code> één toegevoegde regel met de presentatie. Bij <code>samenvatting.md</code> zie je de toegevoegde planningsregel. Wil je alleen de omvang zien, gebruik dan <code>git diff --stat</code>.</p>" +
-          "<p>De volledige voorbeelduitvoer staat in <a href=\"downloads/verwachteUitvoer.md\" download>verwachteUitvoer.md</a>.</p>",
-        success:
-          "Je kunt in de diff de toegevoegde agendarij en de toegevoegde planningsregel apart aanwijzen. Je kunt zeggen welk bestand je wilt houden en welk je wilt herstellen.",
+          opdracht([
+            "Typ:" + cb("git diff"),
+            "Zoek de regel met <code>+</code> bij <code>agenda.md</code> en de regel met <code>+</code> bij <code>samenvatting.md</code>.",
+            "Beslis per bestand: houden of terugzetten."
+          ]) +
+          uitleg("Zo lees je een diff",
+            fig(SVG_DIFF, "Eerst de bestandsnaam, dan het blok met regelnummers, dan de regels met + en −.") +
+            tabel([
+              ["Wat je ziet", "Betekenis"],
+              ["<code>--- a/agenda.md</code> en <code>+++ b/agenda.md</code>", "De oude en de nieuwe versie"],
+              ["<code>@@ -3,6 +3,7 @@</code>", "Waar het blok staat: vanaf regel 3, nu één regel langer"],
+              ["Regel met <code>+</code>", "Komt erbij"],
+              ["Regel met <code>-</code>", "Verdwijnt of is veranderd"],
+              ["Regel zonder teken", "Context, onveranderd"]
+            ]) +
+            "<p>Een gewijzigde regel zie je als een <code>-</code>-regel direct gevolgd door een <code>+</code>-regel. Blijft de diff hangen met <code>:</code> onderaan? Druk op <strong>q</strong>.</p>"),
+        success: "Je kunt de foute agendarij en de goede planningsregel elk in de diff aanwijzen.",
         xp: 10,
-        badge: { id: "ch3-diff", label: "Diff gelezen", icon: "🔍" },
+        badge: { id: "ch3-diff", label: "Diff gelezen", icon: "🔎" },
         items: [
           {
             type: "single",
-            q: "Wat vergelijkt git diff zonder argumenten?",
-            options: ["De werkmap met de staging", "De staging met de laatste commit", "Twee commits"],
+            q: "In een diff zie je «-van 14.00 tot 14.30 uur» en direct daaronder «+van 14.00 tot 15.00 uur». Wat gebeurde er?",
+            options: [
+              "Eén regel is veranderd: het einduur werd 15.00 uur.",
+              "Er kwam een tweede afspraak bij.",
+              "De regel is verwijderd."
+            ],
             correct: 0,
-            ok: "Juist. Zonder staging is dat het verschil met je laatste commit.",
-            no: "Nog niet. git diff kijkt naar de werkmap tegenover de staging."
-          },
-          {
-            type: "single",
-            q: "Wat betekent een regel die met + begint?",
-            options: ["De regel komt erbij", "De regel verdwijnt", "De regel is context"],
-            correct: 0,
-            ok: "Juist. Een plus duidt een toegevoegde regel aan.",
-            no: "Nog niet. Een min duidt een verdwenen of gewijzigde regel aan."
-          },
-          {
-            type: "single",
-            q: "Wat betekent @@ -3,6 +3,7 @@?",
-            options: ["Het blok begint bij regel 3; de nieuwe versie heeft één regel meer", "Het bestand heeft 3 en 6 regels", "Er zijn 3 commits en 6 bestanden"],
-            correct: 0,
-            ok: "Juist. De oude versie telt 6 regels, de nieuwe 7.",
-            no: "Nog niet. Het eerste getal is het startregelnummer, daarna volgt het aantal regels."
-          },
-          { type: "selfcheck", text: "Ik kan de toegevoegde agendarij en de planningsregel apart aanwijzen." }
-        ]
-      },
-      {
-        title: "Herstel alleen agenda.md",
-        learn:
-          "<code>git restore</code> haalt de inhoud van één bestand terug uit de staging. Omdat je niets hebt gestaged, komt die inhoud overeen met je laatste commit. Noem alleen het bestand dat je wilt herstellen.",
-        do:
-          cb(COMMANDO_RESTORE) +
-          "<p>Nu staat er alleen nog <code> M samenvatting.md</code>. Open <code>agenda.md</code> en controleer dat de verzonnen rij weg is en het feedbackoverleg nog in de tabel staat. Open daarna <code>samenvatting.md</code> en controleer dat je planningsregel er nog is.</p>" +
-          cb(COMMANDO_RESTORE_BEWIJS) +
-          "<p>De eerste opdracht geeft geen uitvoer: <code>agenda.md</code> is terug op het checkpoint. De tweede toont alleen <code>samenvatting.md</code> als gewijzigd bestand.</p>" +
-          '<div class="block warn"><h3>Al gestaged?</h3><p>Heb je de ongewenste wijziging al gestaged, dan haalt <code>git restore agenda.md</code> ze niet weg. Maak ze dan eerst uit de staging los en herstel daarna:</p>' +
-          cb(COMMANDO_RESTORE_STAGED) +
-          "<p>Bestaat <code>git restore</code> niet in jouw versie, gebruik dan de oudere vorm. Die doet hetzelfde:</p>" +
-          cb(COMMANDO_RESTORE_OUD) +
-          "</div>" +
-          fig(SVG_HERSTEL, "Alleen agenda.md gaat terug naar het checkpoint. De gewenste wijziging in samenvatting.md blijft bewaard en gaat daarna in de staging."),
-        success:
-          "Alleen <code>samenvatting.md</code> is nog gewijzigd. <code>git diff -- agenda.md</code> geeft geen uitvoer en de verzonnen presentatierij is weg. Je gewenste wijziging is bewaard gebleven.",
-        xp: 10,
-        badge: { id: "ch3-herstel", label: "Gericht herstel", icon: "↩️" },
-        items: [
-          {
-            type: "single",
-            q: "Waar haalt git restore agenda.md de inhoud vandaan?",
-            options: ["Uit de staging; zonder staging uit de laatste commit", "Uit de remote", "Uit een back-upmap"],
-            correct: 0,
-            ok: "Juist. Zonder staging is dat je laatste commit.",
-            no: "Nog niet. git restore neemt de inhoud over uit de staging."
-          },
-          {
-            type: "single",
-            q: "Je hebt de wijziging al gestaged. Wat doe je eerst?",
-            options: ["git restore --staged agenda.md, daarna git restore agenda.md", "Alleen git restore agenda.md", "git commit"],
-            correct: 0,
-            ok: "Juist. Eerst uit de staging halen, daarna herstellen.",
-            no: "Nog niet. Een gestagede wijziging verdwijnt niet met één restore."
-          },
-          {
-            type: "single",
-            q: "Welke oudere vorm doet hetzelfde als git restore agenda.md?",
-            options: ["git checkout HEAD -- agenda.md", "git init agenda.md", "git log agenda.md"],
-            correct: 0,
-            ok: "Juist. Dat is de variant voor Git ouder dan 2.23.",
-            no: "Nog niet. Zoek de variant met HEAD en het bestand."
-          },
-          { type: "selfcheck", text: "Alleen samenvatting.md is nog gewijzigd en git diff -- agenda.md geeft geen uitvoer." }
-        ]
-      },
-      {
-        title: "Houd tijdelijke bestanden buiten je commit",
-        learn:
-          "Je controleert of je ignore-regel werkt. Een genegeerd bestand komt niet in de volgende commit.",
-        do:
-          "<p>Maak een tijdelijk bestand om te controleren of je ignore-regel werkt. Gebruik je editor of een van de onderstaande opdrachten.</p>" +
-          "<p><strong>Windows PowerShell</strong></p>" +
-          cb("New-Item -ItemType File -Path '.\\oefen.tmp'") +
-          "<p><strong>macOS en Linux</strong></p>" +
-          cb("touch './oefen.tmp'") +
-          "<p>Bekijk daarna de status, gewoon en met de genegeerde bestanden erbij.</p>" +
-          cb(COMMANDO_IGNORE) +
-          "<p><code>oefen.tmp</code> staat niet in de eerste lijst. In de tweede lijst verschijnt het met <code>!!</code>, net als <code>.obsidian/</code> als die map bestaat. Git negeert het bestand dus bij <code>git add .</code> en bij elke volgende commit. Je mag <code>oefen.tmp</code> laten staan of verwijderen; het komt in geen van beide gevallen in je geschiedenis.</p>" +
-          '<div class="block warn"><h3>Let op</h3><p><code>.gitignore</code> geldt alleen voor bestanden die Git nog niet volgt. Heb je een bestand eerder gecommit, dan blijft Git het volgen tot je het uit de index haalt.</p></div>',
-        success:
-          "<code>git status --short</code> toont alleen <code> M samenvatting.md</code>. <code>git status --ignored --short</code> toont <code>oefen.tmp</code> met <code>!!</code>. Je kunt uitleggen waarom een genegeerd bestand niet in de volgende commit komt.",
-        xp: 10,
-        badge: { id: "ch3-tijdelijk", label: "Tijdelijk bestand genegeerd", icon: "🧹" },
-        items: [
-          {
-            type: "single",
-            q: "Met welk teken toont git status --ignored --short een genegeerd bestand?",
-            options: ["!!", "??", " M"],
-            correct: 0,
-            ok: "Juist. !! betekent: genegeerd.",
-            no: "Nog niet. ?? is een nieuw bestand; !! is een genegeerd bestand."
-          },
-          {
-            type: "single",
-            q: "Komt oefen.tmp in je volgende commit?",
-            options: ["Nee, want het bestand is genegeerd.", "Ja, want git add . voegt alles toe.", "Alleen als je het bestand opent."],
-            correct: 0,
-            ok: "Juist. git add . slaat genegeerde bestanden over.",
-            no: "Nog niet. Een genegeerd bestand komt niet in de staging."
-          },
-          { type: "selfcheck", text: "git status --short toont alleen ' M samenvatting.md' en git status --ignored --short toont oefen.tmp met !!." },
-          {
-            type: "single",
-            q: "Geldt .gitignore voor een bestand dat je al eerder commit?",
-            options: ["Nee, het blijft gevolgd tot je het uit de index haalt.", "Ja, het wordt meteen genegeerd.", "Alleen na een nieuwe git init."],
-            correct: 0,
-            ok: "Juist. Een gevolgd bestand blijft gevolgd tot je het met git rm --cached uit de index haalt.",
-            no: "Nog niet. .gitignore geldt alleen voor bestanden die Git nog niet volgt."
+            ok: "Juist. Een min-regel gevolgd door een plus-regel is een gewijzigde regel. Dat ga je straks nog zien.",
+            no: "Nog niet. − is de oude versie, + de nieuwe. Samen: één veranderde regel."
           }
         ]
       },
       {
-        title: "Controleer de staging en leg de gewenste wijziging vast",
-        learn:
-          "Je wilt alleen de verbetering in <code>samenvatting.md</code> bewaren. Zet dat bestand klaar en bekijk wat er in de commit zal zitten.",
+        title: "Zet alleen agenda.md terug",
+        learn: "git restore zet één bestand terug naar je laatste checkpoint; de rest blijft zoals het is.",
         do:
-          cb(COMMANDO_TWEEDE_COMMIT) +
-          "<p><code>git diff --staged</code> vergelijkt de staging met de laatste commit. Dat is precies de inhoud die je nu vastlegt. Controleer dat er geen agendarij en geen <code>.tmp</code>-bestand tussen staat. Een commit legt vast wat je klaarzet; een verkeerd bestand erin kost extra werk om het weer te verwijderen. Daarom bekijk je de staging vóór je commit.</p>" +
-          "<p>Je ziet nu twee commits. De werkmap is opnieuw schoon.</p>",
-        success:
-          "<code>git log --oneline</code> toont twee commits, met je nieuwe commit bovenaan. <code>git status</code> meldt een schone werkmap. Je kunt aanwijzen welke wijziging in welke commit zit en waarom je vóór het committen de staging bekeek.",
+          opdracht([
+            "Typ:" + cb("git restore agenda.md\ngit status --short"),
+            "Open <code>agenda.md</code> en controleer dat de presentatierij weg is.",
+            "Open <code>samenvatting.md</code> en controleer dat je planningsregel er nog staat."
+          ]) +
+          uitleg("Gericht terugzetten",
+            fig(SVG_HERSTEL, "agenda.md gaat terug naar het checkpoint; samenvatting.md blijft en gaat straks in de staging.") +
+            "<p>Je kiest per bestand. Let op: een teruggezette wijziging die nooit gecommit werd, is echt weg.</p>") +
+          hulp("Hulp bij deze stap",
+            "<ul><li><strong><code>git restore</code> bestaat niet:</strong> typ <code>git checkout HEAD -- agenda.md</code>.</li>" +
+            "<li><strong>Je had <code>agenda.md</code> al klaargezet:</strong> typ eerst <code>git restore --staged agenda.md</code> en daarna <code>git restore agenda.md</code>.</li>" +
+            "<li><strong>Je zette ook <code>samenvatting.md</code> terug:</strong> voeg de planningsregel opnieuw toe. Je checkpoint is niet geraakt.</li></ul>"),
+        success: "<code>git status --short</code> toont alleen nog <code> M samenvatting.md</code>.",
         xp: 10,
-        badge: { id: "ch3-tweede-commit", label: "Tweede checkpoint", icon: "✅" },
+        badge: { id: "ch3-restore", label: "Gericht hersteld", icon: "↩️" },
         items: [
-          {
-            type: "single",
-            q: "Wat vergelijkt git diff --staged?",
-            options: ["De staging met de laatste commit", "De werkmap met de staging", "Twee remotes"],
-            correct: 0,
-            ok: "Juist. Dat is precies wat je nu vastlegt.",
-            no: "Nog niet. --staged kijkt naar de staging tegenover de laatste commit."
-          },
-          {
-            type: "multi",
-            q: "Wat mag er in deze commit zitten?",
-            options: ["De planningsregel in samenvatting.md", "De presentatierij in agenda.md", "oefen.tmp"],
-            correct: [0],
-            ok: "Juist. Alleen de gewenste verbetering in samenvatting.md.",
-            no: "Nog niet. De agendarij is hersteld en oefen.tmp is genegeerd."
-          },
-          { type: "selfcheck", text: "Ik heb de staging bekeken voor ik commit en daarna gecommit." },
+          { type: "selfcheck", text: "Alleen samenvatting.md is nog gewijzigd, en de presentatierij is weg uit agenda.md." }
+        ]
+      },
+      {
+        title: "Leg de verbetering vast",
+        learn: "Met git diff --staged zie je precies wat in je volgende commit gaat.",
+        do:
+          opdracht([
+            "Zet het goede bestand klaar en bekijk wat er in de commit komt:" + cb("git add samenvatting.md\ngit diff --staged"),
+            "Controleer dat je alleen de planningsregel ziet.",
+            "Leg vast:" + cb("git commit -m 'Deadline van de derde taak in de samenvatting'\ngit log --oneline")
+          ]) +
+          uitleg("Kijk vóór je commit",
+            "<p>Iets terughalen uit een commit is meer werk dan het niet klaarzetten. Schrijf in de boodschap wát er in de commit zit, kort en concreet.</p>"),
+        success: "<code>git log --oneline</code> toont twee commits, met je nieuwe bovenaan, en <code>git status</code> meldt een schone werkmap.",
+        xp: 10,
+        badge: { id: "ch3-tweede", label: "Tweede checkpoint", icon: "✅" },
+        items: [
           {
             type: "number",
-            q: "Hoeveel commits toont git log --oneline nu?",
+            q: "Hoeveel regels toont git log --oneline nu?",
             answer: 2,
-            ok: "Juist. Je eerste checkpoint en je tweede commit.",
-            no: "Nog niet. Tel de regels in git log --oneline."
-          }
-        ]
-      },
-      {
-        title: "Bekijk de docentdemo over een remote, branch en pull request",
-        learn:
-          "Een <strong>remote</strong> is een gekoppelde repository op een andere locatie, bijvoorbeeld bij GitHub. <code>origin</code> is de gebruikelijke naam voor die koppeling. Je bepaalt zelf wanneer je lokale commits ernaartoe stuurt of commits ophaalt.",
-        do:
-          '<div class="table-wrap"><table>' +
-          "<tr><th>Begrip</th><th>Wat het doet</th></tr>" +
-          "<tr><td>Remote</td><td>Een gekoppelde repository op een andere locatie</td></tr>" +
-          "<tr><td><code>origin</code></td><td>De standaardnaam voor die remote</td></tr>" +
-          "<tr><td><code>push</code></td><td>Je lokale commits naar de remote sturen</td></tr>" +
-          "<tr><td><code>pull</code></td><td>Nieuwe commits van de remote ophalen en samenvoegen</td></tr>" +
-          "<tr><td><code>clone</code></td><td>Een volledige kopie van een remote lokaal aanmaken</td></tr>" +
-          "</table></div>" +
-          "<p>De docent gebruikt een aparte oefenkopie en een vooraf klaargezette GitHub-repository met uitsluitend fictieve gegevens. Kijk mee of lees het <a href=\"downloads/naslagGit.md\" download>voorbeeld in de naslag</a>. Je hoeft zelf geen account of remote in te stellen.</p>" +
-          cb(COMMANDO_REMOTE) +
-          "<p>De docent vervangt <code>&lt;oefenaccount&gt;</code> door het eigen oefenaccount en gebruikt de werkelijke naam van de hoofdbranch als die afwijkt van <code>main</code>. Zo staan de lokale oefencommits ook op GitHub.</p>" +
-          "<p>Een <strong>branch</strong> is een aparte lijn van commits. Een <strong>pull request</strong> (PR) is op GitHub een voorstel om de wijzigingen uit een branch in een andere branch op te nemen. In de PR zie je de diff en kun je bespreken wat er verandert.</p>" +
-          "<ol>" +
-          "<li>De docent opent op GitHub de branchkiezer bij <code>main</code> en maakt de branch <code>verduidelijkVersieafspraak</code>. Op die branch past de docent in <code>samenvatting.md</code> één zin aan over waarvoor het gedeelde document dient. Controleer in de branchkiezer dat <code>main</code> de nieuwe zin nog niet bevat.</li>" +
-          "<li>De docent opent via <strong>Compare &amp; pull request</strong> een PR met <strong>base</strong> <code>main</code> en <strong>compare</strong> <code>verduidelijkVersieafspraak</code>. In <strong>Files changed</strong> wijst de klas het gewijzigde bestand en de gewijzigde regel aan. Pas na die controle kan de docent de PR samenvoegen, ofwel <em>mergen</em>.</li>" +
-          "<li>Na de merge haalt de docent de wijziging op in de lokale hoofdbranch en maakt een tweede lokale kopie naast de oefenvault:</li>" +
-          "</ol>" +
-          cb(COMMANDO_PULL_CLONE) +
-          "<p><code>git pull --ff-only</code> kan op de lokale hoofdbranch voortbouwen wanneer daar sinds de push geen extra commits bijkwamen. Na het klonen vergelijkt de docent <code>git log --oneline</code> in beide lokale kopieën. Beide tonen de bijgewerkte hoofdbranch.</p>" +
-          fig(SVG_REMOTE, "De lokale repo stuurt met push naar origin. De PR stelt voor de wijziging van verduidelijkVersieafspraak in main op te nemen.") +
-          '<div class="block warn"><h3>Let op</h3><p>Gebruik voor een remote alleen oefengegevens. Een publieke repository is voor iedereen leesbaar, ook de geschiedenis. Bewaar nooit wachtwoorden of tokens in een bestand in de vault.</p></div>' +
-          "<p>In Ch6 · GitHub ga je zelf verder met branches en pull requests. <a href=\"https://docs.github.com/en/pull-requests/how-tos/commit-changes/managing-branches-within-your-repository\" target=\"_blank\" rel=\"noopener\">GitHub · Branches beheren</a> · <a href=\"https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request\" target=\"_blank\" rel=\"noopener\">GitHub · Een pull request maken</a></p>",
-        success:
-          "Je kunt aanwijzen op welke branch de wijziging staat, welke branch de PR wil bijwerken en waar je de diff ziet. Je kunt uitleggen wat <code>push</code>, <code>pull</code> en <code>clone</code> elk doen. Je eigen checkpoint en herstel zijn al klaar zonder dat je iets naar GitHub stuurde.",
-        xp: 10,
-        badge: { id: "ch3-remote", label: "Remote begrepen", icon: "🌐" },
-        items: [
-          {
-            type: "single",
-            q: "Wat doet push?",
-            options: ["Je lokale commits naar de remote sturen", "Nieuwe commits van de remote ophalen", "Een volledige kopie lokaal maken"],
-            correct: 0,
-            ok: "Juist. push stuurt je lokale commits naar de remote.",
-            no: "Nog niet. Ophalen is pull; een kopie maken is clone."
-          },
-          {
-            type: "single",
-            q: "Wat is een pull request?",
-            options: ["Een voorstel om wijzigingen uit een branch in een andere branch op te nemen", "Een commando dat je commits verwijdert", "Een lokale map met instellingen"],
-            correct: 0,
-            ok: "Juist. In de PR zie je de diff en kun je bespreken wat er verandert.",
-            no: "Nog niet. Een PR is een voorstel tot samenvoegen, met review."
-          },
-          {
-            type: "single",
-            q: "Welke branch is de base van de PR in de demo?",
-            options: ["main", "verduidelijkVersieafspraak", "origin"],
-            correct: 0,
-            ok: "Juist. main is de base; verduidelijkVersieafspraak is de compare.",
-            no: "Nog niet. De base is de branch die bijgewerkt wordt."
-          },
-          { type: "selfcheck", text: "Ik kan aanwijzen op welke branch de wijziging staat, welke branch de PR bijwerkt en waar ik de diff zie." },
-          {
-            type: "single",
-            q: "Welke gegevens gebruik je voor een remote?",
-            options: ["Alleen oefengegevens", "Je echte studiegegevens", "Je wachtwoord in een bestand"],
-            correct: 0,
-            ok: "Juist. Een publieke repository is voor iedereen leesbaar.",
-            no: "Nog niet. Gebruik uitsluitend fictieve oefengegevens."
-          }
-        ]
-      },
-      {
-        title: "Laat je resultaat zien",
-        learn:
-          "Je toont je eindtoestand en verklaart wat je deed. Herhaal daarna zelfstandig drie controles en bewaar de uitkomsten bij je procesbewijs.",
-        do:
-          cb(COMMANDO_EINDE) +
-          "<p>Herhaal daarna zelfstandig deze drie controles en bewaar de uitkomsten bij je procesbewijs:</p>" +
-          "<ol>" +
-          "<li>Wijs de twee commits aan en zeg welke wijziging in de tweede commit zit.</li>" +
-          "<li>Toon dat <code>agenda.md</code> terug op het checkpoint staat en dat <code>samenvatting.md</code> je verbetering bevat.</li>" +
-          "<li>Toon dat <code>oefen.tmp</code> genegeerd wordt en niet in de geschiedenis zit.</li>" +
-          "</ol>" +
-          '<div class="block success"><h3>Eindcontrole</h3><p>Je hebt een lokaal checkpoint, een verklaarde diff en een gericht herstel. Je kunt uitleggen wat de werkmap, de staging en een commit van elkaar onderscheiden. Bewaar <code>miniVaultOefening</code> met de map <code>.git</code>. In Ch4 volg je hoe een AI-systeem een taak uitvoert en welke onderdelen daarbij een rol spelen.</p></div>',
-        success:
-          "Je hebt je eindtoestand getoond en de drie controles zelfstandig herhaald.",
-        xp: 10,
-        badge: { id: "ch3-resultaat", label: "Resultaat getoond", icon: "🎤" },
-        items: [
-          { type: "selfcheck", text: "Ik heb de twee commits aangewezen en gezegd welke wijziging in de tweede commit zit." },
-          { type: "selfcheck", text: "Ik heb getoond dat agenda.md terug op het checkpoint staat en samenvatting.md mijn verbetering bevat." },
-          { type: "selfcheck", text: "Ik heb getoond dat oefen.tmp genegeerd wordt en niet in de geschiedenis zit." },
-          {
-            type: "single",
-            q: "Hoeveel commits horen er op het einde te staan?",
-            options: ["Twee", "Eén", "Drie"],
-            correct: 0,
-            ok: "Juist. Je eerste checkpoint en je tweede commit.",
-            no: "Nog niet. Tel de regels in git log --oneline."
+            ok: "Juist. Twee commits, de nieuwste bovenaan.",
+            no: "Nog niet. Tel je checkpoint van week 4 en de commit van daarnet."
           }
         ]
       }
     ],
     bonus: {
-      title: "Baasuitdaging · De Git-tijdmachine",
-      intro: "Herken commando's, zet de checkpointroute in volgorde en bewijs dat je staging en commit uit elkaar houdt. Versla de baas en word Gitgids.",
+      title: "Bonus · Welk commando?",
+      intro: "Kies voor elke situatie het juiste commando.",
       xp: 25,
       badge: { id: "ch3-baas", label: "Gitgids", icon: "🌿" },
       items: [
         {
-          type: "match",
-          q: "Koppel elk commando aan zijn doel.",
-          left: ["git status", "git add agenda.md", "git commit -m \"...\"", "git log --oneline", "git diff", "git restore agenda.md"],
-          right: [
-            "Leg de staging vast als checkpoint",
-            "Toon het verschil in de werkmap",
-            "Bekijk welke wijzigingen klaarstaan",
-            "Zet één bestand terug naar de vorige versie",
-            "Toon de commits in één regel",
-            "Zet één bestand in de staging"
-          ],
-          correct: [2, 5, 0, 4, 1, 3],
-          hint: "Status kijkt rond, add zet klaar, commit legt vast, log toont de geschiedenis, diff toont verschillen en restore draait terug.",
-          ok: "Juist. Je kent de rol van status, add, commit, log, diff en restore.",
-          no: "Nog niet. Kijk naar de kern van elk commando: kijken, klaarzetten, vastleggen, geschiedenis, verschil of terugdraaien."
-        },
-        {
-          type: "order",
-          q: "Zet de checkpointroute in de juiste volgorde.",
+          type: "bucket",
+          q: "Wat typ je?",
           items: [
-            "Stage de gewenste bestanden",
-            "Controleer de beginsituatie met git status",
-            "Herstel alleen agenda.md",
-            "Leg de commit vast",
-            "Lees de diff",
-            "Bekijk de geschiedenis met git log"
+            "Je wil weten welke bestanden veranderd zijn.",
+            "Je wil zien wat er in lesnotities.md veranderde.",
+            "Een agent verwijderde een bericht dat je wil terug.",
+            "Je wil alleen labo2.md in de volgende commit.",
+            "Je wil zien wat er precies in je commit gaat."
           ],
-          correct: [1, 0, 3, 5, 4, 2],
-          hint: "Eerst kijken, dan klaarzetten, vastleggen, geschiedenis bekijken, verschil lezen en pas daarna gericht herstellen.",
-          ok: "Juist. Je bouwt een checkpoint op en herstelt pas na het lezen van de diff.",
-          no: "Nog niet. Je kunt niet herstellen voor je weet wat er gewijzigd is. Lees eerst de diff."
-        },
-        {
-          type: "single",
-          q: "Wat is het verschil tussen de staging en een commit?",
-          options: [
-            "De staging is de klaargezette selectie; de commit legt die selectie vast als checkpoint.",
-            "De staging is de geschiedenis; de commit is de werkmap.",
-            "De staging en een commit zijn hetzelfde."
-          ],
-          correct: 0,
-          hint: "Staging is de wachtrij. De commit is de foto die je van die wachtrij neemt.",
-          ok: "Juist. Je zet bestanden klaar in de staging en legt ze daarna vast met een commit.",
-          no: "Nog niet. De staging is nog niet vastgelegd; pas de commit maakt er een checkpoint van."
+          categories: ["git status", "git diff", "git restore", "git add", "git diff --staged"],
+          correct: [0, 1, 2, 3, 4],
+          hint: "Welke bestanden → status. Welke regels → diff. Terugzetten → restore. Klaarzetten → add. Controleren vóór commit → diff --staged.",
+          ok: "Juist. Met deze vijf commando's kijk je elke opruimactie na.",
+          no: "Nog niet. Vraag je af: wil ik kijken, terugzetten of klaarzetten?"
         }
       ]
     },
     final: {
-      title: "Eindcontrole",
+      title: "Uitdaging · de opruimactie van de agent",
       body:
-        '<p class="lead">Controleer je eindtoestand en verklaar wat je deed. Wijs de twee commits aan, toon het gerichte herstel en bewijs dat het tijdelijke bestand genegeerd blijft.</p>' +
-        '<div class="table-wrap"><table>' +
-        "<tr><th>Controle</th><th>Verwachte uitkomst</th></tr>" +
-        "<tr><td>Aantal commits</td><td>Twee, met je eigen boodschappen</td></tr>" +
-        "<tr><td><code>git status</code> op het einde</td><td>Schone werkmap</td></tr>" +
-        "<tr><td><code>git diff</code> op het einde</td><td>Geen uitvoer</td></tr>" +
-        "<tr><td><code>git diff -- agenda.md</code> na het herstel</td><td>Geen uitvoer</td></tr>" +
-        "<tr><td><code>git status --ignored --short</code></td><td><code>oefen.tmp</code> met <code>!!</code></td></tr>" +
-        "<tr><td>Inhoud <code>agenda.md</code></td><td>Alleen het feedbackoverleg, geen presentatierij</td></tr>" +
-        "<tr><td>Inhoud <code>samenvatting.md</code></td><td>De planningsregel staat vóór de bronlink</td></tr>" +
-        "</table></div>" +
-        '<details class="solution"><summary>Als een opdracht anders loopt</summary>' +
-        '<div class="table-wrap"><table>' +
-        "<tr><th>Situatie</th><th>Wat controleer je?</th></tr>" +
-        "<tr><td><code>git</code> wordt niet herkend.</td><td>Installeer Git voor je platform en open een nieuwe terminal. Controleer daarna opnieuw met <code>git --version</code>.</td></tr>" +
-        "<tr><td>Git vraagt om een naam of e-mailadres.</td><td>Stel <code>user.name</code> en <code>user.email</code> lokaal in zoals in stap 2.</td></tr>" +
-        "<tr><td>Je branch heet <code>master</code> in plaats van <code>main</code>.</td><td>Gebruik de naam die <code>git status</code> toont. Bij <code>push</code> vervang je <code>main</code> door jouw branchnaam.</td></tr>" +
-        "<tr><td><code>git restore</code> bestaat niet.</td><td>Je Git is ouder dan 2.23. Gebruik <code>git checkout HEAD -- agenda.md</code>, of werk bij naar een recentere versie.</td></tr>" +
-        "<tr><td><code>git init</code> meldt «Reinitialized existing Git repository».</td><td>De map had al een repository. Controleer met <code>git log --oneline</code> en <code>git status</code> of je verder kunt. Maak geen tweede repository in een submap.</td></tr>" +
-        "<tr><td>De diff toont een wijziging in elk bestand zonder zichtbare tekstwijziging.</td><td>Mogelijk verschillen de regeleinden tussen systemen. Wijzig niets blind; vraag eerst na welke instelling je platform gebruikt.</td></tr>" +
-        "<tr><td>Je hebt per ongeluk beide bestanden hersteld.</td><td>Breng de gewenste wijziging in <code>samenvatting.md</code> opnieuw aan. Het checkpoint is niet gewijzigd.</td></tr>" +
-        "<tr><td>Je hebt de ongewenste wijziging al gestaged.</td><td>Voer eerst <code>git restore --staged agenda.md</code> uit en daarna <code>git restore agenda.md</code>.</td></tr>" +
-        "<tr><td><code>.gitignore</code> lijkt niet te werken.</td><td>Controleer of het bestand al gevolgd was. Een gevolgd bestand blijft gevolgd tot je het met <code>git rm --cached</code> uit de index haalt.</td></tr>" +
-        "<tr><td>Je hebt al een tweede commit gemaakt.</td><td>Vergelijk <code>git log --oneline</code> met de verwachte uitvoer. Ontbreekt alleen de gewenste wijziging, breng ze opnieuw aan en commit opnieuw.</td></tr>" +
-        "</table></div></details>" +
-        '<p class="field-help">Meer over de begrippen en commando’s vind je in de <a href="downloads/naslagGit.md" download>Git-naslag</a> en in de officiële <a href="https://git-scm.com/doc" target="_blank" rel="noopener">Git-documentatie</a>.</p>',
+        '<p class="lead">Een AI-agent kreeg de opdracht je vault «op te ruimen». Git toont wat er écht gebeurde. Er zitten <strong>drie ongewenste wijzigingen</strong> in, en één daarvan staat niet in het verslag. Je hebt <strong>15 minuten</strong>.</p>' +
+        uitleg("Het verslag van de agent", "<pre>" + VERSLAG + "</pre>") +
+        opdracht([
+          "Zet een timer op 15 minuten.",
+          'Download <code>agentOpruiming.zip</code> en pak hem uit naast <code>miniVaultOefening</code>, niet erin.<p><a class="btn-download" href="downloads/agentOpruiming.zip" download>⬇ Download agentOpruiming.zip</a></p>',
+          "Open de map <code>opruimVault</code> in je editor en open een terminal.",
+          "Typ <code>git status</code> en <code>git diff</code>. Vergelijk elke wijziging met de berichten in <code>berichten/</code> en met wat je in Ch2 vond.",
+          "Zet de drie ongewenste wijzigingen terug met <code>git restore</code>.",
+          "Zet het goede bestand klaar, controleer met <code>git diff --staged</code> en commit met een passende boodschap. Beantwoord daarna de vragen hieronder."
+        ]) +
+        "<p><strong>Tip:</strong> een bron pas je nooit aan om ze te laten kloppen met je notitie. En wat staat er in <code>git status</code> dat niet in het verslag staat?</p>" +
+        uitleg("De berichten uit Ch2",
+          BERICHTEN.map(function (b) { return "<p><code>berichten/" + b[0] + "</code><br>" + b[1] + "</p>"; }).join("")) +
+        hulp("Lukt het uitpakken of Git niet? Hier is wat Git toont", cb(DIFF_OPRUIMING)) +
+        hulp("Hulp bij problemen",
+          tabel([
+            ["Situatie", "Wat doe je?"],
+            ["<code>git status</code> in <code>opruimVault</code> meldt «not a git repository»", "De map <code>.git</code> ging verloren bij het uitpakken. Pak opnieuw uit met de ingebouwde uitpakker van je systeem."],
+            ["Git vraagt om een naam of e-mailadres", "Voer de twee <code>git config --local</code>-regels uit stap 2 uit."],
+            ["De diff toont elke regel als gewijzigd zonder zichtbaar verschil", "Waarschijnlijk regeleinden. Wijzig niets blind en vraag het aan de docent."],
+            ["De diff blijft hangen met <code>:</code> onderaan", "Druk op <strong>q</strong>."]
+          ]) +
+          '<p class="field-help">Meer in de <a href="downloads/naslagGit.md" download>Git-naslag</a> en de officiële <a href="https://git-scm.com/doc" target="_blank" rel="noopener">Git-documentatie</a>.</p>') +
+        hulp("Oplossing",
+          tabel([
+            ["Wijziging", "Oordeel"],
+            ["<code>voorbereiding/labo2.md</code>: bronlink <code>docnet</code> → <code>docent</code>", "Goed: de link werkt nu."],
+            ["<code>voorbereiding/labo2.md</code>: labojournaal", "Goed: het bericht van 7 december vraagt het."],
+            ["<code>agenda.md</code>: labo 2 in E1.07", "<strong>Fout</strong>: E1.07 is achterhaald, labo 2 is in E2.12."],
+            ["<code>lesnotities.md</code>: 14.30 → 15.00 uur", "<strong>Fout</strong>: dat is de bron zelf."],
+            ["<code>berichten/2026-12-09-groep.md</code> verwijderd", "<strong>Fout</strong>: niet gemeld, en een bron gooi je niet weg."]
+          ]) +
+          cb("git restore agenda.md lesnotities.md berichten/2026-12-09-groep.md\ngit add voorbereiding/labo2.md\ngit diff --staged\ngit commit -m 'Bronlink en labojournaal in labo2'")) +
+        '<div class="block learn"><h3>Bonus met eigen materiaal</h3><p>Heb je een map met eigen, niet-gevoelige notities? Zet ze onder Git met stap 2 tot 4. Voortaan zie je bij elke wijziging, ook die van een agent, wat er veranderde.</p></div>',
       xp: 50,
-      badge: { id: "ch3-meester", label: "Git-basis voltooid", icon: "🏆" },
+      badge: { id: "ch3-meester", label: "Opruimactie nagekeken", icon: "🏆" },
       completionHtml:
-        "<p>Je hebt een lokaal checkpoint, een verklaarde diff en een gericht herstel. Je kunt uitleggen wat de werkmap, de staging en een commit van elkaar onderscheiden.</p>" +
-        "<p>Bewaar <code>miniVaultOefening</code> met de map <code>.git</code>. In Ch4 volg je hoe een AI-systeem een taak uitvoert en welke onderdelen daarbij een rol spelen.</p>",
+        "<p>Je zag wat de agent écht deed, zette de fouten terug en bewaarde wat goed was. Zo werk je vanaf Ch5 met een agent: eerst een checkpoint, dan de diff nakijken.</p>" +
+        "<p>Bewaar <code>miniVaultOefening</code> met de map <code>.git</code>. In Ch4 bekijk je wat een AI-systeem doet tussen opdracht en antwoord.</p>",
       items: [
         {
           type: "multi",
-          q: "Welke uitspraken over de drie lagen zijn juist?",
+          q: "Welke wijzigingen zette je terug?",
           options: [
-            "De werkmap bevat de bestanden op schijf.",
-            "De staging bevat wat in de volgende commit meegaat.",
-            "Een commit legt de staging vast.",
-            "Een commit neemt automatisch alle bestanden op schijf mee."
+            "agenda.md: labo 2 in E1.07",
+            "lesnotities.md: einduur 15.00",
+            "berichten/2026-12-09-groep.md verwijderd",
+            "voorbereiding/labo2.md: bronlink en labojournaal"
           ],
           correct: [0, 1, 2],
-          ok: "Juist. Een commit legt alleen vast wat in de staging staat.",
-          no: "Nog niet. Wat alleen in de werkmap staat, gaat niet mee in een commit."
+          ok: "Juist. Drie fouten terug, en de verbetering in labo2.md bewaard.",
+          no: "Nog niet. Vergelijk elke wijziging met de berichten. Welke bestanden zijn bronnen, en welk lokaal geldt voor labo 2?"
         },
         {
           type: "single",
-          q: "Wat bewijst dat alleen agenda.md hersteld is?",
+          q: "Welke wijziging stond niet in het verslag van de agent?",
           options: [
-            "git diff -- agenda.md geeft geen uitvoer en samenvatting.md blijft gewijzigd.",
-            "git log toont één commit.",
-            "oefen.tmp staat in de geschiedenis."
+            "Het verwijderde groepsbericht.",
+            "De nieuwe rij in agenda.md.",
+            "De bronlink in labo2.md."
           ],
           correct: 0,
-          ok: "Juist. Geen diff voor agenda.md en nog wel een wijziging in samenvatting.md.",
-          no: "Nog niet. Vergelijk de diff van beide bestanden na het herstel."
+          ok: "Juist. git status toonde het met een D. Een verslag is geen bewijs; de diff wel.",
+          no: "Nog niet. Vergelijk de lijst in git status met de vier punten van het verslag."
         },
-        {
-          type: "single",
-          q: "Waarom staat oefen.tmp niet in de geschiedenis?",
-          options: ["Het bestand is genegeerd door .gitignore.", "Het bestand is te groot.", "Het bestand staat in de staging."],
-          correct: 0,
-          ok: "Juist. .gitignore houdt het bestand buiten de staging en de commit.",
-          no: "Nog niet. Kijk naar de ignore-regels en naar git status --ignored."
-        },
-        {
-          type: "number",
-          q: "Hoeveel commits staan er op het einde in git log --oneline?",
-          answer: 2,
-          ok: "Juist. Twee commits met je eigen boodschappen.",
-          no: "Nog niet. Tel de regels in git log --oneline."
-        },
-        { type: "selfcheck", text: "Ik bewaar miniVaultOefening met de map .git voor Ch4." }
+        { type: "selfcheck", text: "git status in opruimVault meldt een schone werkmap en git log --oneline toont twee commits." }
       ]
     }
   };

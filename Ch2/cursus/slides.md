@@ -31,11 +31,11 @@ style: |
 
 # Je vault in een editor
 
-**Week 2 · Openen, zoeken en lezen**
+**Vier berichten, één afspraak. Welke klopt?**
 
-In welk lokaal is het feedbackoverleg? Toon de regel waarop je antwoord steunt.
+Na deze twee weken vind je dat in tien minuten, met de link naar het bewijs.
 
-<!-- Laat studenten eerst de bestandsnaam voorspellen. De docent toont VS Code als hoofdroute, met per actie een korte overeenkomstige demo in Zed. Studenten volgen één editor. -->
+<!-- Docent · Ch2/leerpad.md, 8 stappen over twee weken. Toon VS Code als hoofdroute en per actie kort Zed. Kondig de uitdaging van week 3 meteen aan: dat is waar studenten naartoe werken. -->
 
 ---
 
@@ -43,11 +43,12 @@ In welk lokaal is het feedbackoverleg? Toon de regel waarop je antwoord steunt.
 
 | VS Code | Zed |
 | --- | --- |
-| Hoofdroute in de demo | Volledige tweede route |
 | **Explorer** toont je project | **Project Panel** toont je project |
-| Installatie en start in het leerpad | Installatie en start in het leerpad |
+| Hoofdroute in de demo | Volledige tweede route |
 
-<!-- Help bij de stabiele installer passend bij Windows, macOS of Linux. De bronnenlinks in stap 1 geven de systeemvereisten. Open beide editors voor de lestijd in een proefvenster. -->
+Gebruik dezelfde editor voor alle stappen.
+
+<!-- Stap 1. Help bij de installer. Kan Zed niet draaien, kies VS Code. -->
 
 ---
 
@@ -56,93 +57,48 @@ In welk lokaal is het feedbackoverleg? Toon de regel waarop je antwoord steunt.
 ```text
 Vault Ch2/
 └── miniVaultOefening/
+    ├── agenda.md
     ├── lesnotities.md
+    ├── prompt.md
+    ├── samenvatting.md
     └── To-do.md
 ```
 
-Kopieer ook `agenda.md`, `samenvatting.md` en `procesbewijs.md`.
-
-**Gebruik de Ch1-referentie als je eigen kopie onvolledig is.**
-
-<!-- Toon in de bestandsbeheerder hoe je de vijf fictieve bestanden kopieert. De Ch1-referentie staat gelinkt in stap 1 van het leerpad. Laat studenten de binnenste map aanwijzen. -->
+<!-- Stap 1. Kopieer de vijf bestanden uit de Ch1-vault. Wie persoonlijke notities in die map heeft, gebruikt Ch1/referentie. -->
 
 ---
 
-## Open de hoofdmap
+## Open de map, niet een bestand
 
-| VS Code | Zed |
+**VS Code** · File → Open Folder…
+**Zed** · File → Open…
+
+Kies `miniVaultOefening`. De boom toont nu je hele project.
+
+<!-- Stap 2. Wijs de projectnaam bovenaan de boom aan. Eén los tabblad zonder boom betekent: bestand geopend in plaats van map. -->
+
+---
+
+## Twee manieren om te zoeken
+
+| Je weet… | Sneltoets |
 | --- | --- |
-| **File → Open Folder…** | **File → Open…** |
-| Selecteer `miniVaultOefening`. | Selecteer `miniVaultOefening`. |
-| Open **Explorer**. | Open **Project Panel**. |
+| de **bestandsnaam** | **Ctrl+P** · Cmd+P |
+| een **woord** in een bestand | **Ctrl+Shift+F** · Cmd+Shift+F |
 
-**Open `lesnotities.md` vanuit die boom.**
+**Zoek `B204`. In welk bestand staat de bron?**
 
-<!-- Wijs in beide editors de projectnaam en het actieve tabblad aan. In Zed kan de map in hetzelfde venster als een ouder project verschijnen. Laat controleren dat de boom van het oefenproject actief is. -->
-
----
-
-## Wat toont de bestandsboom?
-
-- Bovenaan staat de werkmap.
-- Daaronder staan de bestanden en submappen.
-- Een klik op een bestand opent de tekst in de editor.
-
-**Wijs de plek van `lesnotities.md` op schijf aan.**
-
-<!-- Laat één student het bestand aanwijzen in de editor en in de bestandsbeheerder. Vraag wat er verandert als je de map in de andere editor opent. -->
-
----
-
-## Zoek op bestandsnaam
-
-| Windows en Linux | macOS |
-| --- | --- |
-| **Ctrl+P** | **Cmd+P** |
-
-Typ `To-do.md` en kies het bestand in je oefenproject.
-
-**Welke taak gaat over reacties op je eigen voorstel?**
-
-<!-- De sneltoets werkt in beide editors met de standaardtoetsen. Controleer het pad in de resultaten. -->
-
----
-
-## Zoek op inhoud
-
-| Windows en Linux | macOS |
-| --- | --- |
-| **Ctrl+Shift+F** | **Cmd+Shift+F** |
-
-Zoek `B204` in het project. Open de hit uit `lesnotities.md`.
-
-**Welke andere bestanden bevatten hetzelfde lokaal?**
-
-<!-- Toon het verschil tussen de bestandszoeker en projectzoekopdracht. Lees bij meerdere hits de bestandsnaam en zoek de bron. -->
-
----
-
-## Lees de bronregel
-
-**Feedbackoverleg**
-
-Woensdag 9 december 2026 · 14.00–14.30 uur · B204
-
-**Wijs de regel in `lesnotities.md` aan.**
-
-<!-- Beantwoord de openingsvraag. Laat vervolgens de deadline uit To-do.md naast het agendamoment leggen. Beide verwijzen naar de feedbackronde, maar hebben een ander doel. -->
+<!-- Stap 3. Meerdere hits zijn normaal. Open de hit in lesnotities.md en lees de hele regel: woensdag 9 december 2026, 14.00–14.30 uur, B204. -->
 
 ---
 
 ## Laat een agent dezelfde afspraak vinden
 
-> Zoek in `lesnotities.md` wanneer en waar het feedbackoverleg plaatsvindt. Citeer de bronzin.
+Zelfde vraag, maar nu aan een agent.
 
-De docent toont het antwoord. **Vind zelf de aangehaalde zin en vergelijk de datum, de uren en het lokaal.**
+**Klopt zijn antwoord met de bronregel?**
 
-Hoe zie je dat 12.00 uur bij de taak hoort en 14.00 uur bij de afspraak?
-
-<!-- Gebruik de voorbereide leesgerichte docentensessie of open Ch2/startbestanden/voorbeeldAgentZoekactie.md. Toon bron en antwoord naast elkaar. Reken vijf minuten en laat studenten nog geen agent instellen. In Ch4 volg je dezelfde zoekvraag stap voor stap. -->
+<!-- Docentdemo, 5 minuten. Gebruik de klaargezette leessessie of startbestanden/voorbeeldAgentZoekactie.md. Laat een student de bronzin vinden. Vraag welk tijdstip de deadline is (12.00) en welk het overleg (14.00). -->
 
 ---
 
@@ -209,215 +165,111 @@ Een agent kan ook om bevestiging vragen of weigeren. Dat is beleid, geen bewijs 
 
 ---
 
-## Zoek een editoractie
 
-| Windows en Linux | macOS |
+---
+
+## Bron en preview
+
+**Ctrl+Shift+P** · `Markdown: Open Preview to the Side`
+
+| Bron | Preview |
 | --- | --- |
-| **Ctrl+Shift+P** | **Cmd+Shift+P** |
+| `# Samenwerken aan…` | Opgemaakte titel |
 
-In het **opdrachtpalet** zoek je een actie van de editor.
-
-**Open het palet terwijl je Markdown-bestand actief is.**
-
-<!-- Laat studenten voorspellen welke resultaten ze krijgen als ze preview typen in het opdrachtpalet. Vergelijk met de bestandszoeker. -->
+<!-- Stap 4. Het opdrachtpalet zoekt acties, geen bestanden. In Zed: markdown: open preview to the side. -->
 
 ---
 
-## Markdown-bron en preview
+## Sluit af en onthoud waar
 
-| VS Code | Zed |
-| --- | --- |
-| `Markdown: Open Preview to the Side` | `markdown: open preview to the side` |
+Noteer waar `Vault Ch2/miniVaultOefening` staat.
 
-Wijs in beide weergaven de titel en één lijstitem aan.
+Volgende week: **File → Open Recent**.
 
-**Welke tekst blijft op schijf staan?**
-
-<!-- Toon dat de preview de presentatie van het bronbestand weergeeft. Sluit de preview via het tabblad en laat studenten terugkeren naar de brontekst. -->
+<!-- Stap 4. Laat iedereen de editor sluiten en de map meteen opnieuw openen via Open Recent. -->
 
 ---
 
-## Sluit af en hervat
+<!-- _paginate: false -->
 
-Noteer waar je projectmap op je laptop staat.
+# Week 3
 
-| VS Code | Zed |
-| --- | --- |
-| **File → Open Recent** | **File → Open Recent** |
+**Bewerken, archiveren en de speurtocht**
 
-Kies dezelfde `miniVaultOefening` en controleer de boom.
-
-<!-- Doe eerst voor hoe je het venster sluit. Laat iedere student de map opnieuw openen met de recente lijst of de gewone map-openactie in stap 2. -->
+<!-- Laat studenten hun project heropenen via Open Recent. -->
 
 ---
 
-# Van bron naar werkbestand
+## Twee mappen en een notitie
 
-**Week 3 · Bewerken en organiseren**
+```text
+miniVaultOefening/
+├── voorbereiding/
+│   └── overlegVoorbereiding.md
+└── archief/
+```
 
-Hoe bereid je het overleg voor en bewaar je een archiefkopie die naar dezelfde bron wijst?
-
-<!-- Laat studenten hun oefenproject heropenen. Herhaal bestandszoeker en projectzoekopdracht in één minuut. -->
-
----
-
-## Taak en afspraak
-
-| Bestand | Tijd | Betekenis |
-| --- | --- | --- |
-| `To-do.md` | 12.00 uur | Lees uiterlijk dan de feedback op je eigen voorstel. |
-| `lesnotities.md` | 14.00 uur | Dan begint het feedbackoverleg. |
-
-**Welke tijd hoort in de voorbereidingsnotitie?**
-
-<!-- Laat eerst beide passages aanwijzen. De voorbereiding herneemt de taakdeadline en verwijst naar de lesnotitie. -->
-
----
-
-## Maak twee mappen
-
-**In de hoofdmap:** `voorbereiding` en `archief`
-
-| VS Code | Zed |
-| --- | --- |
-| **Explorer → New Folder** | **Project Panel → map selecteren** |
-| Typ de naam en bevestig. | **Alt+Ctrl+N** of **Option+Cmd+N** |
-
-**Toon beide mappen direct onder `miniVaultOefening`.**
-
-<!-- Selecteer in Zed telkens de hoofdmap en bevestig de ingevoerde naam met Enter. Als de mappen in elkaar staan, keer dan terug naar de boom en herstel de locatie voordat je verdergaat. -->
-
----
-
-## Maak een Markdown-bestand
-
-Selecteer `voorbereiding`.
-
-| VS Code | Zed |
-| --- | --- |
-| Rechtsklik → **New File** | **Ctrl+N** of **Cmd+N** in **Project Panel** |
-
-Typ `overlegVoorbereiding.md` en druk op **Enter**.
-
-<!-- Controleer de extensie en de plaats in de bestandsboom. In Zed bepaalt paneelfocus of de nieuwe notitie in de gekozen map verschijnt. -->
+<!-- Stap 5. VS Code: New Folder in Explorer. Zed: Alt+Ctrl+N met de hoofdmap geselecteerd. Controleer dat de mappen niet in elkaar staan. -->
 
 ---
 
 ## Schrijf de voorbereiding
 
-```text
+```markdown
 # Feedbackoverleg voorbereiden
 
-- Lees de feedback op je eigen voorstel uiterlijk
-  woensdag 9 december 2026 om 12.00 uur.
+- Lees de feedback op je eigen voorstel uiterlijk woensdag 9 december 2026 om 12.00 uur.
 
 [Lesnotities](../lesnotities.md)
 ```
 
-Bewaar met **Ctrl+S** of **Cmd+S**. Open de preview.
+**Waarom `../`?**
 
-<!-- Het voorbeeld in het leerpad schrijft de taak op één regel. Beide versies tonen één Markdown-lijstitem. Laat studenten exact dezelfde opgeslagen inhoud in het origineel en later in de kopie vergelijken. -->
-
----
-
-## Volg het relatieve pad
-
-```text
-miniVaultOefening/
-├── lesnotities.md
-└── voorbereiding/
-    └── overlegVoorbereiding.md
-```
-
-Vanaf de voorbereiding betekent `../lesnotities.md` **één map hoger, dan de bron openen**.
-
-<!-- Wijs de bron en het vertrekpunt in de boom aan. Laat studenten de link volgen in preview indien ondersteund, of het pad stap voor stap in de bestandsboom controleren. -->
+<!-- Stap 5. ../ betekent één map hoger vanaf deze notitie. Laat de link in de preview aanklikken. -->
 
 ---
 
 ## Kopieer naar het archief
 
-| VS Code | Zed |
-| --- | --- |
-| In **Explorer**: rechtsklik op het bestand → **Copy**. | In **Project Panel**: selecteer het bestand → **Ctrl+C** of **Cmd+C**. |
-| Rechtsklik op `archief` → **Paste**. | Selecteer `archief` → **Ctrl+V** of **Cmd+V**. |
+1. Kopieer het **bestand** in de boom
+2. Plak in `archief`
+3. Hernoem naar `overlegVoorbereidingWeek2.md`
 
-**Wijs beide bestanden aan.**
+**Werkt de link in de kopie nog?**
 
-<!-- Toon de kopieerstap in beide editors. Zorg dat het bestand in de boom geselecteerd is en de focus niet in de tekst staat. -->
-
----
-
-## Geef alleen de kopie een nieuwe naam
-
-| VS Code | Zed |
-| --- | --- |
-| Rechtsklik op de kopie → **Rename** | Selecteer de kopie → **F2** |
-
-De kopie heet `overlegVoorbereidingWeek2.md`.
-
-**Open de kopie en controleer uit welke map ze komt.**
-
-<!-- In Zed selecteert F2 doorgaans de naam zonder extensie. Laat studenten de volledige naam na Enter controleren op één .md. -->
+<!-- Stap 6. Ja: archief staat ook direct onder de hoofdmap. In Zed hernoem je met F2. -->
 
 ---
 
-## Controleer beide versies
+## Waar start de terminal?
 
-| Map | Bestand |
-| --- | --- |
-| `voorbereiding` | `overlegVoorbereiding.md` |
-| `archief` | `overlegVoorbereidingWeek2.md` |
+**VS Code** · Terminal → New Terminal
+**Zed** · `workspace: new terminal`
 
-**De taak, deadline en bronlink komen overeen.**
+`pwd` of `Get-Location`
 
-<!-- De twee mappen hebben dezelfde hoofdmap. Vraag vanuit welk vertrekpunt de link gelezen wordt en waarom de kopie dezelfde bron kan bereiken. -->
+<!-- Stap 7. Het pad eindigt op miniVaultOefening. Hier typ je in Ch3 je eerste Git-opdrachten. -->
 
 ---
 
-## Open de geïntegreerde terminal
+## Uitdaging · 10 minuten
 
-| VS Code | Zed |
-| --- | --- |
-| **Terminal → New Terminal** | Opdrachtpalet → `workspace: new terminal` |
+Vier berichten in `berichten/`. Eén is achterhaald, één is een gerucht.
 
-Open eerst `lesnotities.md` in je oefenproject.
+1. Waar en wanneer is **labo 2**?
+2. Waar is het **gastcollege**?
+3. Schrijf `voorbereiding/labo2.md` met een **bronlink** per afspraak
+4. Archiefkopie in `archief/labo2Week3.md`
 
-<!-- Leg uit dat de terminal in hetzelfde venster verschijnt. Laat studenten die pas openen nadat het juiste project actief is. -->
-
----
-
-## Toon het pad
-
-| Windows PowerShell | macOS en Linux |
-| --- | --- |
-| `Get-Location` | `pwd` |
-
-Vergelijk de uitvoer met je bestandsboom.
-
-**De werkmap eindigt op `Vault Ch2/miniVaultOefening`.**
-
-<!-- Op Windows ziet de scheiding tussen mappen er anders uit. Heropen de juiste map en maak een nieuwe terminal als de beginmap afwijkt. Hier blijft het bij één padcontrole. -->
+<!-- Stap 8. Zet een zichtbare timer. Oplossing: labo 2 in E2.12 (bericht van 10 december), gastcollege in auditorium A (secretariaat, 8 december). E1.07 is achterhaald; de groepschat is geen bron. -->
 
 ---
 
-## Laat zien wat je bewaart
+## Welk bericht telde?
 
-- De vijf fictieve Markdown-bestanden uit Ch1.
-- De voorbereiding met de feedbackdeadline.
-- De archiefkopie met dezelfde inhoud.
-- Het hoofdpad, zichtbaar in de boom én de terminal.
+- Wie had E1.07? Waarom is dat logisch, en toch fout?
+- Hoe zag je welk bericht het nieuwste was?
 
-<!-- Laat studenten in duo's de bronlinks en inhoud van beide voorbereidingen controleren. Laat ze opslaan en het project opnieuw openen. -->
+**Volgende les leg je deze toestand vast met Git.**
 
----
-
-## Volgende stap · Git
-
-De editor toont de huidige toestand van je projectmap.
-
-**In Ch3 leg je die toestand vast als Git-checkpoint.**
-
-Heropen volgende les dezelfde `miniVaultOefening`.
-
-<!-- Laat iemand de openingsvraag beantwoorden door het exacte bestand en de bronregel aan te wijzen. Vervolgvraag: hoe zou je later zien wat sinds vandaag gewijzigd is? -->
+<!-- Nabespreking. Laat een student de bronlink in de preview aanklikken. Brug naar Ch3: Git laat later zien wat er sinds vandaag veranderde. -->

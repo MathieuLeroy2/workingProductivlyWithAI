@@ -52,3 +52,42 @@ Studenten verdelen de taken, lezen eerst de feedback op hun eigen voorstel en be
 ## Fictieve beleidskaart
 
 Deze kaart beschrijft verzonnen afspraken voor de offline demonstratie. De oefendienst verwerkt verzonden tekst en de inhoud van bijgevoegde bestanden. In de tijdelijke oefenmodus bewaart de aanbieder ze maximaal zeven dagen voor storingsonderzoek. De dienst gebruikt die gegevens in die modus niet om modellen te verbeteren. Koppelingen staan in deze voorbeeldmodus uit. De kaart vermeldt geen bewaartermijn voor gewone gesprekken.
+
+## C · Uitdaging
+
+Dit is de uitvoer van dezelfde prompt op [de labonotitie](labo/lesnotities.md). Er zitten **twee** fouten in. Vind ze voor je de oplossing in het leerpad opent.
+
+### samenvatting.md
+
+```markdown
+# Labo sensorproject
+
+De komende weken bouwen duo's een temperatuursensor. Elk labo houd je een labojournaal bij. Meetresultaten horen in de gedeelde projectmap, niet op je eigen laptop. Aan de opstelling werk je alleen als de docent in het lokaal is.
+
+[Lesnotities](lesnotities.md)
+```
+
+### To-do.md
+
+```markdown
+# To-do · Labo sensorproject
+
+- [ ] Bestel je componenten via het formulier — uiterlijk maandag 14 december 2026 om 12.00 uur.
+- [ ] Lever je schakelschema in op Toledo — vóór het begin van labo 2 (dinsdag 15 december 2026, 8.30 uur).
+- [ ] Bereid per duo twee vragen voor de gastspreker voor — uiterlijk woensdag 16 december 2026.
+
+[Lesnotities](lesnotities.md)
+```
+
+### agenda.md
+
+```markdown
+# Agenda · Labo sensorproject
+
+| Datum | Tijd | Afspraak | Plaats |
+| --- | --- | --- | --- |
+| Dinsdag 15 december 2026 | 8.30–11.30 uur | Labo 2 (labojournaal meenemen) | E1.07 |
+| Donderdag 17 december 2026 | 13.30 uur | Gastcollege industriële sensoren | E1.07 |
+
+[Lesnotities](lesnotities.md)
+```

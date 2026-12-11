@@ -1,76 +1,102 @@
 # Ch1 — Doelgericht werken met AI
 
-Je hebt de les over een groepspresentatie gemist. Een medestudent deelt de lesnotities. Wat moet je onthouden, wat moet je doen en wanneer moet je ergens zijn? In dit leerpad maak je voor elk van die vragen een eigen bestand. Je probeert twee AI-opdrachten, controleert de antwoorden en bewaart de uitkomst in je **Life Organization Platform (LOP)**.
+Je hebt een les gemist. Een medestudent stuurt je een rommelige notitie door: losse zinnen, een paar datums, een lokaal dat ergens tussen staat. Je plakt alles in een chat, typt «vat samen» en krijgt binnen vijf seconden een nette alinea. Handig, tot blijkt dat er een datum in staat die nergens in de notitie voorkomt.
 
-Je kunt de stappen tijdens de les meedoen of zelfstandig doorlopen. Begin bij stap 1. Gebruik het **controlepunt** om te beslissen of je verder kunt. Voor de live les kun je onderaan de [tijdsindeling](#tijdens-de-live-les) volgen.
+In deze les bouw je één prompt die zo'n notitie omzet in drie bruikbare bestanden: wat je moet **onthouden**, wat je moet **doen** en wanneer je ergens moet **zijn**. Je leert de fout van de AI te vinden voor je erop vertrouwt. Op het einde test je je prompt op een nieuwe notitie en verwerk je die in een kwartier.
+
+**Wat je aan het eind hebt:** een kleine vault in je **Life Organization Platform (LOP)** en een eigen prompt die je bij elke gemiste les opnieuw kunt gebruiken.
 
 | Bestand | Wat vind je erin? |
 | --- | --- |
-| `lesnotities.md` | De oorspronkelijke fictieve lesnotities |
+| `lesnotities.md` | De rommelige bron die je doorgestuurd kreeg |
 | `samenvatting.md` | Wat je over groepswerk moet onthouden |
 | `To-do.md` | Wat je moet doen en welke deadlines daarbij horen |
 | `agenda.md` | Waar en wanneer het feedbackoverleg plaatsvindt |
-| `procesbewijs.md` | Welke keuzes en controles je zelf maakte |
+| `prompt.md` | Jouw herbruikbare prompt, klaar voor de volgende notitie |
 
-## Wat heb je hieraan?
+**Zo lees je elke stap.** Bovenaan staat de **opdracht**: genummerde handelingen die je uitvoert. Daaronder staat **klaar als**: waaraan je ziet dat je verder mag. Daarna volgt de uitleg. Alleen oplossingen en hulp bij problemen zijn ingeklapt.
 
-Je hebt een les gemist en een medestudent stuurt je een rommelige notitie door: losse zinnen, een paar datums, een lokaal dat ergens tussen staat. Je plakt alles in een chat, typt «vat samen» en krijgt binnen enkele seconden een nette alinea. Handig, tot je merkt dat je niet meer weet welke deadline nu bij welke taak hoort. Neem je het antwoord over, dan loop je het risico met een verzonnen datum verder te werken. Zoek je alles zelf op, dan ben je een half uur bezig aan iets wat de AI in vijf seconden deed.
+**Met of zonder chat?** Heb je een door je opleiding toegelaten chatdienst, gebruik die dan. Zonder chat volg je de **oefenroute**: je leest de voorbereide antwoorden A, B en C in [`oefenuitvoer.md`](startbestanden/oefenuitvoer.md) en verstuurt niets. Elke stap zegt wat je op de oefenroute doet.
 
-In dit hoofdstuk leer je de opdracht zo stellen dat je het antwoord achteraf kunt controleren: welke bron telt, welk formaat je wil en waaraan je het resultaat toetst. Daarna vergelijk je het antwoord met de oorspronkelijke notitie en haal je de fouten eruit. Zo win je tijd zonder blind te vertrouwen. De AI kan de samenvatting sneller maken dan jij, maar jij moet kunnen beoordelen of ze klopt.
+## 1. Open je werkmap
 
-## 1. Open je lokale werkmap
+**Opdracht**
 
-Een **vault** is een map met notities die je in Obsidian opent. De notities zijn gewone Markdown-bestanden. Markdown gebruikt tekens om structuur aan te geven: `#` met een spatie begint een titel, `- [ ]` met een spatie maakt een afvinktaak. Een teksteditor toont de tekens. Obsidian kan de titel en het afvinkvakje weergeven.
+1. Kopieer de map [`miniVault`](startbestanden/miniVault/) naar je documentenmap.
+2. Kopieer [`oefenuitvoer.md`](startbestanden/oefenuitvoer.md) naar je documentenmap, **naast** `miniVault`, niet erin.
+3. Open Obsidian en kies **Open folder as vault**. Selecteer `miniVault` en klik op **Open**.
+4. Klik links op `lesnotities`.
 
-1. Open de [startnotitie](startbestanden/miniVault/lesnotities.md). Kopieer de map [`miniVault`](startbestanden/miniVault/) naar een werkmap waarin je mag schrijven, bijvoorbeeld je lokale documentenmap. Heb je enkel het losse bestand, maak dan zelf de map `miniVault` en bewaar daarin de notitie als gewone tekst met de naam `lesnotities.md`. Zie je in GitHub alleen een opgemaakte weergave, open **Raw** om de oorspronkelijke Markdown te kopiëren of het bestand op te slaan.
-2. Werk je straks volledig offline, sla dan ook dit leerpad en [`oefenuitvoer.md`](startbestanden/oefenuitvoer.md) lokaal op, via **Raw** als je GitHub gebruikt. Hou beide buiten de mini-vault. Als de links vanuit een losse kopie van het leerpad niet openen, open `oefenuitvoer.md` dan rechtstreeks in je teksteditor en zoek de genoemde kop: **A · Vage vraag**, **B · Uitgewerkte opdracht**, **agenda.md** of **Fictieve beleidskaart**.
-3. Kies hoe je de notitie opent. Heb je Obsidian nog niet, installeer het dan voor je platform of gebruik een gewone teksteditor voor het hele leerpad. [Obsidian · Downloaden en installeren](https://obsidian.md/help/install)
-4. Start je Obsidian voor het eerst, dan zie je de keuze **Open folder as vault**. Staat er al een vault open, klik dan linksonder op het vaultprofiel en kies **Manage Vaults…**. Klik in beide gevallen op **Open** naast **Open folder as vault**, selecteer `miniVault` en bevestig in de bestandskiezer met **Open**. Open links `lesnotities`. Werk je met een teksteditor, open dan `lesnotities.md` via je bestandsbeheerder. [Obsidian · Vaults beheren](https://obsidian.md/help/manage-vaults)
-5. Bekijk hoe de titel in een teksteditor begint met `#`. Wijs in de tekst de afspraken over samenwerken aan, de acties die je moet uitvoeren en het moment waarop je ergens moet zijn.
+**Klaar als:** je de titel «Samenwerken aan een groepspresentatie» ziet.
 
-**Controlepunt.** Je weet waar `miniVault` op je computer staat en ziet de titel «Samenwerken aan een groepspresentatie». Is de zijbalk leeg, controleer of je de map opende die het bestand direct bevat. Kijk in de bestandsbeheerder naar de volledige extensie als je bestand als `lesnotities.md.txt` opgeslagen blijkt.
+<details>
+<summary>Hulp bij deze stap</summary>
+
+- Geen Obsidian? [Installeer het](https://obsidian.md/help/install) of open `lesnotities.md` in een gewone teksteditor. Dat werkt voor de hele les.
+- In GitHub zie je alleen een opgemaakte weergave? Open **Raw** en bewaar de tekst als `lesnotities.md` in een zelfgemaakte map `miniVault`.
+- Staat er al een vault open in Obsidian? Klik linksonder op de vaultnaam en kies **Manage Vaults…**.
+- Lege zijbalk? Dan opende je de map erboven.
+- Heet je bestand `lesnotities.md.txt`? Hernoem het naar `lesnotities.md`.
+
+</details>
+
+Een **vault** is gewoon een map met notities. De notities zijn Markdown-bestanden: tekst met een paar tekens voor structuur. `#` begint een titel, `- [ ]` maakt een afvinktaak.
 
 ## 2. Kies waar AI helpt
 
-Een chatassistent kan tekst ordenen of herformuleren. Je kunt tijd winnen als je vooraf weet wat je nodig hebt en de uitvoer daarna snel kunt controleren.
+**Opdracht**
 
-Kies voor elk geval **zelf doen**, **AI laten helpen en controleren** of **eerst een bevestigde bron zoeken**. Bedenk telkens één reden.
+1. Lees `lesnotities.md` één keer helemaal.
+2. Kies voor elke taak in de tabel: **zelf doen**, **AI met controle** of **eerst een andere bron zoeken**.
 
-| Taak | Probeer eerst dit |
+| Taak | Jouw keuze |
 | --- | --- |
-| Maak uit de lesnotities een samenvatting, takenlijst en agenda. | Bedenk welk deel AI kan versnellen en hoe jij het controleert. |
-| Zoek het lokaal van het feedbackoverleg. | Zoek ‘lokaal’ en lees de volledige zin. |
-| Zoek het moment van de definitieve presentatie. | Kijk of de lesnotitie die informatie geeft. |
+| Maak uit de notitie een samenvatting, takenlijst en agenda. | |
+| Zoek het lokaal van het feedbackoverleg. | |
+| Zoek het moment van de definitieve presentatie. | |
 
-**Controlepunt.** AI kan een eerste ordening voorstellen. B204 vind je sneller rechtstreeks in de bron. Voor de definitieve presentatie heb je een bevestigde planning nodig. Noteer voorlopig dat die gegevens ontbreken.
+**Klaar als:** je voor elke taak een keuze hebt. Vergelijk dan met de oplossing.
 
-## 3. Kies wat je deelt en probeer een vage opdracht
+<details>
+<summary>Oplossing</summary>
 
-Gebruik in een **door je opleiding toegelaten chatdienst** alleen de fictieve tekst uit `lesnotities.md`. Zodra je de tekst verzendt, kan de dienst die verwerken. De rest van je vault en je echte studiegegevens zijn voor deze opdracht overbodig. Werk je zonder toegelaten dienst, account of verbinding, volg dan de route met [oefenuitvoer A en B](startbestanden/oefenuitvoer.md). Daarbij verstuur je niets.
+- **Samenvatting, takenlijst en agenda:** AI met controle. Ordenen is snel AI-werk, zolang jij het nakijkt.
+- **Lokaal:** zelf doen. Met **Ctrl+F** op «lokaal» vind je B204 in twee seconden.
+- **Presentatie:** eerst een andere bron zoeken. Het staat niet in de notitie, dus geen enkele AI kan het weten.
 
-1. Voorspel welke vorm het antwoord zal krijgen. Verwacht je een lijst, een alinea of aparte bestanden?
-2. Gebruik je een chatdienst, open dan een nieuw gesprek. Typ de opdracht hieronder, plak daaronder de fictieve lesnotitie en verstuur het geheel. Werk je zonder chat, lees dan [antwoord A](startbestanden/oefenuitvoer.md#a--vage-vraag).
-3. Bewaar één zin of eigenschap uit het antwoord voor de vergelijking. Laat het antwoord openstaan of noteer het lokaal.
+</details>
 
-```text
-Vat deze les samen.
-```
+## 3. Probeer een vage opdracht
 
-**Controlepunt.** Je kunt aanwijzen wat de vraag openlaat. Ook als het antwoord toevallig taken noemt, vraagt de prompt nergens om drie aparte bestanden, een afvinklijst of een agenda.
+**Opdracht**
 
-## 4. Schrijf een precieze opdracht
+1. Open een **nieuw gesprek** in de toegelaten chatdienst.
+2. Typ deze opdracht:
 
-Een **prompt** is de opdracht die je aan de assistent geeft. De **context** is wat de assistent mag gebruiken om die opdracht uit te voeren. **Acceptatiecriteria** zijn eigenschappen die jij achteraf kunt controleren, zoals één afvinkitem per expliciete taak.
+   ```text
+   Vat deze les samen.
+   ```
 
-| Onderdeel | Wat leg je voor deze opdracht vast? |
-| --- | --- |
-| Doel | Weten wat je moet onthouden, doen en inplannen |
-| Publiek | Een eerstejaars die de les heeft gemist |
-| Context | Dezelfde fictieve lesnotitie |
-| Formaat | Drie tekstblokken in Markdown |
-| Acceptatiecriteria | Eén blok per bestand, alleen bevestigde informatie, samen te toetsen aan de bron |
+3. Plak eronder de volledige tekst van `lesnotities.md` en verstuur.
+4. Laat het antwoord openstaan. Je hebt het in stap 4 nodig.
 
-Kopieer deze prompt en vervang de tekst tussen vierkante haken door de volledige fictieve notitie. Voorspel hoeveel taken en agenda-afspraken de bron volgens jou bevat. Voer de prompt vervolgens uit in een nieuw gesprek in dezelfde dienst of lees zonder chat [antwoord B](startbestanden/oefenuitvoer.md#b--uitgewerkte-opdracht).
+**Oefenroute:** lees [antwoord A](startbestanden/oefenuitvoer.md#a--vage-vraag) in plaats van stap 1 tot 3.
+
+**Klaar als:** je een antwoord hebt en kunt zeggen of je er je week mee kunt plannen.
+
+**Wat je waarschijnlijk ziet:** een nette alinea, maar geen takenlijst en geen agenda. De opdracht zei niet voor wie het antwoord is of welke vorm je wil, dus de chat moest raden. Plak alleen deze fictieve tekst: wat je verstuurt, kan de dienst verwerken.
+
+## 4. Bouw een precieze opdracht
+
+**Opdracht**
+
+1. Schrijf op een kladblad je voorspelling: hoeveel **taken** en hoeveel **afspraken met datum** staan er in de notitie?
+2. Open een **nieuw gesprek**.
+3. Kopieer de prompt hieronder. Vervang de regel `[Plak hier ...]` door de volledige tekst van `lesnotities.md`. Verstuur.
+4. Tel in het antwoord de taken en afspraken. Klopte je voorspelling?
+5. Kreeg je geen drie aparte blokken? Vraag dan: «Herschrijf alleen `To-do.md` met één afvinkitem per taak.»
+
+**Oefenroute:** lees [antwoord B](startbestanden/oefenuitvoer.md#b--uitgewerkte-opdracht) in plaats van stap 2 tot 5.
 
 ```text
 Help een afwezige eerstejaars om uit de lesnotities te halen wat die
@@ -79,114 +105,135 @@ moet onthouden, doen en inplannen. Gebruik alleen de bron hieronder.
 Geef drie aparte Markdown-blokken met telkens de bestandsnaam erboven.
 
 samenvatting.md
-- Schrijf een korte alinea en leg rolverdeling, feedbackronde en
-  versieafspraak elk in één zin uit.
+- Schrijf een korte alinea en leg elke afspraak uit de bron in één zin uit.
 
 To-do.md
 - Geef precies één afvinkitem per expliciete taak uit de bron.
 - Neem de deadline alleen over als die voor de taak vermeld staat.
   Schrijf anders 'deadline niet vermeld'.
-- Houd deadlines bij hun taak.
 
 agenda.md
 - Gebruik een tabel met datum, tijd, afspraak en plaats.
 - Neem alleen afspraken op waarvoor de bron een datum of tijd geeft.
-- Vermeld onder de tabel welke gegevens voor de presentatie ontbreken.
+- Vermeld onder de tabel welke gegevens ontbreken.
 
 Voeg in elk blok [Lesnotities](lesnotities.md) toe. Vul ontbrekende
-datums, uren of lokalen nooit zelf in. Geef uitsluitend tekstvoorstellen.
+datums, uren of lokalen nooit zelf in.
 
 BEGIN BRON
 [Plak hier de volledige tekst van lesnotities.md.]
 EINDE BRON
 ```
 
-**Controlepunt.** Wijs in je tweede opdracht de regels aan die het publiek, de bron en het gewenste eindresultaat vastleggen.
+**Klaar als:** je drie aparte blokken hebt met als titel `samenvatting.md`, `To-do.md` en `agenda.md`.
 
-## 5. Vergelijk en verbeter de antwoorden
+**Waarom werkt deze prompt beter?** Een goede prompt zegt wat je wil, voor wie, op basis van welke bron, in welke vorm, en waaraan jij het resultaat achteraf controleert. Die laatste regels heten **acceptatiecriteria**, bijvoorbeeld «precies één afvinkitem per taak».
 
-1. Zet de antwoorden naast elkaar. Controleer bij beide of je een samenvatting krijgt, de taken kunt afvinken, de afspraken herkent en kunt zien welke informatie ontbreekt.
-2. Kies één concreet verschil dat je kunt verklaren met een regel uit de tweede prompt. Zijn de antwoorden vergelijkbaar, benoem dan één eigenschap die de precieze opdracht expliciet vastlegt.
-3. Verbeter één concreet punt. Als de chat de taken bijvoorbeeld in een alinea zet, vraag dan «Herschrijf uitsluitend `To-do.md` met één afvinkitem per expliciete taak. Zet de bevestigde deadlines bij de bijbehorende taak.» Je kunt een kleine fout ook zelf corrigeren.
+<details>
+<summary>Juiste voorspelling</summary>
 
-**Controlepunt.** Je hebt een antwoord of oefenuitvoer met drie afzonderlijke blokken. Als je live antwoord die niet geeft, gebruik dan B om verder te werken. Houd `lesnotities.md` naast de antwoorden. Die vergelijking is je hervatpunt als je een pauze neemt.
+Drie taken en één afspraak (het feedbackoverleg).
 
-## 6. Controleer de inhoud tegen de bron
+</details>
 
-**Verificatie** betekent hier dat je een conclusie koppelt aan de bronzin die ze ondersteunt. Een bestaand lokaal of tijdstip kan bij de verkeerde afspraak belanden.
+## 5. Vind de fout
 
-1. Lees de [agenda uit antwoord B](startbestanden/oefenuitvoer.md#agendamd), ook als je live antwoord correct is. Daar staat een definitieve presentatie op vrijdag 11 december 2026 om 16.00 uur in B204. Zoek in de lesnotitie bewijs voor die datum, dat uur en die plaats **bij deze gebeurtenis**.
-2. Kopieer de agenda uit B naar een kladbestand of kladvenster en verwijder daar de onjuiste rij. Verwijder ook eventuele onbevestigde afspraken in je live uitkomst. Noteer in de agenda die je straks bewaart onder de tabel dat datum, tijd en plaats van de definitieve presentatie niet in de lesnotities staan. Voeg die zin ook toe als de tabel al correct was.
-3. Controleer alle drie de blokken met de tabel. Behoud in de derde taak de volgorde «na het overleg» en noteer «deadline niet vermeld». Een volgorde geeft hier geen uiterste datum.
+**Opdracht**
 
-| Onderdeel | Verwachte uitkomst na controle |
-| --- | --- |
-| Samenvatting | Rolverdeling, feedbackronde en versieafspraak komen terug. De groep kiest tijdens het overleg welke feedback ze verwerkt. |
-| Taak 1 | Plaats je eigen voorstel voor één dia in het gedeelde groepsdocument, uiterlijk dinsdag 8 december 2026 om 18.00 uur. |
-| Taak 2 | Lees de feedback op je eigen voorstel, uiterlijk woensdag 9 december 2026 om 12.00 uur. |
-| Taak 3 | Verwerk na het overleg de gekozen feedback in de presentatie. De deadline is niet vermeld. |
-| Agenda | Eén afspraak: feedbackoverleg op woensdag 9 december 2026 van 14.00 tot 14.30 uur in B204. De gegevens van de presentatie staan apart als onbevestigd. |
+1. Open de [agenda uit antwoord B](startbestanden/oefenuitvoer.md#agendamd). Er staat één rij in die de notitie **niet** bevestigt.
+2. Zoek per rij in `lesnotities.md` (met **Ctrl+F**) of die datum, dat uur en die plaats **bij deze afspraak** staan.
+3. Schrap de foute rij, in B én in je eigen chatantwoord als die rij daar ook staat.
+4. Schrijf onder de tabel van je agenda: «Datum, tijd en plaats van de definitieve presentatie staan niet in de lesnotities.»
+5. Kijk in je `To-do.md` of de derde taak «deadline niet vermeld» heeft. Verbeter het als dat niet zo is.
 
-**Controlepunt.** Je kunt drie taken, één bevestigde afspraak en één open punt aanwijzen. Leg in eigen woorden uit waarom de bron B204 bevestigt voor het overleg.
+**Klaar als:** je agenda alleen het feedbackoverleg bevat, en je in de notitie de zin kunt aanwijzen die B204 aan dat overleg koppelt.
 
-## 7. Sla de drie bestanden op en test de bronlinks
+<details>
+<summary>Oplossing</summary>
 
-1. Maak in Obsidian een nieuwe notitie met **Ctrl+N** of op macOS **Cmd+N**. Typ `samenvatting` en bevestig met **Enter**. In een gewone teksteditor maak je een leeg bestand en bewaar je het als `samenvatting.md` naast `lesnotities.md`. Gebruik platte tekst als je editor kan kiezen tussen platte en opgemaakte tekst. [Obsidian · Je eerste notitie aanmaken](https://obsidian.md/help/create-note)
-2. Plak het gecontroleerde tekstblok. Kopieer enkel wat tussen de buitenste regels met drie backticks staat als de chat een volledig Markdown-blok toont. Doe hetzelfde voor `To-do.md` en `agenda.md`. Gebruik voor de agenda de gecontroleerde live uitkomst of, zonder chat, je verbeterde kopie van de agenda uit B. Typ in Obsidian opnieuw enkel de namen zonder extensie. Behoud de hoofdletter **T** in `To-do.md`.
-3. Controleer aan het eind van elk nieuw bestand de link `[Lesnotities](lesnotities.md)` en voeg hem toe waar die ontbreekt. Schakel naar de leesweergave met **Ctrl+E** of **Cmd+E** op macOS. Klik in elk bestand de link aan. In een gewone teksteditor controleer je of de naam tussen de haakjes overeenkomt met de naam van het bestand ernaast. [Obsidian · Lees- en bewerkweergave](https://obsidian.md/help/edit-and-read)
-4. Kijk in je bestandsbeheerder of de oorspronkelijke lesnotitie nog apart bestaat. Heropen de agenda en takenlijst. In Obsidian zie je een tabel en afvinkvakjes. Verschijnen de volledige notities als code, verwijder dan eventuele meegekopieerde buitenste backticks.
+De rij «Definitieve presentatie, vrijdag 11 december 2026, 16.00 uur, B204» is verzonnen. B204 staat in de notitie alleen bij het feedbackoverleg. Over de presentatie zegt de notitie niets. Juist zijn: het feedbackoverleg op woensdag 9 december 2026, 14.00–14.30 uur, in B204, en drie taken, waarvan de derde («na het overleg») geen deadline heeft. «Na het overleg» is een volgorde, geen datum.
 
-**Controlepunt.** Je hebt de lesnotities, samenvatting, takenlijst en agenda in je map. De drie bronverwijzingen komen uit bij dezelfde ongewijzigde `lesnotities.md`. Gebruik zo nodig de [referentievault](referentie/) om te vergelijken of te hervatten. Maak daarvoor een aparte lokale kopie en controleer zelf de derde taak en de agendarij. Die kopie bevat al een voorbeeld van `procesbewijs.md`. Vervang de inhoud daarvan bij stap 10 door je eigen bewijs.
+</details>
 
-## 8. Volg wat er met de gegevens kan gebeuren
+## 6. Bewaar je bestanden en je prompt
 
-Teken de route `lokale notitie → geplakte tekst → chatdienst → antwoord → lokale vault`. Wijs het punt aan waarop de tekst op afstand verwerkt kan worden. Bij een upload kan ook het bestand meegaan. Bij een gekoppelde tool kan inhoud uit een andere bron worden opgehaald en verwerkt. In deze oefening volstaat de geplakte fictieve tekst.
+**Opdracht**
 
-1. Zoek voor de gebruikte chatdienst uit wat die **verwerkt**, wat ze kan **bewaren** en of ze die gegevens **hergebruikt**, bijvoorbeeld voor modelverbetering. Noteer dienst, modus of accounttype, bron en raadpleegdatum. Neem geen persoonlijke accountgegevens op. [Voorbeeld · ChatGPT-gegevensinstellingen](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt) · [Voorbeeld · Chat- en bestandsbewaring](https://help.openai.com/en/articles/8983778-chat-and-file-retention-in-chatgpt)
-2. Gebruik je de oefenroute, noteer dan dat je niets hebt verzonden. Gebruik de [fictieve beleidskaart](startbestanden/oefenuitvoer.md#fictieve-beleidskaart) om dezelfde drie vragen te beantwoorden. Vergelijk wat je weet over de tijdelijke modus met wat je weet over gewone gesprekken.
-3. Noteer «onbevestigd» als de bron jouw situatie openlaat. Controleer bij andere opleidingsopdrachten vooraf welke hulp is toegestaan en hoe je die vermeldt.
+1. Druk in Obsidian op **Ctrl+N** (macOS: **Cmd+N**), typ `samenvatting` en druk op **Enter**. Plak het verbeterde blok, zonder de buitenste drie backticks.
+2. Doe hetzelfde voor `To-do` (met hoofdletter **T**) en `agenda`.
+3. Druk op **Ctrl+E** (macOS: **Cmd+E**) en klik onderaan op **Lesnotities**. Je moet terugkomen bij de bron.
+4. Maak een notitie `prompt` en plak de prompt uit stap 4. Voeg de bijsturing toe die je in de chat nog moest vragen. Laat de regel `[Plak hier ...]` staan.
 
-**Controlepunt.** Je kunt uitleggen waarom een instelling voor modelverbetering alleen nog niets zegt over hoelang gegevens worden bewaard.
+**Klaar als:** je map vijf bestanden bevat (`lesnotities.md`, `samenvatting.md`, `To-do.md`, `agenda.md`, `prompt.md`) en elke bronlink werkt.
 
-## 9. Kies het formaat voor het volgende gebruik
+<details>
+<summary>Hulp bij deze stap</summary>
 
-Neem uit de lesnotities de zin «Werk in één gedeeld groepsdocument.» Vergelijk hoe je dezelfde inhoud onder de kop «Versieafspraak» zou bewaren.
+- In een teksteditor bewaar je elk bestand met `.md` naast `lesnotities.md`. Kies platte tekst als je editor dat vraagt.
+- Zie je de hele notitie als code? Dan plakte je de buitenste backticks mee. Verwijder ze.
+- Loop je achter? Kopieer de [referentievault](referentie/) en ga van daaruit verder.
 
-| Bestemming | Formaat en uitvoering |
-| --- | --- |
-| Bewerken in de vault | **Markdown.** Gebruik `# Versieafspraak` en op de volgende regels een lege regel en `- Werk in één gedeeld groepsdocument.` |
-| Publiceren op een webpagina | **HTML.** Gebruik `<h1>Versieafspraak</h1>` en een lijst met `<ul><li>Werk in één gedeeld groepsdocument.</li></ul>`. |
-| Opleveren in een opgelegd sjabloon | **Word.** Gebruik in het `.docx`-sjabloon de stijl **Kop 1** en plaats de zin in een lijst. |
+</details>
 
-Voorspel voor iedere bestemming wat je na het opslaan opent om te controleren of de structuur klopt. Een extensie hernoemen verandert het bestandsformaat niet.
+## 7. Kijk waar je tekst naartoe gaat
 
-**Controlepunt.** Je kiest Markdown voor de drie notities in je vault en kunt uitleggen wanneer HTML of Word past bij een andere bestemming.
+**Opdracht**
 
-## 10. Bewaar je procesbewijs en rond af
+1. Zoek voor jouw chatdienst op: hoelang **bewaart** ze je tekst, en **gebruikt** ze die om modellen te verbeteren? Als voorbeeld: [ChatGPT-gegevensinstellingen](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt) en [chat- en bestandsbewaring](https://help.openai.com/en/articles/8983778-chat-and-file-retention-in-chatgpt).
+2. Zet onderaan `prompt.md` één regel met wat je vond:
 
-Maak in dezelfde map `procesbewijs.md` of open het bestaande voorbeeld als je met een kopie van de referentievault verder werkt. Vul vier korte regels in:
+   ```markdown
+   Gebruik met: [dienst en modus]. Bewaring: [wat de bron zegt of «onbevestigd»]. Alleen niet-gevoelige notities plakken.
+   ```
 
-```markdown
-# Procesbewijs
+**Oefenroute:** gebruik de [fictieve beleidskaart](startbestanden/oefenuitvoer.md#fictieve-beleidskaart) in plaats van stap 1.
 
-- Opdracht en verschil tussen de twee antwoorden:
-- Eén broncontrole en de correctie of beslissing:
-- Gedeelde gegevens of oefenroute, met bron over verwerking, bewaring of hergebruik:
-- Waarom staat dit resultaat in Markdown?
-```
+**Klaar als:** `prompt.md` onderaan die regel heeft.
 
-Een concreet controlebewijs is bijvoorbeeld «De bron noemt B204 alleen voor het feedbackoverleg. Ik verwijderde de presentatierij en liet de datum, tijd en plaats van de presentatie open.» Noteer wat jij in jouw versie werkelijk deed.
+**Waarom dit ertoe doet.** Vanaf het versturen verwerkt de dienst je tekst op afstand. «Niet gebruikt voor training» zegt nog niets over hoelang de dienst je tekst bewaart: dat zijn twee aparte vragen.
 
-**Eindcontrole.** Open de map en wijs de vijf bestanden uit de begintabel aan. Kun je één bevestigde deadline, één taak zonder opgegeven deadline en één open agendadetail aanwijzen? Bewaar de map op dezelfde plaats. In [Ch2](../Ch2/leerpad.md) open je een kopie in VS Code of Zed en werk je verder met dezelfde tekstbestanden.
+Over formaat: je vault staat in Markdown omdat het leesbare tekst blijft en Obsidian het netjes toont. Voor een webpagina gebruik je HTML, voor een opgelegd sjabloon Word. Een extensie hernoemen verandert het formaat niet: `agenda.docx` noemen maakt er nog geen Word-bestand van.
+
+## 8. Uitdaging: een nieuwe notitie in een kwartier
+
+Nu blijkt of je prompt werkt. Je krijgt de notitie van een gemist labo, met nieuwe valkuilen.
+
+**Opdracht**
+
+1. Zet een timer op 15 minuten.
+2. Maak in `miniVault` een map `labo` en kopieer daarin [`labo/lesnotities.md`](startbestanden/labo/lesnotities.md).
+3. Open een nieuw gesprek. Plak je prompt uit `prompt.md`, met de labonotitie op de plaats van `[Plak hier ...]`. Verstuur.
+4. Controleer elke datum, elk uur en elk lokaal tegen de labonotitie, zoals in stap 5.
+5. Bewaar de drie verbeterde bestanden in de map `labo`.
+
+**Oefenroute:** lees [antwoord C](startbestanden/oefenuitvoer.md#c--uitdaging) in plaats van stap 3. Er zitten **twee** fouten in.
+
+**Klaar als:** je `labo`-map vier bestanden bevat en je elke fout hebt gevonden.
+
+Heb je notities van een echte les zonder persoonlijke gegevens? Gebruik die gerust in plaats van het labo, met een toegelaten dienst.
+
+<details>
+<summary>Oplossing voor het labo</summary>
+
+- **To-do.md:** drie taken. Componenten bestellen uiterlijk maandag 14 december 2026 om 12.00 uur. Schakelschema inleveren op Toledo vóór het begin van labo 2. Twee vragen voor de gastspreker voorbereiden, zonder vermelde deadline.
+- **agenda.md:** labo 2 op dinsdag 15 december 2026 van 8.30 tot 11.30 uur in E1.07, en het gastcollege op donderdag 17 december 2026 om 13.30 uur. Het lokaal van het gastcollege wordt nog meegedeeld.
+- **De fouten in C:** het gastcollege staat in E1.07, maar dat lokaal hoort bij het labo. De vragen voor de gastspreker kregen een deadline die de notitie niet geeft.
+
+Vergelijk met de [referentie voor het labo](referentie/labo/).
+
+</details>
+
+In [Ch2](../Ch2/leerpad.md) open je dezelfde map in VS Code of Zed. Laat ze dus staan waar ze staat.
 
 ## Tijdens de live les
 
-Volg dezelfde stappen en wacht na elk controlepunt tot iedereen verder kan. De [Marp-slides](cursus/slides.md) kunnen de uitleg ondersteunen.
+Volg dezelfde stappen en wacht bij elk «klaar als» tot iedereen mee is. De [Marp-slides](cursus/slides.md) ondersteunen de uitleg.
 
 | Verstreken tijd | Stappen |
 | --- | --- |
-| 0–50 min | 1–2 · Werkmap openen en bepalen waar AI helpt |
-| 50–120 min | 3–5 · Twee prompts uitvoeren en vergelijken |
-| 120–135 min | Pauze |
-| 135–190 min | 6–7 · Broncontrole, opslag en links testen |
-| 190–240 min | 8–10 · Datastroom, formaten en eindcontrole |
+| 0–40 min | 1–2 · Werkmap openen en kiezen waar AI helpt |
+| 40–110 min | 3–4 · Vage en precieze opdracht |
+| 110–125 min | Pauze |
+| 125–185 min | 5–6 · Fout vinden en bestanden bewaren |
+| 185–210 min | 7 · Waar je tekst naartoe gaat |
+| 210–240 min | 8 · Uitdaging en nabespreking |

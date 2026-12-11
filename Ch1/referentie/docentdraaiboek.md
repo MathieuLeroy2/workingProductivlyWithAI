@@ -1,103 +1,104 @@
 # Ch1 — Docentdraaiboek
 
-Dit draaiboek is voor een docent die **Doelgericht werken met AI** voor het eerst geeft. De slides zijn een hulpmiddel, niet de volledige les. Gebruik samen met dit draaiboek het [leerpad](../leerpad.md): de slides volgen de stappen 1–10.
+Dit draaiboek is voor een docent die **Doelgericht werken met AI** voor het eerst geeft. De slides zijn een hulpmiddel, niet de volledige les. Gebruik samen met dit draaiboek het [leerpad](../leerpad.md): de slides volgen de stappen 1–8.
+
+## De rode draad
+
+Studenten bouwen één prompt die een rommelige lesnotitie omzet in een samenvatting, een takenlijst en een agenda. Ze vangen een geloofwaardige fout van de AI en bewaren de prompt in `prompt.md`. Op het einde testen ze die prompt op een nieuwe notitie (het labo) en verwerken ze die in een kwartier. Die uitdaging is de beloning en de eindcontrole tegelijk: er is geen apart reflectiebestand en geen quiz over wat ze net deden.
 
 ## Hoe gebruik je de slides
 
-De slides staan in `Ch1/cursus/slides.md`. Open ze in een Marp-viewer of in de presentatiemodus van je editor. De tekst tussen `<!-- ... -->` is een sprekersnotitie: die zie je in de presenter-view, niet op de geprojecteerde slide. De eerste docentslide en de bijlage achteraan hoef je niet aan de studenten te tonen.
+De slides staan in `Ch1/cursus/slides.md`. Open ze in een Marp-viewer of in de presentatiemodus van je editor. De tekst tussen `<!-- ... -->` is een sprekersnotitie. De docentslide en de bijlage hoef je niet te tonen.
 
-De dia's zijn geen vervanging van het leerpad. Elke slide hoort bij een stap; de studenten doen dezelfde handeling op hun laptop. Wacht na elk controlepunt tot de groep mee is.
+Er zijn vier controlepunten: na stap 1, 4, 5 en 6, plus de uitdaging in stap 8. Wacht alleen daar tot de groep mee is. De andere stappen mogen vlot doorlopen.
 
 ## Wat je vooraf klaarzet
 
 | Nodig | Waar het staat | Waarom |
 | --- | --- | --- |
-| Fictieve lesnotitie | [`startbestanden/miniVault/lesnotities.md`](../startbestanden/miniVault/lesnotities.md) | De enige bron voor de hele les. |
-| Oefenantwoorden A en B | [`startbestanden/oefenuitvoer.md`](../startbestanden/oefenuitvoer.md) | Nodig als de chatdienst niet werkt of als studenten offline werken. |
-| Referentievault | [`referentie/`](.) | Om achterblijvers te laten hervatten en om je eigen controle mee te vergelijken. |
-| Slides | [`../cursus/slides.md`](../cursus/slides.md) | Presentatie met docentnotities per slide. |
-| Timer | — | De les duurt 4 uur met één pauze. |
+| Fictieve lesnotitie | [`startbestanden/miniVault/lesnotities.md`](../startbestanden/miniVault/lesnotities.md) | Bron voor stap 1–7. |
+| Labonotitie | [`startbestanden/labo/lesnotities.md`](../startbestanden/labo/lesnotities.md) | Bron voor de uitdaging in stap 8. |
+| Oefenantwoorden A, B en C | [`startbestanden/oefenuitvoer.md`](../startbestanden/oefenuitvoer.md) | Offline route, en de foute agenda in B en C. |
+| Referentievault | [`referentie/`](.) en [`referentie/labo/`](labo/) | Om achterblijvers te laten hervatten. |
+| Slides | [`../cursus/slides.md`](../cursus/slides.md) | Presentatie met docentnotities. |
+| Timer | — | Vier uur met één pauze, en 15 minuten voor de uitdaging. |
 | Chatdienst of offline route | — | Kies vooraf wat in jouw groep is toegelaten. |
 
-Open voor de les `lesnotities.md`, `oefenuitvoer.md` en de referentievault in aparte vensters. Test de chatdienst met een fictieve vraag. Werkt die niet, zeg dan tijdig dat de groep de offline route volgt. De oefenuitvoer is dan geen reserve meer, maar de hoofdroute.
+Test de chatdienst vooraf met een fictieve vraag. Werkt die niet, zeg dan tijdig dat de groep de offline route volgt.
 
-## De vaste feiten van deze case
-
-Deze antwoorden moet je niet uit het hoofd kennen, maar je moet ze wel kunnen aanwijzen in de bron.
+## De vaste feiten
 
 | Feit | Waarde | Waar het staat |
 | --- | --- | --- |
-| Lokaal van het feedbackoverleg | B204 | `lesnotities.md`, onder **Afspraak** |
-| Feedbackoverleg | Woensdag 9 december 2026, 14.00–14.30 uur | `lesnotities.md`, onder **Afspraak** |
+| Feedbackoverleg | Woensdag 9 december 2026, 14.00–14.30 uur, B204 | `lesnotities.md`, onder **Afspraak** |
 | Taak 1 | Voorstel voor één dia plaatsen, uiterlijk dinsdag 8 december 2026 om 18.00 uur | `lesnotities.md`, onder **Wat je moet doen** |
-| Taak 2 | Feedback op je eigen voorstel lezen, uiterlijk woensdag 9 december 2026 om 12.00 uur | `lesnotities.md`, onder **Wat je moet doen** |
-| Taak 3 | Na het overleg de gekozen feedback verwerken | `lesnotities.md`, onder **Wat je moet doen**; **geen deadline vermeld** |
-| Definitieve presentatie | Datum, tijd en lokaal staan **niet** in de bron | `lesnotities.md`; alleen als open punt benoemen |
+| Taak 2 | Feedback op je eigen voorstel lezen, uiterlijk woensdag 9 december 2026 om 12.00 uur | idem |
+| Taak 3 | Na het overleg de gekozen feedback verwerken, **geen deadline** | idem |
+| Definitieve presentatie | Datum, tijd en lokaal staan **niet** in de bron | alleen als open punt |
 
-De verleiding zit in de foutieve oefenuitvoer: daar staat de presentatie op vrijdag 11 december 2026 om 16.00 uur in B204. Dat is **bewust fout**. B204 hoort bij het feedbackoverleg. De presentatiegegevens blijven open.
+De foute rij in antwoord B (presentatie op vrijdag 11 december 2026 om 16.00 uur in B204) is **bewust fout**. B204 hoort bij het feedbackoverleg.
+
+**Labo (uitdaging).** Componenten bestellen uiterlijk maandag 14 december 2026 om 12.00 uur. Schakelschema op Toledo vóór het begin van labo 2. Twee vragen voor de gastspreker, **geen deadline**. Labo 2: dinsdag 15 december 2026, 8.30–11.30 uur, E1.07. Gastcollege: donderdag 17 december 2026 om 13.30 uur, **lokaal nog mee te delen**.
+
+Antwoord C bevat twee bewuste fouten: het gastcollege in E1.07, en een deadline (woensdag 16 december) voor de vragen aan de gastspreker.
 
 ## Slide per slide
 
-| Slide | Leerpad | Wat je doet | Wat je vraagt of verwacht |
+| Slide | Leerpad | Wat je doet | Wat je verwacht |
 | --- | --- | --- | --- |
-| **Doelgericht werken met AI** | Intro | Open met de vraag wanneer je AI-uitvoer durft door te geven aan je groep. | Verwachte antwoorden: als je de bron kunt aanwijzen, als de groep de afspraken kan terugvinden, als ontbrekende informatie zichtbaar blijft. |
-| **Samenwerken aan een groepspresentatie** | Intro | Toon de drie bestanden en de drie vragen: onthouden, doen, plannen. | Studenten zien dat één bron drie verschillende soorten uitvoer oplevert. |
-| **Open eerst de mini-vault** | Stap 1 | Open `miniVault` in Obsidian of in een teksteditor. Wacht tot iedereen de bron ziet. | Iedereen ziet de titel «Samenwerken aan een groepspresentatie». Lukt Obsidian niet, ga verder met de teksteditor. |
-| **Een vault is een map** | Stap 1 | Wijs dezelfde notitie aan in Obsidian en in de bestandsbeheerder. | Verwachte observatie: `lesnotities` in Obsidian is hetzelfde bestand als `lesnotities.md` op schijf. |
-| **Lees de bron** | Stap 1–2 | Laat studenten eerst zelf lezen en met een buur overleggen. | Rolverdeling, feedbackronde en versieafspraak zijn afspraken. De taken en het overleg zijn acties of agendamomenten. |
-| **Welke taak geef je aan AI?** | Stap 2 | Laat per rij kiezen: zelf doen, AI laten helpen en controleren, of eerst een bevestigde bron zoeken. | De samenvattingstaak is AI-werk met controle. B204 vind je sneller zelf. De presentatieplanning ontbreekt; die vraag los je niet met AI op. |
-| **Kijk vóór je iets verstuurt** | Stap 3 | Toon dat alleen de fictieve tekst meegaat. Koppelingen blijven uit. | Verwachte observatie: de rest van de vault en echte studiegegevens zijn hier overbodig. |
-| **Probeer een vage opdracht** | Stap 3 | Open een nieuw gesprek en gebruik alleen «Vat deze les samen.» | Verwachte uitkomst: één alinea of korte samenvatting, geen drie bestanden en geen afvinklijst. |
-| **Waarover moest de chat gokken?** | Stap 3 | Vergelijk de vage prompt met het antwoord. | De chat kiest zelf het publiek, het formaat en de mate van detail. Dat zijn de keuzes die jij openliet. |
-| **Geef richting aan de opdracht** | Stap 4 | Vul samen de vijf onderdelen in: doel, publiek, context, formaat, criteria. | Een criterium is toetsbaar als je het achteraf in de uitvoer kunt controleren. |
-| **Zeg wat in elk bestand hoort** | Stap 4 | Maak de driedeling concreet. | Samenvatting: de drie kernbegrippen. To-do: drie expliciete taken, met deadlines waar de bron ze geeft. Agenda: alleen het feedbackoverleg. |
-| **Probeer de duidelijke opdracht** | Stap 4 | Open opnieuw een nieuw gesprek. Plak de volledige lesnotitie onder de prompt. | Verwachte uitkomst: drie afzonderlijke Markdown-blokken met bestandsnamen. |
-| **Vergelijk op je criteria** | Stap 5 | Zet beide antwoorden naast elkaar. | Laat studenten één verschil verklaren met een regel uit de tweede prompt. |
-| **Klopt deze afspraak?** | Stap 6 | Toon de bewust foute zin over de presentatie. | Laat datum, tijd, plaats en gebeurtenis apart controleren. B204 hoort bij het feedbackoverleg, niet bij de presentatie. |
-| **Brongegevens horen bij hun gebeurtenis** | Stap 6 | Laat de foutieve presentatierij schrappen. | Alleen het feedbackoverleg blijft als bevestigde afspraak over. De presentatiegegevens blijven open. |
-| **Controleer de samenvatting** | Stap 6 | Laat elk kernbegrip in eigen woorden terugleiden naar de bron. | De groep kiest tijdens het overleg welke feedback ze verwerkt. |
-| **Controleer de taken** | Stap 6 | Vergelijk de drie taken met de bron. | Taak 3 heeft geen deadline. «Na het overleg» is een volgorde, geen datum. |
-| **Controleer de agenda** | Stap 6 | Toon de enige bevestigde afspraak. | Woensdag 9 december 2026, 14.00–14.30 uur, B204. De presentatie hoort er niet in. |
-| **Bewaar de drie bestanden zelf** | Stap 7 | Toon het aanmaken van één bestand. Laat studenten de andere twee zelf doen. | In Obsidian: `Ctrl+N` of `Cmd+N`, naam zonder `.md`. In een teksteditor: volledige bestandsnaam. |
-| **Leg de bronlink** | Stap 7 | Toon de link in de leesweergave en laat studenten klikken. | De link `[Lesnotities](lesnotities.md)` moet uitkomen bij de ongewijzigde bron. |
-| **Welke gegevens gaan mee?** | Stap 8 | Bespreek tekst plakken, bestand bijvoegen en een gekoppelde tool. | Vandaag gaat alleen de geselecteerde fictieve tekst mee. Koppelingen blijven uit. |
-| **Volg de gegevens na verzending** | Stap 8 | Zoek samen de officiële documentatie van de gekozen dienst. | Noteer dienst, accounttype of modus, bron en raadpleegdatum. Laat «onbevestigd» staan waar de bron jouw situatie openlaat. |
-| **Kies het formaat voor de bestemming** | Stap 9 | Vergelijk Markdown, HTML en Word met dezelfde inhoud. | Markdown past bij de vault. HTML past bij een webpagina. Word past bij een opgelegd sjabloon. |
-| **Toon je resultaat** | Stap 7 en 10 | Laat duo's de bronlink en één inhoudelijke beslissing controleren. | Verwachte uitleg: één correctie en één datakeuze, met de open presentatiegegevens. |
-| **Wanneer kun je de afspraken doorgeven?** | Eindcontrole | Neem de openingsvraag opnieuw op. | Je kunt elke concrete afspraak naar de bron terugleiden en de groep weet welke informatie nog ontbreekt. |
+| **Doelgericht werken met AI** | Intro | Vraag wie al eens een AI-antwoord doorstuurde zonder na te lezen. | Herkenbare verhalen. Zet de toon: snel én betrouwbaar. |
+| **Je hebt een les gemist** | Intro | Toon de drie bestanden en `prompt.md`. Kondig de uitdaging aan. | Studenten weten dat ze op het einde iets nieuws moeten verwerken. |
+| **Open eerst de mini-vault** | Stap 1 | Laat `miniVault` openen. **Controlepunt.** | Iedereen ziet «Samenwerken aan een groepspresentatie». |
+| **Een vault is een map** | Stap 1 | Toon dezelfde notitie in Obsidian en de bestandsbeheerder. | `lesnotities` is hetzelfde bestand als `lesnotities.md`. |
+| **Welke taak geef je aan AI?** | Stap 2 | Laat per rij kort stemmen. | Indeling: AI met controle. B204: zelf zoeken. Presentatie: ontbreekt. |
+| **Kijk vóór je iets verstuurt** | Stap 3 | Toon dat alleen de fictieve tekst meegaat. | Geen koppelingen, geen uploads. |
+| **Probeer een vage opdracht** | Stap 3 | «Vat deze les samen.» | Eén alinea, geen takenlijst of agenda. |
+| **Waarover moest de chat gokken?** | Stap 3 | Laat één keuze aanwijzen die de chat zelf maakte. | Publiek, vorm, omgang met ontbrekende gegevens. |
+| **Bouw een precieze opdracht** | Stap 4 | Overloop de onderdelen. Laat een voorspelling noteren. | Drie taken, één afspraak. |
+| **Probeer de precieze opdracht** | Stap 4 | Nieuw gesprek. **Controlepunt.** | Drie aparte blokken. Anders verder met B. |
+| **Vind de fout** | Stap 5 | Geef duo's twee minuten. **Controlepunt.** | De presentatierij. B204 hoort bij het overleg. |
+| **Wat de bron echt zegt** | Stap 5 | Laat de eigen blokken verbeteren. | Taak 3 zonder deadline, presentatie als open punt. |
+| **Bewaar je bestanden en je prompt** | Stap 6 | Toon één bestand en de bronlink. **Controlepunt.** | Vijf bestanden, werkende links, `prompt.md` met de bijsturing. |
+| **Waar gaat je tekst naartoe?** | Stap 7 | Zoek samen de documentatie van de dienst. | Eén regel onderaan `prompt.md`. «Niet voor training» ≠ niet bewaard. |
+| **Welk formaat voor welke bestemming?** | Stap 7 | Kort. | Markdown voor de vault. |
+| **Uitdaging · 15 minuten** | Stap 8 | Zet een zichtbare timer. | Labo verwerkt met de eigen prompt, twee fouten gevonden. |
+| **Wat ving je prompt niet op?** | Stap 8 | Laat twee of drie studenten een promptaanpassing tonen. | Een verbeterde `prompt.md`. |
 
 ## Tijdsindeling
 
 | Verstreken tijd | Wat |
 | --- | --- |
-| 0–50 min | Stap 1–2: werkmap openen en bepalen waar AI helpt |
-| 50–120 min | Stap 3–5: twee prompts uitvoeren en vergelijken |
-| 120–135 min | Pauze |
-| 135–190 min | Stap 6–7: broncontrole, opslag en links testen |
-| 190–240 min | Stap 8–10: datastroom, formaten en eindcontrole |
+| 0–40 min | Stap 1–2: werkmap openen en kiezen waar AI helpt |
+| 40–110 min | Stap 3–4: vage en precieze opdracht |
+| 110–125 min | Pauze |
+| 125–185 min | Stap 5–6: fout vinden en bestanden bewaren |
+| 185–210 min | Stap 7: gegevens en formaat |
+| 210–240 min | Stap 8: uitdaging en nabespreking |
 
-Deze indeling staat ook in het leerpad. Wijkt je groep af, houd dan minstens de pauze en de broncontrole over.
+Loopt de groep achter, kort dan stap 7 in. De uitdaging valt niet weg: daar zien studenten wat ze eraan hebben.
 
 ## Veelgemaakte fouten en wat je zegt
 
 | Situatie | Wat je doet |
 | --- | --- |
-| Een student heeft Obsidian niet | Laat de volledige les in een teksteditor doen. De inhoud en de bestanden blijven hetzelfde. |
-| De chatdienst werkt niet | Schakel over naar de offline route met `oefenuitvoer.md`. Zeg duidelijk dat er dan niets verzonden wordt. |
-| Een student kopieert de foutieve presentatierij | Vraag naar de bronzin bij die gebeurtenis. Laat de student zelf vaststellen dat de presentatiegegevens ontbreken. |
-| Een student plakt de buitenste codehekken mee | Toon het verschil tussen het codeblok en de inhoud. Verwijder de buitenste backticks voor je plakt. |
-| Een bestand heet `lesnotities.md.txt` | Toon de volledige extensie in de bestandsbeheerder en hernoem naar `lesnotities.md`. |
-| Een student wil de presentatie toch invullen | Laat «datum, tijd en plaats niet vermeld» als open punt staan. De groep heeft later een bevestigde planning nodig. |
-| De bronlink opent niet | Controleer of het bestand naast de drie resultaten staat en of de naam exact `lesnotities.md` is. |
+| Een student heeft Obsidian niet | Laat de volledige les in een teksteditor doen. |
+| De chatdienst werkt niet | Offline route met `oefenuitvoer.md`. Er wordt dan niets verzonden. |
+| Een student kopieert de foutieve presentatierij | Vraag naar de bronzin bij die gebeurtenis. |
+| Een student plakt de buitenste codehekken mee | Toon het verschil tussen het codeblok en de inhoud. |
+| Een bestand heet `lesnotities.md.txt` | Toon de extensie en hernoem naar `lesnotities.md`. |
+| De bronlink opent niet | Controleer of `lesnotities.md` in dezelfde map staat. |
+| In de uitdaging werkt de bronlink niet | De labonotitie moet als `lesnotities.md` in `labo/` staan, naast de drie nieuwe bestanden. |
+| Een student vindt in C maar één fout | Vraag bij elke datum, elk uur en elk lokaal: bij welke afspraak staat dit in de bron? |
+| Een student wil een echte notitie gebruiken | Mag, als ze geen persoonlijke gegevens bevat en de dienst toegelaten is. |
 
 ## Als je maar één lesuur hebt
 
-Behoud de kern: stap 1, 3, 4, 6 en 7. Laat stap 2, 5 en 8–9 als zelfstudie of huiswerk. De broncontrole uit stap 6 mag niet wegvallen: dat is het leerdoel van het hoofdstuk.
+Behoud stap 1, 4, 5 en 8. Laat stap 2, 3, 6 en 7 als zelfstudie. De fout vinden en de uitdaging mogen niet wegvallen.
 
-## Wat studenten na deze les moeten kunnen
+## Wat studenten na deze les kunnen
 
 - Een vage en een precieze prompt vergelijken en het verschil verklaren.
-- Een bevestigde afspraak van een verzonnen of ontbrekende afspraak onderscheiden.
+- Een bevestigde afspraak onderscheiden van een verzonnen of ontbrekende.
 - Drie Markdown-bestanden met een werkende bronlink opslaan.
-- Voor één datakeuze uitleggen wat er met de fictieve tekst kan gebeuren.
-- Benoemen welke presentatiegegevens nog ontbreken.
+- Een eigen prompt hergebruiken op een nieuwe notitie en de fouten eruit halen.
+- Uitleggen wat de gebruikte dienst met geplakte tekst kan doen.

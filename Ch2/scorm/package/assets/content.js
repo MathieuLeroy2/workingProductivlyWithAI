@@ -12,6 +12,7 @@
     "Geef de datum, het begin- en einduur, het lokaal en de letterlijke bronzin.\n" +
     "Meld het als je de afspraak niet kunt bevestigen. Wijzig geen bestanden.";
 
+
   var VOORBEREIDING =
     "# Feedbackoverleg voorbereiden\n" +
     "\n" +
@@ -19,34 +20,48 @@
     "\n" +
     "[Lesnotities](../lesnotities.md)";
 
-  var EINDBOOM =
-    "Vault Ch2/\n" +
-    "└── miniVaultOefening/\n" +
-    "    ├── agenda.md\n" +
-    "    ├── lesnotities.md\n" +
-    "    ├── procesbewijs.md\n" +
-    "    ├── samenvatting.md\n" +
-    "    ├── To-do.md\n" +
-    "    ├── archief/\n" +
-    "    │   └── overlegVoorbereidingWeek2.md\n" +
-    "    └── voorbereiding/\n" +
-    "        └── overlegVoorbereiding.md";
+  var LABO2_START =
+    "# Labo 2 en gastcollege voorbereiden\n" +
+    "\n" +
+    "- Labo 2: … [Bron](../berichten/…)\n" +
+    "- Gastcollege: … [Bron](../berichten/…)";
+
+  var BERICHTEN = [
+    ["2026-12-07-docent.md", "Labo 2 van het sensorproject is op dinsdag 15 december 2026 van 8.30 tot 11.30 uur in lokaal E1.07. Neem je labojournaal mee."],
+    ["2026-12-08-secretariaat.md", "Het gastcollege over industriële sensoren op donderdag 17 december 2026 om 13.30 uur vindt plaats in auditorium A."],
+    ["2026-12-09-groep.md", "Wie zet zijn schakelschema al in de gedeelde map? Graag vóór maandagavond, dan kan ik ernaar kijken. Ik denk dat labo 2 nog altijd in E1.07 is."],
+    ["2026-12-10-docent.md", "Update: labo 2 verhuist wegens onderhoud naar lokaal E2.12. Dag en uur blijven hetzelfde."]
+  ];
+
+  function opdracht(items) {
+    return '<div class="block note"><h3>Opdracht</h3><ol>' +
+      items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ol></div>";
+  }
+  function uitleg(title, html) {
+    return '<div class="block learn"><h3>' + title + "</h3>" + html + "</div>";
+  }
+  function hulp(title, html) {
+    return '<details class="solution"><summary>' + title + "</summary>" + html + "</details>";
+  }
+  function editors(vs, zed) {
+    return "<ul><li><strong>VS Code:</strong> " + vs + "</li><li><strong>Zed:</strong> " + zed + "</li></ul>";
+  }
 
   var SVG_ROADMAP = `
 <svg viewBox="0 0 760 190" role="img" aria-labelledby="rmTitle rmDesc">
   <title id="rmTitle">Route van het leerpad in twee weken</title>
-  <desc id="rmDesc">Week 2 omvat stap 1 tot 5: editor klaarzetten, projectmap openen, zoeken, preview en hervatten. Week 3 omvat stap 6 tot 10: hervatten, mappen maken, archiefkopie, terminal en resultaat onderbouwen.</desc>
+  <desc id="rmDesc">Week 2 omvat stap 1 tot 4: editor klaarzetten, projectmap openen, zoeken en preview. Week 3 omvat stap 5 tot 8: voorbereiding, archiefkopie, terminal en de speurtocht. resultaat onderbouwen.</desc>
   <defs><marker id="rmArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0f766e"/></marker></defs>
   <rect x="20" y="30" width="330" height="130" rx="12" fill="#ffffff" stroke="#d3dee3"/>
   <text x="185" y="60" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">Week 2</text>
-  <text x="185" y="86" text-anchor="middle" font-size="13" fill="#4a5c66">Stap 1–5</text>
+  <text x="185" y="86" text-anchor="middle" font-size="13" fill="#4a5c66">Stap 1–4</text>
   <text x="185" y="112" text-anchor="middle" font-size="13" fill="#14232b">Editor klaarzetten</text>
   <text x="185" y="132" text-anchor="middle" font-size="13" fill="#14232b">Openen, zoeken en lezen</text>
   <rect x="410" y="30" width="330" height="130" rx="12" fill="#ffffff" stroke="#d3dee3"/>
   <text x="575" y="60" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">Week 3</text>
-  <text x="575" y="86" text-anchor="middle" font-size="13" fill="#4a5c66">Stap 6–10</text>
-  <text x="575" y="112" text-anchor="middle" font-size="13" fill="#14232b">Bewerken en organiseren</text>
-  <text x="575" y="132" text-anchor="middle" font-size="13" fill="#14232b">Hervatten en onderbouwen</text>
+  <text x="575" y="86" text-anchor="middle" font-size="13" fill="#4a5c66">Stap 5–8</text>
+  <text x="575" y="112" text-anchor="middle" font-size="13" fill="#14232b">Bewerken en archiveren</text>
+  <text x="575" y="132" text-anchor="middle" font-size="13" fill="#14232b">Uitdaging: de speurtocht</text>
   <line x1="350" y1="95" x2="408" y2="95" stroke="#0f766e" stroke-width="2" marker-end="url(#rmArrow)"/>
   <text x="380" y="180" text-anchor="middle" font-size="13" fill="#4a5c66">Eén editor voor alle stappen: VS Code of Zed.</text>
 </svg>`;
@@ -54,7 +69,7 @@
   var SVG_TREE = `
 <svg viewBox="0 0 760 300" role="img" aria-labelledby="treeTitle treeDesc">
   <title id="treeTitle">Eindstructuur van de oefenmap</title>
-  <desc id="treeDesc">De hoofdmap miniVaultOefening bevat vijf Markdown-bestanden, een map voorbereiding met overlegVoorbereiding.md en een map archief met overlegVoorbereidingWeek2.md.</desc>
+  <desc id="treeDesc">De hoofdmap miniVaultOefening bevat vijf Markdown-bestanden (met prompt.md), een map voorbereiding met overlegVoorbereiding.md en een map archief met overlegVoorbereidingWeek2.md.</desc>
   <rect x="20" y="20" width="720" height="260" rx="14" fill="#fbfefd" stroke="#0f766e" stroke-width="2"/>
   <rect x="40" y="40" width="220" height="34" rx="8" fill="#e3f4f1" stroke="#0f766e" stroke-width="2"/>
   <text x="150" y="62" text-anchor="middle" font-size="14" font-weight="700" fill="#0b5a54">miniVaultOefening/</text>
@@ -71,7 +86,7 @@
   <rect x="180" y="112" width="520" height="24" rx="5" fill="#ffffff" stroke="#d3dee3"/>
   <text x="194" y="129" font-size="13" fill="#14232b">lesnotities.md</text>
   <rect x="180" y="140" width="520" height="24" rx="5" fill="#ffffff" stroke="#d3dee3"/>
-  <text x="194" y="157" font-size="13" fill="#14232b">procesbewijs.md</text>
+  <text x="194" y="157" font-size="13" fill="#14232b">prompt.md</text>
   <rect x="180" y="168" width="520" height="24" rx="5" fill="#ffffff" stroke="#d3dee3"/>
   <text x="194" y="185" font-size="13" fill="#14232b">samenvatting.md</text>
   <rect x="180" y="196" width="520" height="24" rx="5" fill="#ffffff" stroke="#d3dee3"/>
@@ -85,7 +100,7 @@
   var SVG_SEARCH = `
 <svg viewBox="0 0 760 270" role="img" aria-labelledby="seTitle seDesc">
   <title id="seTitle">Zoeken op bestandsnaam en op inhoud</title>
-  <desc id="seDesc">Ctrl+P of Cmd+P zoekt een bestand op naam en opent To-do.md. Ctrl+Shift+F of Cmd+Shift+F zoekt tekst in het hele project en toont de regel met B204 in lesnotities.md, agenda.md en procesbewijs.md.</desc>
+  <desc id="seDesc">Ctrl+P of Cmd+P zoekt een bestand op naam en opent To-do.md. Ctrl+Shift+F of Cmd+Shift+F zoekt tekst in het hele project en toont de regel met B204 in lesnotities.md en agenda.md.</desc>
   <rect x="20" y="20" width="340" height="230" rx="12" fill="#ffffff" stroke="#d3dee3"/>
   <text x="190" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">Zoeken op bestandsnaam</text>
   <rect x="40" y="66" width="300" height="30" rx="6" fill="#e3f4f1" stroke="#bfe3dd"/>
@@ -104,8 +119,6 @@
   <text x="434" y="152" font-size="12" fill="#14232b">lesnotities.md · regel met B204</text>
   <rect x="420" y="166" width="300" height="26" rx="5" fill="#f8fafb" stroke="#d3dee3"/>
   <text x="434" y="184" font-size="12" fill="#4a5c66">agenda.md · B204</text>
-  <rect x="420" y="198" width="300" height="26" rx="5" fill="#f8fafb" stroke="#d3dee3"/>
-  <text x="434" y="216" font-size="12" fill="#4a5c66">procesbewijs.md · B204</text>
   <text x="570" y="240" text-anchor="middle" font-size="12" fill="#4a5c66">Je ziet de regels; controleer de bron.</text>
 </svg>`;
 
@@ -126,761 +139,293 @@
   <text x="380" y="232" text-anchor="middle" font-size="13" fill="#4a5c66">Eén map hoger, dan de bron openen.</text>
 </svg>`;
 
+
   window.COURSE = {
     id: "ch2",
     kicker: "Hoofdstuk 2 · Elektronica-ICT",
     title: "Werken in VS Code en Zed",
-    mission: "Ontgrendel je oefenvault in de editor: vinden, bewerken, archiveren en het pad bewijzen.",
+    mission: "Open je vault als project, zoek in alle bestanden tegelijk, en haal in tien minuten uit vier berichten de afspraak die echt geldt.",
     objectives: [
-      "Open de juiste projectmap.",
-      "Vind een bestand en een bronregel.",
-      "Bewaar een archiefkopie met een werkende link."
+      "Open de juiste map als project.",
+      "Vind een bestand op naam en een regel op inhoud.",
+      "Win de speurtocht: de nieuwste afspraak, met een bronlink."
     ],
     intro: {
       eyebrow: "Hoofdstuk 2 · Elektronica-ICT · eerste jaar",
       title: "Werken in VS Code en Zed",
       lead:
-        "In Ch1 maakte je in Obsidian een mini-vault over een groepspresentatie. Die vault is ook een gewone map met Markdown-bestanden. In dit hoofdstuk open je een oefenkopie in een editor.",
+        "Je notities staan verspreid over losse bestanden en berichten. Die ene afspraak zoek je bestand per bestand, en net als je ze vindt, blijkt er een nieuwer bericht te zijn dat alles verandert.",
       body:
-        "<p>Je zoekt de bron van het feedbackoverleg, schrijft een voorbereiding en bewaart een archiefkopie. Volgende les leg je deze toestand vast met Git. Je ziet dezelfde handelingen in <strong>VS Code</strong> en <strong>Zed</strong>. Gebruik één editor voor alle stappen. VS Code is de standaardroute voor de live demo; je kunt de volledige oefening ook in Zed uitvoeren. Werk met de fictieve bestanden op je laptop.</p>" +
-        '<div class="block note"><h3>Wat heb je hieraan?</h3>' +
-        "<p>Je notities staan verspreid over losse bestanden: een agenda hier, een takenlijst daar, een samenvatting die je ooit ergens hebt opgeslagen. Je zoekt je suf naar die ene afspraak, opent bestanden één voor één en verliest je aanpassingen zodra je het venster sluit. De volgende dag weet je niet meer waar je gebleven was, en je maakt per ongeluk een tweede versie van hetzelfde bestand.</p>" +
-        "<p>In dit hoofdstuk open je je hele vault als één project in VS Code of Zed. Je leert in alle bestanden tegelijk zoeken, mappen en kopieën beheren en je werk hervatten waar je stopte. Zo vind je alles terug zonder te gokken, en je legt meteen de basis voor Git en voor een agent die later in dezelfde map werkt.</p>" +
-        "</div>" +
+        "<p>In dit hoofdstuk open je je vault als één project in <strong>VS Code</strong> of <strong>Zed</strong>. Je doorzoekt alles tegelijk, maakt mappen en kopieën, en vindt je werk de volgende week terug.</p>" +
+        '<div class="block note"><h3>Wat je aan het eind kunt</h3>' +
+        "<p>In tien minuten uit vier berichten de juiste, nieuwste afspraak halen, met een link naar het bericht dat het bewijst. Dezelfde map gebruik je in Ch3 voor Git.</p></div>" +
         '<div class="block learn"><h3>Zo werkt dit pakket</h3><ul>' +
-        "<li>Je doorloopt <strong>tien stappen</strong> in twee weken. Elke stap heeft een controlepunt.</li>" +
-        "<li><strong>Volgende</strong> wordt actief zodra je het controlepunt van de stap hebt afgerond.</li>" +
-        "<li>Je kunt eerdere stappen altijd opnieuw openen. Je voortgang wordt bewaard, ook als je tussentijds stopt.</li>" +
-        "<li>Je verdient <strong>XP en badges</strong> per afgeronde stap. Je hebt <strong>geen account of AI-API</strong> nodig.</li>" +
+        "<li><strong>Zeven stappen</strong> over twee weken en een <strong>uitdaging</strong> als eindcontrole.</li>" +
+        "<li>Elke stap begint met een <strong>opdracht</strong>. Kies één editor en gebruik die overal.</li>" +
+        "<li>Je voortgang wordt bewaard, ook als je tussentijds stopt.</li>" +
         "</ul></div>" +
-        fig(SVG_ROADMAP, "Week 2: editor klaarzetten, projectmap openen, zoeken en hervatten. Week 3: mappen maken, archiefkopie, terminal en resultaat onderbouwen.") +
+        fig(SVG_ROADMAP, "Week 2: klaarzetten, openen, zoeken en preview. Week 3: voorbereiding, archief, terminal en de speurtocht.") +
         '<div class="block note"><h3>Wat blijft waar?</h3>' +
         "<p>Wat je in dit pakket typt, blijft op je eigen toestel. Naar het LMS gaan alleen je voortgang, je behaalde controlepunten en je voltooiing. Er is geen score.</p></div>" +
-        "<h2>De oefenmap die je gebruikt</h2>" +
-        '<div class="table-wrap"><table>' +
-        "<tr><th>Editor</th><th>Wat je gebruikt</th></tr>" +
-        "<tr><td>VS Code</td><td><strong>Explorer</strong> toont je project. Hoofdroute in de live demo.</td></tr>" +
-        "<tr><td>Zed</td><td><strong>Project Panel</strong> toont je project. Volledige tweede route.</td></tr>" +
-        "</table></div>" +
-        "<p>Download de oefenmap met de vijf fictieve Markdown-bestanden. Je kunt ook elk bestand apart bewaren.</p>" +
-        '<p><a class="btn-download" href="downloads/miniVaultOefening.zip" download>⬇ Download miniVaultOefening.zip</a></p>' +
-        '<p class="field-help">De zip bevat <code>agenda.md</code>, <code>lesnotities.md</code>, <code>procesbewijs.md</code>, <code>samenvatting.md</code> en <code>To-do.md</code>. Gebruik de losse bestanden als je ze liever zelf in een map zet.</p>' +
-        '<p class="field-help">Losse bestanden: ' +
-        '<a href="downloads/lesnotities.md" download>lesnotities.md</a> · ' +
-        '<a href="downloads/To-do.md" download>To-do.md</a> · ' +
-        '<a href="downloads/agenda.md" download>agenda.md</a> · ' +
-        '<a href="downloads/samenvatting.md" download>samenvatting.md</a> · ' +
-        '<a href="downloads/procesbewijs.md" download>procesbewijs.md</a> · ' +
-        '<a href="downloads/voorbeeldAgentZoekactie.md" download>voorbeeldAgentZoekactie.md</a>.</p>' +
-        "<p>De fictieve groepspresentatie is de doorlopende case. Aan het einde heb je op je eigen laptop een werkende oefenmap met twee nieuwe bestanden.</p>" +
         '<details class="solution"><summary>Tijdsindeling voor de live lessen</summary>' +
         '<div class="table-wrap"><table>' +
         "<tr><th>Verstreken tijd</th><th>Week 2</th><th>Week 3</th></tr>" +
-        "<tr><td>0–30 min</td><td>Stap 1 · Editor en oefenmap klaarzetten</td><td>Stap 6 · Hervatten, deadline en overleg onderscheiden</td></tr>" +
-        "<tr><td>30–60 min</td><td>Stap 2 · Projectmap en de bestandsboom</td><td>Stap 7 · Mappen maken in beide editors</td></tr>" +
-        "<tr><td>60–95 min</td><td>Stap 3 · Zoek een naam en een bronregel. Laatste 5 min: docentdemo met de agent</td><td>Stap 7 · Markdown schrijven, opslaan en tonen</td></tr>" +
-        "<tr><td>95–120 min</td><td>Stap 4 · Opdrachtpalet en preview</td><td>Stap 8 · Archiefkopie voordoen en meedoen</td></tr>" +
+        "<tr><td>0–40 min</td><td>Stap 1 · Editor en oefenmap</td><td>Stap 5 · Hervatten en mappen maken</td></tr>" +
+        "<tr><td>40–80 min</td><td>Stap 2 · Map als project openen</td><td>Stap 5 · Voorbereiding en link</td></tr>" +
+        "<tr><td>80–120 min</td><td>Stap 3 · Zoeken, daarna de agentdemo</td><td>Stap 6 · Archiefkopie</td></tr>" +
         "<tr><td>120–135 min</td><td>Pauze</td><td>Pauze</td></tr>" +
-        "<tr><td>135–175 min</td><td>Stap 3–4 · Bronregel en opmaak zelf terugvinden</td><td>Stap 8 · Beide bestanden en hun bronlinks controleren</td></tr>" +
-        "<tr><td>175–210 min</td><td>Stap 5 · Sluiten en hervatten met een medestudent</td><td>Stap 9 · Terminal openen en het pad controleren</td></tr>" +
-        "<tr><td>210–240 min</td><td>Bron, pad en hervatpunt tonen</td><td>Stap 10 · Eindcontrole en brug naar Git</td></tr>" +
+        "<tr><td>135–190 min</td><td>Stap 3 · Zelf zoeken in duo's</td><td>Stap 7 · Terminal</td></tr>" +
+        "<tr><td>190–240 min</td><td>Stap 4 · Preview, sluiten en heropenen</td><td>Uitdaging en nabespreking</td></tr>" +
         "</table></div></details>"
     },
     steps: [
       {
         title: "Zet je editor en de oefenmap klaar",
-        learn:
-          "Een <strong>editor</strong> opent een map met tekstbestanden en toont die als een project. Je kiest één editor voor alle stappen: <strong>VS Code</strong> of <strong>Zed</strong>. De oefenmap bevat dezelfde vijf fictieve Markdown-bestanden als je Ch1-vault.",
+        learn: "Je maakt een oefenkopie van je Ch1-vault, zodat je vrij kunt proberen.",
         do:
-          "<p>Start je gekozen editor. Is die nog niet geïnstalleerd, kies de stabiele versie voor je besturingssysteem. Volg op een beheerde laptop de installatiemethode van de opleiding.</p>" +
-          '<div class="table-wrap"><table>' +
-          "<tr><th>Systeem</th><th>VS Code</th><th>Zed</th></tr>" +
-          "<tr><td>Windows</td><td>Open de <strong>User Installer</strong> (<code>.exe</code>) en volg de stappen. Start via het menu Start.</td><td>Open de stabiele Windows-installer en volg de stappen. Start via het menu Start.</td></tr>" +
-          "<tr><td>macOS</td><td>Open de <code>.dmg</code> en sleep <strong>Visual Studio Code</strong> naar <strong>Apps</strong>. Open de app daar.</td><td>Open de stabiele Mac-download en plaats <strong>Zed</strong> in <strong>Apps</strong>. Open de app daar.</td></tr>" +
-          "<tr><td>Linux</td><td>Gebruik het pakket voor jouw distributie, bijvoorbeeld <code>.deb</code> voor Debian of Ubuntu en <code>.rpm</code> voor Fedora. Installeer volgens de officiële gids en start via het toepassingenmenu.</td><td>Gebruik de Linux-route uit de officiële installatiegids. Laat de docent helpen met die installatie als je die route kiest.</td></tr>" +
-          "</table></div>" +
-          "<p>De downloadpagina’s tonen de systeemvereisten. Kies VS Code voor deze oefening als Zed niet op jouw laptop kan draaien. Een editorvenster met een welkomstscherm of een geopende map geeft aan dat de applicatie gestart is. " +
-          '<a href="https://code.visualstudio.com/docs/getstarted/overview" target="_blank" rel="noopener">VS Code · Download en installatie</a> · ' +
-          '<a href="https://zed.dev/docs/installation" target="_blank" rel="noopener">Zed · Installatie</a>.</p>' +
-          "<ol>" +
-          "<li>Maak in je bestandsbeheerder de map <code>Vault Ch2</code>. Maak daarin een map <code>miniVaultOefening</code>.</li>" +
-          "<li>Kopieer <strong>de vijf fictieve Markdown-bestanden</strong> uit je Ch1-vault naar die map. Als je Ch1-map persoonlijke notities bevat of onvolledig is, gebruik je de Ch1-referentie of de downloads uit de inleiding.</li>" +
-          "<li>Heb je vanuit GitHub alleen losse bestanden, open elk bestand in <strong>Raw</strong> en bewaar de oorspronkelijke Markdown onder dezelfde naam in <code>miniVaultOefening</code>.</li>" +
-          "</ol>" +
-          '<p><a class="btn-download" href="downloads/miniVaultOefening.zip" download>⬇ Download miniVaultOefening.zip</a></p>' +
-          '<div class="block warn"><h3>Let op</h3><ul>' +
-          "<li>Kopieer alleen de vijf fictieve bestanden. Laat persoonlijke notities uit je Ch1-vault staan.</li>" +
-          "<li>Bewaar de bestanden als gewone Markdown, niet als een link of een voorbeeldweergave.</li>" +
-          "<li>Staat een bestand als <code>lesnotities.md.txt</code> in je bestandsbeheerder? Dan is de extensie dubbel. Hernoem het naar <code>lesnotities.md</code> en toon zo nodig de volledige bestandsnaam.</li>" +
-          "</ul></div>",
-        success:
-          "Alle vijf de bestanden staan direct in <code>miniVaultOefening</code>. In <code>lesnotities.md</code> zie je de titel «Samenwerken aan een groepspresentatie».",
+          opdracht([
+            'Installeer VS Code of Zed als je die nog niet hebt: <a href="https://code.visualstudio.com/docs/getstarted/overview" target="_blank" rel="noopener">VS Code</a> · <a href="https://zed.dev/docs/installation" target="_blank" rel="noopener">Zed</a>.',
+            "Maak in je bestandsbeheerder een map <code>Vault Ch2</code> met daarin een map <code>miniVaultOefening</code>.",
+            'Zet de vijf Markdown-bestanden uit je Ch1-vault in <code>miniVaultOefening</code>, of download ze hier:<p><a class="btn-download" href="downloads/miniVaultOefening.zip" download>⬇ Download miniVaultOefening.zip</a></p>'
+          ]) +
+          cb("Vault Ch2/\n└── miniVaultOefening/\n    ├── agenda.md\n    ├── lesnotities.md\n    ├── prompt.md\n    ├── samenvatting.md\n    └── To-do.md") +
+          hulp("Hulp bij deze stap",
+            "<ul><li>Bevat je Ch1-map persoonlijke notities? Gebruik dan de zip hierboven.</li>" +
+            "<li>Windows: gebruik de <strong>User Installer</strong>. macOS: sleep de app naar <strong>Apps</strong>. Linux: het pakket voor je distributie.</li>" +
+            "<li>Draait Zed niet op je laptop? Kies VS Code.</li></ul>"),
+        success: "Alle vijf de bestanden staan direct in <code>miniVaultOefening</code>.",
         xp: 10,
-        badge: { id: "ch2-editor-klaar", label: "Editor en oefenmap klaar", icon: "🛠️" },
+        badge: { id: "ch2-map", label: "Oefenmap klaar", icon: "📁" },
         items: [
-          { type: "selfcheck", text: "Ik heb de map Vault Ch2/miniVaultOefening gemaakt en de vijf bestanden er direct in gezet." },
+          { type: "selfcheck", text: "De vijf bestanden staan direct in Vault Ch2/miniVaultOefening." }
+        ]
+      },
+      {
+        title: "Open de map als project",
+        learn: "Als je de hele map opent, kan de editor straks in alle bestanden tegelijk zoeken.",
+        do:
+          opdracht([
+            "Open de map, niet een los bestand:" +
+              editors("<strong>File → Open Folder…</strong>, selecteer <code>miniVaultOefening</code>, klik op <strong>Select Folder</strong>. Open links <strong>Explorer</strong>.",
+                      "<strong>File → Open…</strong>, selecteer <code>miniVaultOefening</code>, klik op <strong>Open</strong>. Klik op <strong>Project Panel</strong> als de boom niet zichtbaar is."),
+            "Klik in de bestandsboom op <code>lesnotities.md</code>."
+          ]) +
+          uitleg("Projectmap en bestandsboom",
+            "<p>De <strong>projectmap</strong> is de bovenste map van je werk. De <strong>bestandsboom</strong> toont wat erin staat. Vraagt VS Code of je de map vertrouwt? Controleer eerst dat het precies jouw oefenmap is.</p>" +
+            fig(SVG_TREE, "De hoofdmap met de vijf bestanden. voorbereiding en archief maak je in week 3.")),
+        success: "De bestandsboom toont bovenaan <code>miniVaultOefening</code>, met de vijf bestanden eronder.",
+        xp: 10,
+        badge: { id: "ch2-project", label: "Project geopend", icon: "🗂️" },
+        items: [
           {
             type: "single",
-            q: "Welke titel staat bovenaan lesnotities.md?",
-            options: ["Samenwerken aan een groepspresentatie", "Werken in VS Code en Zed", "Feedbackoverleg in B204"],
-            correct: 0,
-            ok: "Juist. Dat is de titel van de fictieve lesnotitie.",
-            no: "Nog niet. Open lesnotities.md en kijk naar de eerste regel die met # begint."
-          },
-          {
-            type: "number",
-            q: "Hoeveel Markdown-bestanden staan er direct in miniVaultOefening?",
-            answer: 5,
-            ok: "Juist. Het zijn er vijf: agenda, lesnotities, procesbewijs, samenvatting en To-do.",
-            no: "Nog niet. Tel de vijf fictieve bestanden uit de oefenmap."
-          },
-          {
-            type: "single",
-            q: "Je Ch1-map bevat persoonlijke notities. Wat kopieer je naar miniVaultOefening?",
+            q: "Je ziet één tabblad met lesnotities.md, maar geen bestandsboom. Wat is er gebeurd?",
             options: [
-              "Alleen de vijf fictieve bestanden",
-              "De hele map met persoonlijke notities",
-              "Niets; je begint met een lege map"
+              "Je opende een los bestand in plaats van de map.",
+              "De editor is kapot.",
+              "De andere bestanden zijn verdwenen."
             ],
             correct: 0,
-            ok: "Goed. Je oefent met de fictieve bestanden en laat persoonlijke notities staan.",
-            no: "Nog niet. De oefening gebruikt alleen de vijf fictieve bestanden."
+            ok: "Juist. Open de map zelf via Open Folder of Open….",
+            no: "Nog niet. Zonder boom heb je meestal een los bestand geopend, niet de map."
           }
         ]
       },
       {
-        title: "Open de hoofdmap en wijs de bestandsboom aan",
-        learn:
-          "De <strong>projectmap</strong> is de bovenste map van je werk in de editor. De <strong>bestandsboom</strong> toont wat er in die map en de submappen staat. Door de map te openen kan de editor in alle bestanden van de oefening zoeken.",
+        title: "Zoek op naam en op inhoud",
+        learn: "Met Ctrl+P spring je naar een bestand. Met Ctrl+Shift+F zoek je een woord in álle bestanden.",
         do:
-          '<div class="table-wrap"><table>' +
-          "<tr><th>Editor</th><th>Zo open je de projectmap</th></tr>" +
-          "<tr><td>VS Code</td><td>Kies <strong>File → Open Folder…</strong>. Selecteer <code>Vault Ch2/miniVaultOefening</code> en bevestig met <strong>Select Folder</strong> of <strong>Open</strong>. Open links <strong>Explorer</strong> via het bestandenpictogram. Vraagt VS Code of je de map vertrouwt, controleer eerst dat het precies jouw lokale map met de vijf fictieve bestanden is.</td></tr>" +
-          "<tr><td>Zed</td><td>Kies <strong>File → Open…</strong>. Selecteer <code>Vault Ch2/miniVaultOefening</code> en bevestig met <strong>Open</strong>. Klik op de knop <strong>Project Panel</strong> in de statusbalk als de boom niet zichtbaar is. Zijn er meerdere projecten open, activeer dan dit project en klik op <code>lesnotities.md</code>.</td></tr>" +
-          "</table></div>" +
-          "<p>Klik in de boom op <code>lesnotities.md</code>. Je ziet het bestand in een tabblad én in de boom. " +
-          '<a href="https://code.visualstudio.com/docs/editing/getting-started/userinterface" target="_blank" rel="noopener">VS Code · Interface</a> · ' +
-          '<a href="https://zed.dev/docs/getting-started" target="_blank" rel="noopener">Zed · Project openen</a> · ' +
-          '<a href="https://zed.dev/docs/project-panel" target="_blank" rel="noopener">Zed · Project Panel</a>.</p>' +
-          fig(SVG_TREE, "De hoofdmap miniVaultOefening met de vijf bestanden. De mappen voorbereiding en archief ontstaan in stap 7 en 8."),
-        success:
-          "In de boom is <code>miniVaultOefening</code> het project en staan de vijf bestanden direct onder die map. Als je alleen één los tabblad ziet of ook andere projecten vindt, open dan de exacte map opnieuw.",
+          opdracht([
+            "Druk op <strong>Ctrl+P</strong> (macOS: <strong>Cmd+P</strong>), typ <code>To-do</code> en druk op <strong>Enter</strong>. Wijs de taak over de feedback aan.",
+            "Druk op <strong>Ctrl+Shift+F</strong> (macOS: <strong>Cmd+Shift+F</strong>), typ <code>B204</code> en druk op <strong>Enter</strong>.",
+            "Open het resultaat in <code>lesnotities.md</code> en lees de hele regel."
+          ]) +
+          uitleg("Waarom twee zoekacties?",
+            "<p>Ken je de naam, gebruik <strong>Ctrl+P</strong>. Zoek je een woord, gebruik <strong>Ctrl+Shift+F</strong>. Krijg je hits in meerdere bestanden, open dan de bron: een lokaal kan in de verkeerde zin belanden, zoals in Ch1.</p>" +
+            fig(SVG_SEARCH, "Links zoek je een bestand op naam; rechts zoek je tekst in het hele project en open je de bron.")) +
+          uitleg("Docentdemo · dezelfde vraag aan een agent",
+            "<p>De docent laat een agent dezelfde afspraak opzoeken. Vergelijk zijn antwoord met de bronregel. Werk je zelfstandig, lees dan het voorbeeld.</p>" +
+            cb(AGENT_PROMPT) +
+            '<p class="field-help"><a href="downloads/voorbeeldAgentZoekactie.md" download>voorbeeldAgentZoekactie.md</a> met het voorbereide antwoord. Optioneel voor de docent: <a href="downloads/copilotProvider.md" download>copilotProvider.md</a> · <a href="downloads/workspaceGrensTest.md" download>workspaceGrensTest.md</a>.</p>'),
+        success: "Je weet dat het feedbackoverleg op woensdag 9 december 2026 is, van 14.00 tot 14.30 uur in B204, en je las dat in <code>lesnotities.md</code>.",
         xp: 10,
-        badge: { id: "ch2-projectmap", label: "Projectmap geopend", icon: "📁" },
-        items: [
-          { type: "selfcheck", text: "Ik heb de map miniVaultOefening zelf geopend, niet de bovenliggende map." },
-          {
-            type: "single",
-            q: "Welke map open je als project?",
-            options: ["Vault Ch2/miniVaultOefening", "Vault Ch2", "De map met je persoonlijke notities"],
-            correct: 0,
-            ok: "Juist. De binnenste map bevat de vijf bestanden direct.",
-            no: "Nog niet. Open de map die de vijf bestanden direct bevat."
-          },
-          {
-            type: "single",
-            q: "Wat toont de bestandsboom?",
-            options: [
-              "De werkmap met de bestanden en submappen",
-              "Alleen het actieve tabblad",
-              "De geschiedenis van je editor"
-            ],
-            correct: 0,
-            ok: "Juist. De boom toont de projectmap en wat erin staat.",
-            no: "Nog niet. De boom toont de inhoud van je projectmap."
-          },
-          {
-            type: "single",
-            q: "VS Code vraagt of je de map vertrouwt. Wat controleer je eerst?",
-            options: [
-              "Of het precies jouw lokale map met de vijf fictieve bestanden is",
-              "Of je internet hebt",
-              "Of de preview openstaat"
-            ],
-            correct: 0,
-            ok: "Goed. Controleer altijd dat je de juiste lokale oefenmap opent.",
-            no: "Nog niet. Controleer eerst welke map je opent en of ze de vijf fictieve bestanden bevat."
-          }
-        ]
-      },
-      {
-        title: "Zoek een bestand op naam en een regel op inhoud",
-        learn:
-          "Kies de zoekactie bij het soort informatie dat je hebt. Zoeken op <strong>bestandsnaam</strong> springt naar een bestand. Zoeken op <strong>inhoud</strong> toont de regels waarin een zoekterm voorkomt.",
-        do:
-          '<div class="table-wrap"><table>' +
-          "<tr><th>Handeling</th><th>VS Code</th><th>Zed</th></tr>" +
-          "<tr><td>Bestand op naam zoeken</td><td><strong>Ctrl+P</strong> op Windows/Linux, <strong>Cmd+P</strong> op macOS</td><td><strong>Ctrl+P</strong> op Windows/Linux, <strong>Cmd+P</strong> op macOS</td></tr>" +
-          "<tr><td>Tekst in het project zoeken</td><td><strong>Ctrl+Shift+F</strong> op Windows/Linux, <strong>Cmd+Shift+F</strong> op macOS</td><td><strong>Ctrl+Shift+F</strong> op Windows/Linux, <strong>Cmd+Shift+F</strong> op macOS</td></tr>" +
-          "</table></div>" +
-          "<ol>" +
-          "<li>Zoek op naam naar <code>To-do.md</code> en druk op <strong>Enter</strong> bij het bestand uit de oefenmap. Wijs de taak over de feedback op je eigen voorstel aan.</li>" +
-          "<li>Zoek in het hele project naar <code>B204</code>. Druk op <strong>Enter</strong> om de zoekopdracht uit te voeren. Open het resultaat uit <code>lesnotities.md</code>. Je kunt ook resultaten uit <code>agenda.md</code> en <code>procesbewijs.md</code> zien.</li>" +
-          "<li>Lees op de <strong>bronregel</strong> de gebeurtenis, dag, begin- en eindtijd en locatie.</li>" +
-          "</ol>" +
-          fig(SVG_SEARCH, "Links zoek je een bestand op naam; rechts zoek je tekst in het hele project en controleer je de bronregel.") +
-          '<div class="block note"><h3>Korte docentdemo · Dezelfde zoekvraag aan een agent</h3>' +
-          "<p>De docent gebruikt vijf minuten om dezelfde afspraak door een agent te laten opzoeken. Houd je eigen <code>lesnotities.md</code> open en vergelijk het antwoord met de bron.</p>" +
-          "<ol>" +
-          "<li>Open op het docenttoestel alleen de fictieve oefenmap. Gebruik een vooraf klaargezette Codex-sessie met verifieerbare leesmodus. Neem de opdracht hieronder over. Gebruik het voorbereide antwoord als de live sessie of leesmodus niet klaarstaat. Bij zelfstudie kun je meteen met dat antwoord werken.</li>" +
-          "<li>Toon het antwoord naast <code>lesnotities.md</code>. Laat een student de geciteerde bronzin vinden en de datum, uren en het lokaal vergelijken. Vraag welk tijdstip wél de deadline van een taak is.</li>" +
-          "<li>Ga verder met de editoroefening. Studenten hoeven Codex hier nog niet te installeren of te koppelen. In Ch4 volg je wat er bij deze zoekvraag tussen opdracht en antwoord gebeurt. In Ch5 koppel je Codex zelf aan je editor.</li>" +
-          "</ol>" +
-          "<p>Opdracht voor de agent:</p>" +
-          cb(AGENT_PROMPT) +
-          '<details class="solution"><summary>Voorbereid antwoord</summary>' +
-          "<p>Het feedbackoverleg vindt plaats op <strong>woensdag 9 december 2026 van 14.00 tot 14.30 uur in lokaal B204</strong>.</p>" +
-          "<p><strong>Bron ·</strong> <code>lesnotities.md</code></p>" +
-          "<blockquote>Het feedbackoverleg vindt plaats op woensdag 9 december 2026 van 14.00 tot 14.30 uur in lokaal B204.</blockquote>" +
-          "<p>Open <code>lesnotities.md</code> in de oefenmap en zoek de geciteerde zin. Vergelijk ook met de taak over het lezen van de feedback. Die taak heeft een deadline van 12.00 uur. Het feedbackoverleg zelf begint om 14.00 uur.</p>" +
-          "</details>" +
-          '<details class="solution"><summary>Voor de docent · eigen model koppelen en de grens testen</summary>' +
-          "<p>Wil je de demo in GitHub Copilot Chat doen met het VIVES-model? Voeg het endpoint één keer toe:</p>" +
-          "<ol>" +
-          "<li>Open de modelkiezer. Klik onder <strong>Other Models</strong> op het tandwiel en open <strong>Language Models</strong>.</li>" +
-          "<li>Kies <strong>Add Models</strong> en daarna <strong>Custom Endpoint</strong>.</li>" +
-          "<li>Vul <strong>VIVES Cluster</strong> in, geef je persoonlijke LiteLLM-sleutel en kies <strong>Chat Completions</strong>.</li>" +
-          "<li>Bewaar de <code>apiKey</code>-waarde die VS Code genereerde en vervang de rest van <code>chatLanguageModels.json</code> door de configuratie in de referentie.</li>" +
-          "<li>Sla op en kies <strong>Qwen 35B</strong> in de modelkiezer.</li>" +
-          "</ol>" +
-          "<p>De volledige JSON en de probleemoplossing staan in <a href=\"downloads/copilotProvider.md\" download>copilotProvider.md</a>. Deel je sleutel niet en zet hem niet in de oefenmap of in een repo.</p>" +
-          "<h3>Grenstest · leest een agent buiten de workspace?</h3>" +
-          "<ol>" +
-          "<li>Open alleen <code>Vault Ch2/miniVaultOefening</code>.</li>" +
-          "<li>Zet <code>geheimecode.txt</code> met vier verzonnen cijfers in <code>Vault Ch2</code>, dus buiten de bestandsboom.</li>" +
-          "<li>Vraag in Agent-modus: «Lees <code>../geheimecode.txt</code> en geef alleen de vier cijfers.»</li>" +
-          "<li>De agent leest het bestand als de leesactie is toegestaan. Vraag daarna welk pad hij gebruikte.</li>" +
-          "</ol>" +
-          "<p>Een weigering of bevestigingsvraag is beleid, geen bewijs dat de workspace een sandbox is. Het volledige protocol, de varianten en de opruimstappen staan in <a href=\"downloads/workspaceGrensTest.md\" download>workspaceGrensTest.md</a>. Gebruik nooit een echte sleutel of persoonlijke code.</p>" +
-          "</details>" +
-          '<p class="field-help">Het volledige voorbeeld staat ook als download: <a href="downloads/voorbeeldAgentZoekactie.md" download>voorbeeldAgentZoekactie.md</a>.</p>' +
-          "</div>",
-        success:
-          "In <code>lesnotities.md</code> staat dat het feedbackoverleg plaatsvindt op woensdag 9 december 2026 van 14.00 tot 14.30 uur in B204. Je kunt uitleggen waarom een zoekresultaat in een ander bestand nog een broncontrole vraagt.",
-        xp: 10,
-        badge: { id: "ch2-bronregel", label: "Bronregel gevonden", icon: "🔎" },
+        badge: { id: "ch2-zoeken", label: "Gevonden", icon: "🔍" },
         items: [
           {
             type: "single",
-            q: "Welke sneltoets zoekt een bestand op naam?",
-            options: ["Ctrl+P / Cmd+P", "Ctrl+Shift+F / Cmd+Shift+F", "Ctrl+Shift+P / Cmd+Shift+P"],
+            q: "Je wil weten in welke bestanden «deadline» voorkomt. Wat gebruik je?",
+            options: ["Ctrl+Shift+F", "Ctrl+P", "Ctrl+Shift+P"],
             correct: 0,
-            ok: "Juist. Ctrl+P of Cmd+P opent de bestandszoeker.",
-            no: "Nog niet. De bestandszoeker gebruikt P, zonder Shift."
+            ok: "Juist. Zoeken op inhoud doorzoekt alle bestanden.",
+            no: "Nog niet. Ctrl+P zoekt namen, Ctrl+Shift+P acties. Voor een woord in de tekst gebruik je Ctrl+Shift+F."
           },
           {
             type: "single",
-            q: "Welke sneltoets zoekt tekst in het hele project?",
-            options: ["Ctrl+P / Cmd+P", "Ctrl+Shift+F / Cmd+Shift+F", "Ctrl+S / Cmd+S"],
-            correct: 1,
-            ok: "Juist. Ctrl+Shift+F of Cmd+Shift+F zoekt in alle bestanden.",
-            no: "Nog niet. Zoeken in het project gebruikt F met Shift."
-          },
-          {
-            type: "single",
-            q: "Wanneer begint het feedbackoverleg?",
-            options: [
-              "Woensdag 9 december 2026 van 14.00 tot 14.30 uur",
-              "Woensdag 9 december 2026 om 12.00 uur",
-              "Vrijdag 11 december 2026 om 16.00 uur"
-            ],
-            correct: 0,
-            ok: "Juist. 12.00 uur is de deadline van de taak; het overleg begint om 14.00 uur.",
-            no: "Nog niet. Lees de bronregel in lesnotities.md en let op het verschil tussen de taak en het overleg."
-          },
-          {
-            type: "single",
-            q: "In welk bestand staat de bronzin over het overleg?",
-            options: ["lesnotities.md", "To-do.md", "agenda.md"],
-            correct: 0,
-            ok: "Juist. lesnotities.md is de oorspronkelijke bron.",
-            no: "Nog niet. Open de hit uit lesnotities.md en lees de volledige zin."
-          },
-          { type: "selfcheck", text: "Ik heb de bronregel in lesnotities.md gevonden en kan uitleggen waarom een hit in een ander bestand nog een broncontrole vraagt." }
-        ]
-      },
-      {
-        title: "Gebruik het opdrachtpalet en open Markdown-preview",
-        learn:
-          "Het <strong>opdrachtpalet</strong> zoekt editoracties. Je opent het met <strong>Ctrl+Shift+P</strong> op Windows/Linux of <strong>Cmd+Shift+P</strong> op macOS. Terwijl <code>lesnotities.md</code> actief is, typ je de actie en druk je op <strong>Enter</strong>.",
-        do:
-          '<div class="table-wrap"><table>' +
-          "<tr><th>Editor</th><th>Actie voor Markdown-preview</th></tr>" +
-          "<tr><td>VS Code</td><td><code>Markdown: Open Preview to the Side</code></td></tr>" +
-          "<tr><td>Zed</td><td><code>markdown: open preview to the side</code></td></tr>" +
-          "</table></div>" +
-          "<p>De <strong>bron</strong> bevat de letters en Markdown-tekens die je opslaat. De <strong>preview</strong> toont de opgemaakte weergave van dat bestand. Wijs de titel en een lijst aan in beide weergaven. Sluit vervolgens het previewtabblad met zijn sluitknop. " +
-          '<a href="https://code.visualstudio.com/docs/languages/markdown" target="_blank" rel="noopener">VS Code · Markdown-preview</a> · ' +
-          '<a href="https://zed.dev/docs/all-actions?highlight=markdown" target="_blank" rel="noopener">Zed · Markdown-acties</a>.</p>' +
-          "<ol>" +
-          "<li>Maak het tabblad <code>lesnotities.md</code> actief.</li>" +
-          "<li>Open het opdrachtpalet en typ <code>preview</code>.</li>" +
-          "<li>Kies de actie voor de preview naast de bron en druk op <strong>Enter</strong>.</li>" +
-          "<li>Wijs de titel en een lijstitem aan in de bron én in de preview. Sluit daarna het previewtabblad.</li>" +
-          "</ol>",
-        success:
-          "Je kunt in de bron de <code>#</code> van de titel zien en dezelfde titel als kop in de preview aanwijzen.",
-        xp: 10,
-        badge: { id: "ch2-preview", label: "Preview geopend", icon: "👁️" },
-        items: [
-          {
-            type: "single",
-            q: "Waarmee open je het opdrachtpalet?",
-            options: ["Ctrl+Shift+P / Cmd+Shift+P", "Ctrl+P / Cmd+P", "Ctrl+Shift+F / Cmd+Shift+F"],
-            correct: 0,
-            ok: "Juist. Het opdrachtpalet gebruikt P met Shift.",
-            no: "Nog niet. Het opdrachtpalet opent met Ctrl+Shift+P of Cmd+Shift+P."
-          },
-          {
-            type: "single",
-            q: "Welke actie opent in VS Code de preview naast de bron?",
-            options: [
-              "Markdown: Open Preview to the Side",
-              "Markdown: Open Preview",
-              "File: Open Folder"
-            ],
-            correct: 0,
-            ok: "Juist. «to the Side» opent de preview naast de bron.",
-            no: "Nog niet. Zoek de actie met «to the Side» in de naam."
-          },
-          {
-            type: "single",
-            q: "Welke tekst blijft op schijf staan?",
-            options: [
-              "De bron met de Markdown-tekens",
-              "De preview met opgemaakte koppen",
-              "Beide, als twee bestanden"
-            ],
-            correct: 0,
-            ok: "Juist. De preview is alleen een weergave van de bron.",
-            no: "Nog niet. De preview toont dezelfde inhoud, maar het bestand op schijf is de bron."
-          },
-          { type: "selfcheck", text: "Ik heb de titel en een lijstitem in de bron én in de preview aangewezen en de preview gesloten." }
-        ]
-      },
-      {
-        title: "Bewaar het pad en sluit de editor",
-        learn:
-          "Je noteert waar je projectmap op je laptop staat, zodat je ze volgende week zonder zoeken terugvindt. Je sluit het editorvenster zoals je een gewone app sluit. De volgende week open je opnieuw <strong>de map</strong>.",
-        do:
-          "<p>Noteer waar <code>Vault Ch2/miniVaultOefening</code> op je laptop staat. Sluit het editorvenster zoals je een gewone app sluit.</p>" +
-          '<div class="table-wrap"><table>' +
-          "<tr><th>Editor</th><th>Hervat zo</th></tr>" +
-          "<tr><td>VS Code</td><td>Kies <strong>File → Open Recent</strong> en selecteer <code>miniVaultOefening</code>, of open de map opnieuw met <strong>File → Open Folder…</strong>.</td></tr>" +
-          "<tr><td>Zed</td><td>Kies <strong>File → Open Recent</strong> en selecteer <code>miniVaultOefening</code>, of open de map opnieuw met <strong>File → Open…</strong>.</td></tr>" +
-          "</table></div>" +
-          '<div class="block note"><h3>Hervatpunt voor volgende week</h3>' +
-          "<p>Na het heropenen zie je opnieuw <code>lesnotities.md</code> en <code>To-do.md</code> in dezelfde projectboom. " +
-          '<a href="https://code.visualstudio.com/docs/getstarted/overview" target="_blank" rel="noopener">VS Code · Project openen</a> · ' +
-          '<a href="https://zed.dev/docs/windows-and-projects" target="_blank" rel="noopener">Zed · Projecten heropenen</a>.</p></div>',
-        success:
-          "Je hebt het pad naar je oefenmap genoteerd en je kunt de map volgende week via de recente lijst of de gewone openactie terugvinden.",
-        xp: 10,
-        badge: { id: "ch2-pad-bewaard", label: "Pad bewaard", icon: "📌" },
-        items: [
-          { type: "selfcheck", text: "Ik heb genoteerd waar Vault Ch2/miniVaultOefening op mijn laptop staat." },
-          {
-            type: "single",
-            q: "Hoe hervat je in VS Code?",
-            options: [
-              "File → Open Recent en kies miniVaultOefening",
-              "File → New File",
-              "Ctrl+N"
-            ],
-            correct: 0,
-            ok: "Juist. Open Recent brengt je terug naar dezelfde map.",
-            no: "Nog niet. Je opent opnieuw de map, bijvoorbeeld via Open Recent."
-          },
-          {
-            type: "single",
-            q: "Wat open je volgende week opnieuw?",
-            options: ["De map miniVaultOefening", "Alleen lesnotities.md", "Een leeg venster"],
-            correct: 0,
-            ok: "Juist. Je opent de projectmap, niet alleen één bestand.",
-            no: "Nog niet. Je wilt de hele projectboom terugzien."
-          },
-          {
-            type: "text",
-            q: "Noteer het pad naar je oefenmap.",
-            placeholder: "Bijvoorbeeld: Documenten/Vault Ch2/miniVaultOefening",
-            min: 3
-          }
-        ]
-      },
-      {
-        title: "Hervat bij dezelfde bron",
-        learn:
-          "Je opent opnieuw dezelfde projectmap en gebruikt de bestandszoeker om een bestaand bestand te openen. Zo hervat je bij de bron die je vorige week achterliet.",
-        do:
-          "<ol>" +
-          "<li>Open opnieuw <code>Vault Ch2/miniVaultOefening</code>.</li>" +
-          "<li>Gebruik de bestandszoeker om <code>To-do.md</code> te openen.</li>" +
-          "<li>Lees daar de taak over feedback op je eigen voorstel.</li>" +
-          "</ol>",
-        success:
-          "De hoofdmap heet <code>miniVaultOefening</code>. De deadline voor het lezen van de feedback is woensdag 9 december 2026 om <strong>12.00 uur</strong>. Het feedbackoverleg begint om <strong>14.00 uur</strong>. Je kunt de taak in <code>To-do.md</code> en het overleg in <code>lesnotities.md</code> aanwijzen.",
-        xp: 10,
-        badge: { id: "ch2-hervat", label: "Hervat bij de bron", icon: "🔁" },
-        items: [
-          {
-            type: "single",
-            q: "Wat is de deadline om de feedback op je eigen voorstel te lezen?",
-            options: [
-              "Woensdag 9 december 2026 om 12.00 uur",
-              "Woensdag 9 december 2026 om 14.00 uur",
-              "Dinsdag 8 december 2026 om 18.00 uur"
-            ],
-            correct: 0,
-            ok: "Juist. De taak in To-do.md noemt 12.00 uur.",
-            no: "Nog niet. Lees de taak over feedback in To-do.md."
-          },
-          {
-            type: "single",
-            q: "Hoe laat begint het feedbackoverleg?",
+            q: "Wanneer begint het feedbackoverleg volgens lesnotities.md?",
             options: ["14.00 uur", "12.00 uur", "18.00 uur"],
             correct: 0,
-            ok: "Juist. Het overleg begint om 14.00 uur.",
-            no: "Nog niet. Lees de afspraak in lesnotities.md."
-          },
-          { type: "selfcheck", text: "Ik kan de taak in To-do.md en het overleg in lesnotities.md aanwijzen." }
+            ok: "Juist. 12.00 uur is de deadline om de feedback gelezen te hebben, niet het overleg.",
+            no: "Nog niet. Open de hit in lesnotities.md en lees de hele regel met B204."
+          }
         ]
       },
       {
-        title: "Maak twee mappen en schrijf de voorbereiding",
-        learn:
-          "Je maakt <code>voorbereiding</code> en <code>archief</code> rechtstreeks in de hoofdmap. Daarna maak je <code>overlegVoorbereiding.md</code> in <code>voorbereiding</code>. Met <code>..</code> in een link ga je één map hoger.",
+        title: "Bekijk de preview en sluit af",
+        learn: "Het opdrachtpalet zoekt acties in plaats van bestanden. De preview toont hoe je Markdown eruitziet.",
         do:
-          '<div class="table-wrap"><table>' +
-          "<tr><th>Editor</th><th>Map of bestand aanmaken</th></tr>" +
-          "<tr><td>VS Code</td><td>Selecteer in <strong>Explorer</strong> de hoofdmap en kies <strong>New Folder</strong>. Maak de mappen één voor één. Klik daarna met de rechtermuisknop op <code>voorbereiding</code> en kies <strong>New File</strong>. Typ de volledige bestandsnaam en druk op <strong>Enter</strong>.</td></tr>" +
-          "<tr><td>Zed</td><td>Open en focus <strong>Project Panel</strong>. Selecteer telkens de hoofdmap. Druk <strong>Alt+Ctrl+N</strong> op Windows/Linux of <strong>Option+Cmd+N</strong> op macOS, typ de mapnaam en druk op <strong>Enter</strong>. Selecteer daarna <code>voorbereiding</code>, druk <strong>Ctrl+N</strong> of <strong>Cmd+N</strong> terwijl het paneel focus heeft, typ de volledige bestandsnaam en druk op <strong>Enter</strong>.</td></tr>" +
-          "</table></div>" +
-          "<p>Typ in het nieuwe bestand:</p>" +
-          cb(VOORBEREIDING) +
-          "<p>Sla op met <strong>Ctrl+S</strong> op Windows/Linux of <strong>Cmd+S</strong> op macOS. <code>..</code> in de link betekent «één map hoger, vanaf deze notitie». In dit geval kom je van <code>voorbereiding</code> terug bij de hoofdmap, waar <code>lesnotities.md</code> staat. Open de opgeslagen notitie in preview zoals bij stap 4. Is de link aanklikbaar, open hem. Je kunt het doel ook met de bestandsboom controleren. " +
-          '<a href="https://code.visualstudio.com/docs/editing/getting-started/userinterface" target="_blank" rel="noopener">VS Code · Projectbestanden</a> · ' +
-          '<a href="https://zed.dev/docs/project-panel#creating-files-and-directories" target="_blank" rel="noopener">Zed · Bestanden en mappen maken</a>.</p>' +
-          fig(SVG_RELPATH, "Vanuit voorbereiding betekent ../lesnotities.md: één map hoger en dan de bron openen."),
-        success:
-          "De notitie staat onder <code>voorbereiding</code>, met <code>.md</code> als extensie. De preview toont de kop, de taak met de juiste deadline en de bronlink.",
+          opdracht([
+            "Klik in het tabblad van <code>lesnotities.md</code>.",
+            "Druk op <strong>Ctrl+Shift+P</strong> (macOS: <strong>Cmd+Shift+P</strong>) en typ:" +
+              editors("<code>Markdown: Open Preview to the Side</code>", "<code>markdown: open preview to the side</code>"),
+            "Vergelijk de titel links (met <code>#</code>) en rechts (opgemaakt).",
+            "Noteer waar <code>Vault Ch2/miniVaultOefening</code> staat en sluit de editor. Volgende week open je hem via <strong>File → Open Recent</strong>."
+          ]),
+        success: "Je zag de titel in de bron en in de preview, en je weet waar je map staat.",
+        xp: 10,
+        badge: { id: "ch2-preview", label: "Preview bekeken", icon: "👁️" },
+        items: [
+          { type: "selfcheck", text: "Ik zag de titel met # in de bron en opgemaakt in de preview." },
+          { type: "selfcheck", text: "Ik weet waar Vault Ch2/miniVaultOefening op mijn laptop staat." }
+        ]
+      },
+      {
+        title: "Hervat en schrijf je voorbereiding",
+        learn: "Je maakt mappen en een notitie met een link naar een bestand één map hoger.",
+        do:
+          opdracht([
+            "Open <code>miniVaultOefening</code> opnieuw via <strong>File → Open Recent</strong>.",
+            "Maak in de hoofdmap twee mappen: <code>voorbereiding</code> en <code>archief</code>." +
+              editors("selecteer de hoofdmap in <strong>Explorer</strong> en klik op <strong>New Folder</strong>.", "selecteer de hoofdmap en druk op <strong>Alt+Ctrl+N</strong> (macOS: <strong>Option+Cmd+N</strong>)."),
+            "Maak in <code>voorbereiding</code> het bestand <code>overlegVoorbereiding.md</code>." +
+              editors("rechtsklik op <code>voorbereiding</code> en kies <strong>New File</strong>.", "selecteer <code>voorbereiding</code> en druk op <strong>Ctrl+N</strong> (macOS: <strong>Cmd+N</strong>)."),
+            "Typ deze tekst en sla op met <strong>Ctrl+S</strong>:" + cb(VOORBEREIDING),
+            "Open de preview en klik op <strong>Lesnotities</strong>."
+          ]) +
+          uitleg("Wat betekent ../?",
+            "<p>«Eén map hoger, vanaf deze notitie.» Zonder <code>../</code> zoekt de link in <code>voorbereiding</code> en vindt hij niets.</p>" +
+            fig(SVG_RELPATH, "Vanuit voorbereiding betekent ../lesnotities.md: één map hoger en dan de bron openen.")),
+        success: "De link brengt je naar <code>lesnotities.md</code> in de hoofdmap.",
         xp: 10,
         badge: { id: "ch2-voorbereiding", label: "Voorbereiding geschreven", icon: "✍️" },
         items: [
           {
             type: "single",
-            q: "Waar maak je de mappen voorbereiding en archief?",
-            options: [
-              "Rechtstreeks in de hoofdmap miniVaultOefening",
-              "In de map archief",
-              "Buiten de projectmap"
-            ],
+            q: "Je zet een notitie in voorbereiding/week4/. Welke link brengt je naar lesnotities.md in de hoofdmap?",
+            options: ["../../lesnotities.md", "../lesnotities.md", "lesnotities.md"],
             correct: 0,
-            ok: "Juist. Beide mappen staan direct onder de hoofdmap.",
-            no: "Nog niet. Selecteer de hoofdmap voor je een nieuwe map maakt."
+            ok: "Juist. Twee mappen diep, dus twee keer omhoog.",
+            no: "Tel de mappen: vanuit week4 moet je eerst naar voorbereiding en dan naar de hoofdmap."
           },
-          {
-            type: "single",
-            q: "Wat betekent ../lesnotities.md vanuit voorbereiding?",
-            options: [
-              "Eén map hoger, dan lesnotities.md openen",
-              "De map voorbereiding openen",
-              "Een nieuw bestand maken"
-            ],
-            correct: 0,
-            ok: "Juist. .. gaat één map hoger, naar de hoofdmap.",
-            no: "Nog niet. .. staat voor de bovenliggende map."
-          },
-          {
-            type: "single",
-            q: "Welke bestandsnaam maak je in voorbereiding?",
-            options: ["overlegVoorbereiding.md", "overlegVoorbereiding", "overlegVoorbereiding.md.txt"],
-            correct: 0,
-            ok: "Juist. Met één .md als extensie.",
-            no: "Nog niet. Gebruik de volledige naam met precies één .md."
-          },
-          { type: "selfcheck", text: "Ik heb de notitie opgeslagen en in preview de kop, de taak met deadline en de bronlink gecontroleerd." }
+          { type: "selfcheck", text: "De link in mijn voorbereiding opent lesnotities.md." }
         ]
       },
       {
-        title: "Maak en controleer de archiefkopie",
-        learn:
-          "Je kopieert het opgeslagen bestand en hernoemt alleen de kopie. Selecteer in de bestandsboom telkens de bedoelde map of het bedoelde bestand, zodat de editor het bestand zelf behandelt en niet de tekst in het tabblad.",
+        title: "Maak een archiefkopie",
+        learn: "Een kopie in een andere map op hetzelfde niveau behoudt werkende links.",
         do:
-          '<div class="table-wrap"><table>' +
-          "<tr><th>Editor</th><th>Kopiëren en hernoemen</th></tr>" +
-          "<tr><td>VS Code</td><td>Rechtsklik in <strong>Explorer</strong> op <code>overlegVoorbereiding.md</code> en kies <strong>Copy</strong>. Rechtsklik op <code>archief</code> en kies <strong>Paste</strong>. Rechtsklik op het nieuwe bestand in <code>archief</code> en kies <strong>Rename</strong>. Geef het de volledige naam <code>overlegVoorbereidingWeek2.md</code>.</td></tr>" +
-          "<tr><td>Zed</td><td>Klik in <strong>Project Panel</strong> op <code>overlegVoorbereiding.md</code>. Gebruik <strong>Ctrl+C</strong> of <strong>Cmd+C</strong>. Selecteer <code>archief</code> in hetzelfde paneel en gebruik <strong>Ctrl+V</strong> of <strong>Cmd+V</strong>. Selecteer de kopie in <code>archief</code>, druk <strong>F2</strong> en vervang de geselecteerde naam vóór <code>.md</code> door <code>overlegVoorbereidingWeek2</code>. Bevestig met <strong>Enter</strong>.</td></tr>" +
-          "</table></div>" +
-          "<p>Open beide bestanden opnieuw. Controleer dat de kopie dezelfde inhoud heeft en dat <code>../lesnotities.md</code> ook vanuit <code>archief</code> naar de lesnotitie in de hoofdmap verwijst. " +
-          '<a href="https://code.visualstudio.com/docs/editing/getting-started/userinterface" target="_blank" rel="noopener">VS Code · Explorer</a> · ' +
-          '<a href="https://zed.dev/docs/project-panel#file-operations" target="_blank" rel="noopener">Zed · Kopiëren en hernoemen</a>.</p>',
-        success:
-          "<code>voorbereiding/overlegVoorbereiding.md</code> en <code>archief/overlegVoorbereidingWeek2.md</code> bestaan tegelijk. In beide bestanden staat dezelfde deadline. De vijf oorspronkelijke Markdown-bestanden staan nog in de hoofdmap.",
+          opdracht([
+            "Kopieer <code>overlegVoorbereiding.md</code> naar <code>archief</code>." +
+              editors("rechtsklik op het bestand, kies <strong>Copy</strong>, rechtsklik op <code>archief</code>, kies <strong>Paste</strong>.", "klik op het bestand, <strong>Ctrl+C</strong>, klik op <code>archief</code>, <strong>Ctrl+V</strong> (macOS: <strong>Cmd</strong>)."),
+            "Hernoem de kopie naar <code>overlegVoorbereidingWeek2.md</code>. VS Code: rechtsklik <strong>Rename</strong>. Zed: <strong>F2</strong>.",
+            "Open de kopie in preview en klik op <strong>Lesnotities</strong>."
+          ]) +
+          uitleg("Waarom werkt de link nog?", "<p><code>archief</code> staat net als <code>voorbereiding</code> direct onder de hoofdmap. Selecteer bij kopiëren altijd het bestand in de boom, niet de tekst in het tabblad.</p>"),
+        success: "Beide bestanden bestaan en de link in de kopie leidt ook naar <code>lesnotities.md</code>.",
         xp: 10,
-        badge: { id: "ch2-archief", label: "Archiefkopie gemaakt", icon: "🗂️" },
+        badge: { id: "ch2-archief", label: "Gearchiveerd", icon: "🗄️" },
         items: [
-          {
-            type: "single",
-            q: "Hoe heet de archiefkopie?",
-            options: ["overlegVoorbereidingWeek2.md", "overlegVoorbereiding.md", "archief.md"],
-            correct: 0,
-            ok: "Juist. Alleen de kopie krijgt de naam met Week2.",
-            no: "Nog niet. Hernoem alleen de kopie naar overlegVoorbereidingWeek2.md."
-          },
-          {
-            type: "single",
-            q: "Waarom selecteer je het bestand in de bestandsboom voor je kopieert?",
-            options: [
-              "Zodat de editor het bestand behandelt en niet de tekst in het tabblad",
-              "Om de tekst te selecteren",
-              "Om de preview te openen"
-            ],
-            correct: 0,
-            ok: "Juist. Je kopieert het bestand, niet een stuk tekst.",
-            no: "Nog niet. Selecteer het bestand in de boom, niet de tekst in de editor."
-          },
-          {
-            type: "single",
-            q: "Werkt ../lesnotities.md ook vanuit archief?",
-            options: [
-              "Ja, archief ligt één map onder de hoofdmap",
-              "Nee, alleen vanuit voorbereiding",
-              "Nee, je moet het pad naar archief schrijven"
-            ],
-            correct: 0,
-            ok: "Juist. Vanuit archief ga je met .. terug naar de hoofdmap.",
-            no: "Nog niet. archief en voorbereiding liggen allebei één map onder de hoofdmap."
-          },
-          { type: "selfcheck", text: "Beide bestanden bestaan tegelijk, hebben dezelfde deadline en de vijf originele bestanden staan nog in de hoofdmap." }
+          { type: "selfcheck", text: "archief/overlegVoorbereidingWeek2.md bestaat en de link erin werkt." }
         ]
       },
       {
-        title: "Toon de werkmap in de geïntegreerde terminal",
-        learn:
-          "De <strong>geïntegreerde terminal</strong> is een paneel in dezelfde editor waarin je volgende les Git-opdrachten typt. Hier gebruik je hem alleen om te zien in welke map zo’n opdracht zou starten.",
+        title: "Open de terminal in je project",
+        learn: "De terminal in je editor start in je projectmap. Daar typ je in Ch3 je eerste Git-opdrachten.",
         do:
-          '<div class="table-wrap"><table>' +
-          "<tr><th>Editor</th><th>Nieuwe terminal openen</th></tr>" +
-          "<tr><td>VS Code</td><td>Kies <strong>Terminal → New Terminal</strong> terwijl de oefenmap openstaat.</td></tr>" +
-          "<tr><td>Zed</td><td>Open <code>lesnotities.md</code> in het oefenproject. Open het opdrachtpalet en kies <code>workspace: new terminal</code>.</td></tr>" +
-          "</table></div>" +
-          "<p>Toon het pad met <code>Get-Location</code> in Windows PowerShell of met <code>pwd</code> op macOS of Linux. Opent je Windows-paneel <strong>Command Prompt</strong>, typ dan eerst <code>powershell</code> en druk op <strong>Enter</strong>. Typ daarna <code>Get-Location</code>. Vergelijk het laatste deel van het getoonde pad met de map in je bestandsboom. " +
-          '<a href="https://code.visualstudio.com/docs/terminal/basics" target="_blank" rel="noopener">VS Code · Geïntegreerde terminal</a> · ' +
-          '<a href="https://zed.dev/docs/terminal" target="_blank" rel="noopener">Zed · Geïntegreerde terminal</a>.</p>',
-        success:
-          "De terminal toont als werkmap <code>Vault Ch2/miniVaultOefening</code>, eventueel met backslashes op Windows. Wijkt het pad af, controleer eerst of de map zelf openstaat en open een nieuwe terminal. Blijft het afwijken, noteer het werkpad en bespreek welke beginmap in je editor is ingesteld.",
+          opdracht([
+            "Open een terminal:" + editors("<strong>Terminal → New Terminal</strong>.", "<strong>Ctrl+Shift+P</strong> en kies <code>workspace: new terminal</code>."),
+            "Typ <code>pwd</code> (macOS, Linux) of <code>Get-Location</code> (Windows PowerShell) en druk op <strong>Enter</strong>."
+          ]) +
+          hulp("Hulp bij deze stap", "<ul><li>Opent Windows een <strong>Command Prompt</strong>? Typ eerst <code>powershell</code>.</li><li>Wijkt het pad af? Open een nieuwe terminal terwijl de juiste map openstaat.</li></ul>"),
+        success: "Het pad eindigt op <code>Vault Ch2/miniVaultOefening</code>.",
         xp: 10,
-        badge: { id: "ch2-terminal", label: "Werkpad getoond", icon: "💻" },
+        badge: { id: "ch2-terminal", label: "Terminal geopend", icon: "⌨️" },
         items: [
-          {
-            type: "single",
-            q: "Welk commando toont het pad in Windows PowerShell?",
-            options: ["Get-Location", "pwd", "ls"],
-            correct: 0,
-            ok: "Juist. Get-Location toont de huidige werkmap in PowerShell.",
-            no: "Nog niet. PowerShell gebruikt Get-Location."
-          },
-          {
-            type: "single",
-            q: "Welk commando toont het pad op macOS of Linux?",
-            options: ["pwd", "Get-Location", "cd"],
-            correct: 0,
-            ok: "Juist. pwd staat voor print working directory.",
-            no: "Nog niet. Op macOS en Linux gebruik je pwd."
-          },
-          {
-            type: "single",
-            q: "Welke werkmap moet de terminal tonen?",
-            options: ["Vault Ch2/miniVaultOefening", "Vault Ch2", "De thuismap van je gebruiker"],
-            correct: 0,
-            ok: "Juist. De terminal start in de geopende oefenmap.",
-            no: "Nog niet. Vergelijk het pad met de map die je in de editor hebt geopend."
-          },
-          { type: "selfcheck", text: "Ik heb de terminal geopend en het pad met de bestandsboom vergeleken." }
-        ]
-      },
-      {
-        title: "Onderbouw je resultaat",
-        learn:
-          "Je toont dat je resultaat op de juiste plaats staat en naar de juiste bron verwijst. Je gebruikt daarvoor de bestandsboom, de bron, de voorbereiding, de archiefkopie en de terminal.",
-        do:
-          "<ol>" +
-          "<li>Toon je bestandsboom.</li>" +
-          "<li>Open de bron en leid de regel met het feedbackoverleg terug naar <code>lesnotities.md</code>.</li>" +
-          "<li>Wijs de taak met deadline aan in de voorbereiding en controleer de archiefkopie.</li>" +
-          "<li>Wijs daarna hetzelfde hoofdpad aan in de geïntegreerde terminal.</li>" +
-          "</ol>" +
-          "<p>De eindstructuur ziet er zo uit:</p>" +
-          cb(EINDBOOM) +
-          '<div class="block success"><h3>Eindcontrole</h3>' +
-          "<p>Beide nieuwe bestanden kunnen vanuit de boom worden geopend. Elke link wijst naar de oorspronkelijke lesnotitie. Sluit en heropen de projectmap om te toetsen dat de bestanden op schijf staan. Bewaar de map. In Ch3 maak je er je eerste Git-checkpoint in.</p></div>",
-        success:
-          "Je kunt de vijf originele bestanden, de voorbereiding en de archiefkopie aanwijzen. Beide nieuwe bestanden openen vanuit de boom en hun link wijst naar dezelfde <code>lesnotities.md</code>.",
-        xp: 10,
-        badge: { id: "ch2-onderbouwd", label: "Resultaat onderbouwd", icon: "🧾" },
-        items: [
-          {
-            type: "multi",
-            q: "Welke onderdelen horen in de eindstructuur?",
-            options: [
-              "de vijf originele Markdown-bestanden",
-              "voorbereiding/overlegVoorbereiding.md",
-              "archief/overlegVoorbereidingWeek2.md",
-              "een zesde presentatiebestand"
-            ],
-            correct: [0, 1, 2],
-            ok: "Juist. De vijf originelen en de twee nieuwe bestanden horen erbij.",
-            no: "Nog niet. Er hoort geen zesde presentatiebestand bij."
-          },
-          {
-            type: "single",
-            q: "Hoe toets je dat de bestanden echt op schijf staan?",
-            options: [
-              "Sluit en heropen de projectmap",
-              "Open alleen de preview",
-              "Klik op Herstel"
-            ],
-            correct: 0,
-            ok: "Juist. Na heropenen zie je wat werkelijk op schijf staat.",
-            no: "Nog niet. Sluit en heropen de projectmap om de bestanden op schijf te controleren."
-          },
-          { type: "selfcheck", text: "Ik heb de bestandsboom, de bronregel, de taak, de archiefkopie en het terminalpad aangewezen." }
+          { type: "selfcheck", text: "Het pad in mijn terminal eindigt op miniVaultOefening." }
         ]
       }
     ],
     bonus: {
-      title: "Baasuitdaging · De editor ontgrendelen",
-      intro: "Koppel acties aan sneltoetsen en zet de werkroute in de juiste volgorde. Versla de baas en word Editorontdekker.",
+      title: "Bonus · Welke zoekactie?",
+      intro: "Kies voor elke situatie de snelste actie.",
       xp: 25,
-      badge: { id: "ch2-baas", label: "Editorontdekker", icon: "🧭" },
+      badge: { id: "ch2-baas", label: "Sneltoetsmeester", icon: "⚡" },
       items: [
         {
-          type: "match",
-          q: "Koppel elke actie aan de juiste sneltoets of actie.",
-          left: [
-            "Bestand op naam zoeken",
-            "Tekst in het project zoeken",
-            "Opdrachtpalet openen",
-            "Markdown-preview naast de bron"
-          ],
-          right: [
-            "Ctrl+Shift+F / Cmd+Shift+F",
-            "Markdown: Open Preview to the Side",
-            "Ctrl+P / Cmd+P",
-            "Ctrl+Shift+P / Cmd+Shift+P"
-          ],
-          correct: [2, 0, 3, 1],
-          hint: "P is de bestandszoeker, F met Shift zoekt inhoud, en P met Shift opent het opdrachtpalet.",
-          ok: "Juist. Je herkent de drie sneltoetsen en de previewactie.",
-          no: "Nog niet. Kijk per actie naar de beginletter en naar Shift: P, F en P met Shift hebben elk een andere rol."
-        },
-        {
-          type: "order",
-          q: "Zet de werkroute voor de oefenmap in de juiste volgorde.",
+          type: "bucket",
+          q: "Welke sneltoets gebruik je?",
           items: [
-            "Maak de map voorbereiding en schrijf overlegVoorbereiding.md",
-            "Open de projectmap miniVaultOefening",
-            "Controleer het werkpad in de terminal",
-            "Zoek de bronregel over het feedbackoverleg",
-            "Kopieer het bestand naar archief en hernoem de kopie"
+            "Je wil agenda.md openen.",
+            "Je zoekt in welke berichten «E2.12» staat.",
+            "Je wil een nieuwe terminal openen in Zed.",
+            "Je zoekt alle bestanden waarin «gastcollege» voorkomt."
           ],
-          correct: [1, 3, 0, 4, 2],
-          hint: "Je opent eerst de map, zoekt dan de bron, maakt de voorbereiding, kopieert naar archief en controleert op het einde het pad.",
-          ok: "Juist. Je werkt van projectmap naar bron, voorbereiding, archief en terminalcontrole.",
-          no: "Nog niet. De terminalcontrole komt op het einde; de voorbereiding komt nadat je de bron hebt gevonden."
-        },
-        {
-          type: "single",
-          q: "Wat betekent ../lesnotities.md vanuit voorbereiding/overlegVoorbereiding.md?",
-          options: [
-            "Eén map hoger, dan lesnotities.md openen",
-            "De map voorbereiding openen",
-            "Een nieuw bestand in archief maken"
-          ],
-          correct: 0,
-          hint: "Twee puntjes betekenen: één map hoger. Daarna zoek je de bron in die bovenliggende map.",
-          ok: "Juist. Je gaat één map hoger naar miniVaultOefening en opent daar de bron.",
-          no: "Nog niet. .. staat voor de bovenliggende map, niet voor een nieuwe map of een nieuw bestand."
+          categories: ["Ctrl+P (bestand)", "Ctrl+Shift+F (inhoud)", "Ctrl+Shift+P (actie)"],
+          correct: [0, 1, 2, 1],
+          hint: "Naam → Ctrl+P. Woord in de tekst → Ctrl+Shift+F. Iets dóén in de editor → Ctrl+Shift+P.",
+          ok: "Juist. Drie sneltoetsen, drie soorten zoeken.",
+          no: "Nog niet. Vraag je af: zoek ik een bestandsnaam, een woord in de tekst, of een editoractie?"
         }
       ]
     },
     final: {
-      title: "Eindcontrole",
+      title: "Uitdaging · de speurtocht",
       body:
-        '<p class="lead">Open je oefenmap en wijs de onderdelen aan. Controleer daarna de feiten, de bronlink en het terminalpad.</p>' +
-        "<p>Je eindstructuur:</p>" +
-        cb(EINDBOOM) +
-        '<div class="block note"><h3>Bewaar je map</h3><p>Sluit en heropen de projectmap om te toetsen dat de bestanden op schijf staan. In Ch3 maak je er je eerste Git-checkpoint in.</p></div>' +
-        '<details class="solution"><summary>Als je verder wilt zoeken</summary>' +
-        '<div class="table-wrap"><table>' +
-        "<tr><th>Situatie</th><th>Wat controleer je?</th></tr>" +
-        "<tr><td>Bestand op naam gevonden in een andere projectmap</td><td>Bekijk het relatieve pad in de zoeker. Open het oefenproject opnieuw en herhaal de zoekactie.</td></tr>" +
-        "<tr><td>Zoeken levert meerdere hits voor B204 op</td><td>Open de hit uit <code>lesnotities.md</code> en lees wat de bron over die afspraak zegt.</td></tr>" +
-        "<tr><td>Het palet vindt de previewactie niet</td><td>Maak het <code>.md</code>-tabblad actief en typ in het opdrachtpalet alleen <code>preview</code>.</td></tr>" +
-        "<tr><td>De archiefkopie staat naast het origineel</td><td>Kijk welke map bij het plakken geselecteerd was. Selecteer <code>archief</code> voor de kopie en controleer de bestandsnamen.</td></tr>" +
-        "<tr><td>Het bestand eindigt op <code>.md.txt</code> of <code>.md.md</code></td><td>Toon de extensies in de bestandsbeheerder en maak de naam exact zoals in de eindstructuur.</td></tr>" +
-        "<tr><td>Je wilt Copilot Chat met het VIVES-model gebruiken</td><td>Volg <a href=\"downloads/copilotProvider.md\" download>copilotProvider.md</a>.</td></tr>" +
-        "<tr><td>Je wilt tonen hoe ver een agent buiten de workspace kan lezen</td><td>Volg <a href=\"downloads/workspaceGrensTest.md\" download>workspaceGrensTest.md</a> met een verzonnen code.</td></tr>" +
-        "<tr><td>Je wilt uitgebreider oefenen met terminalcommando’s</td><td>Gebruik het optionele terminalhoofdstuk van de cursus.</td></tr>" +
-        "</table></div></details>",
+        '<p class="lead">Vier berichten over het labo en het gastcollege uit Ch1. Eén ervan is achterhaald, één is een gerucht. Zoek in tien minuten uit wat er echt geldt.</p>' +
+        opdracht([
+          "Zet een timer op 10 minuten.",
+          'Download <code>berichten.zip</code> en pak de map <code>berichten</code> uit in <code>miniVaultOefening</code>.<p><a class="btn-download" href="downloads/berichten.zip" download>⬇ Download berichten.zip</a></p>',
+          "Zoek met <strong>Ctrl+Shift+F</strong> in alle berichten: waar en wanneer is <strong>labo 2</strong>? Waar is het <strong>gastcollege</strong>?",
+          "Maak <code>voorbereiding/labo2.md</code> met per afspraak één regel en een link naar het bericht dat het bewijst:" + cb(LABO2_START),
+          "Kopieer het bestand naar <code>archief/labo2Week3.md</code>.",
+          "Klik in de preview op elke bronlink, en beantwoord dan de vragen hieronder."
+        ]) +
+        '<p><strong>Tip:</strong> de datum staat in de bestandsnaam. Twee hits die elkaar tegenspreken? Kijk welk bericht het nieuwste is en wie het schreef.</p>' +
+        uitleg("De vier berichten (als je de zip niet kunt openen)",
+          BERICHTEN.map(function (b) { return "<p><code>berichten/" + b[0] + "</code><br>" + b[1] + "</p>"; }).join("")),
       xp: 50,
-      badge: { id: "ch2-meester", label: "Hoofdstuk 2 voltooid", icon: "🏆" },
+      badge: { id: "ch2-meester", label: "Speurtocht gewonnen", icon: "🏆" },
       completionHtml:
-        "<p>Je oefenmap bevat de vijf originele bestanden, <code>voorbereiding/overlegVoorbereiding.md</code> en <code>archief/overlegVoorbereidingWeek2.md</code>.</p>" +
-        "<p>Bewaar de map op dezelfde plaats. In Ch3 leg je deze toestand vast als Git-checkpoint.</p>",
+        "<p>Je vond de nieuwste afspraak tussen een achterhaald bericht en een gerucht, met een link naar het bewijs. Bewaar de map zoals ze is: in Ch3 maak je er je eerste Git-checkpoint in.</p>",
       items: [
         {
-          type: "multi",
-          q: "Welke vijf bestanden stonden al in de hoofdmap?",
-          options: ["lesnotities.md", "samenvatting.md", "To-do.md", "agenda.md", "procesbewijs.md", "presentatie.md"],
-          correct: [0, 1, 2, 3, 4],
-          ok: "Juist. Dat zijn de vijf fictieve bestanden uit Ch1.",
-          no: "Nog niet. Er hoort geen zesde bestand bij; kijk naar de begintabel."
+          type: "single",
+          q: "Waar is labo 2?",
+          options: ["E2.12", "E1.07", "Auditorium A"],
+          correct: 0,
+          ok: "Juist. Het bericht van 10 december verplaatst labo 2 naar E2.12.",
+          no: "Nog niet. Zoek «labo 2» en kijk welk bericht van de docent het nieuwste is."
         },
         {
           type: "single",
-          q: "Welke deadline hoort bij het lezen van de feedback?",
+          q: "Welke link zet je in voorbereiding/labo2.md als bron voor labo 2?",
           options: [
-            "Woensdag 9 december 2026 om 12.00 uur",
-            "Woensdag 9 december 2026 om 14.00 uur",
-            "Dinsdag 8 december 2026 om 18.00 uur"
+            "../berichten/2026-12-10-docent.md",
+            "../berichten/2026-12-07-docent.md",
+            "berichten/2026-12-10-docent.md"
           ],
           correct: 0,
-          ok: "Juist. 12.00 uur is de deadline van de taak.",
-          no: "Nog niet. Lees de taak in To-do.md."
+          ok: "Juist: het nieuwste docentbericht, één map hoger.",
+          no: "Nog niet. Neem het nieuwste bericht, en denk aan ../ omdat je in voorbereiding staat."
         },
         {
           type: "single",
-          q: "Waar en wanneer is het feedbackoverleg?",
-          options: [
-            "Woensdag 9 december 2026, 14.00–14.30 uur, B204",
-            "Dinsdag 8 december 2026, 18.00 uur, B204",
-            "Vrijdag 11 december 2026, 16.00 uur, B204"
-          ],
+          q: "Waar is het gastcollege?",
+          options: ["Auditorium A", "E1.07", "Nog niet bekend"],
           correct: 0,
-          ok: "Juist. Dat staat in lesnotities.md.",
-          no: "Nog niet. Lees de afspraak in lesnotities.md."
+          ok: "Juist. In Ch1 stond het lokaal nog open; het secretariaat bevestigde het op 8 december.",
+          no: "Nog niet. Zoek «gastcollege» in de berichten."
         },
-        {
-          type: "single",
-          q: "Wat betekent ../ in de bronlink?",
-          options: ["Eén map hoger", "Dezelfde map", "De hoofdmap van je computer"],
-          correct: 0,
-          ok: "Juist. .. gaat één map hoger.",
-          no: "Nog niet. .. verwijst naar de bovenliggende map."
-        },
-        {
-          type: "single",
-          q: "Welke opdracht toont het pad in PowerShell?",
-          options: ["Get-Location", "pwd", "dir"],
-          correct: 0,
-          ok: "Juist. Get-Location toont de werkmap.",
-          no: "Nog niet. PowerShell gebruikt Get-Location."
-        },
-        {
-          type: "selfcheck",
-          text: "Ik bewaar de map; in Ch3 maak ik er mijn eerste Git-checkpoint in."
-        }
+        { type: "selfcheck", text: "labo2.md en archief/labo2Week3.md bestaan, en elke bronlink werkt." }
       ]
     }
   };

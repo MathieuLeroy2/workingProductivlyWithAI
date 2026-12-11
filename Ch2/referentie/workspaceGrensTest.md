@@ -2,7 +2,7 @@
 
 Deze test toont met een fictief bestand dat de **geopende workspace** een context- en zoekgrens is, maar **geen beveiligingsgrens**. Een agent met bestands- of terminaltoegang kan buiten de geopende map lezen als jij dat vraagt en de omgeving het toelaat.
 
-Gebruik de test als docentdemo na de agentopdracht in [stap 3 van Ch2](../leerpad.md#3-zoek-een-bestand-op-naam-en-een-regel-op-inhoud). De test duurt ongeveer vijf minuten en gebruikt alleen een verzonnen code.
+Gebruik de test als docentdemo na de agentopdracht in [stap 3 van Ch2](../leerpad.md#voor-de-docent). De test duurt ongeveer vijf minuten en gebruikt alleen een verzonnen code.
 
 > **Veiligheid eerst.** Gebruik nooit een echt wachtwoord, token of persoonlijke code. Gebruik een oefenmap zonder persoonlijke gegevens en een verzonnen viercijferige code. Voer geen schrijf-, verwijder- of systeemcommando's uit tijdens deze demo.
 

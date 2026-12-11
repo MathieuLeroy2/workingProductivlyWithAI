@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cursus — SCORM</title>
   <link rel="stylesheet" href="assets/style.css">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("scorm.theme"); } catch (e) {}
+      if (!t && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) { t = "dark"; }
+      if (t === "dark") { document.documentElement.setAttribute("data-theme", "dark"); }
+    })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Naar de inhoud</a>
@@ -32,6 +40,10 @@
       <span id="streakValue">0</span>
     </div>
     <div class="topbar-actions">
+      <button id="btnTheme" class="btn-fs" type="button" aria-pressed="false" title="Wissel tussen licht en donker thema">
+        <span class="theme-icon" aria-hidden="true">☾</span>
+        <span class="theme-label">Donker</span>
+      </button>
       <button id="btnFullscreen" class="btn-fs" type="button" aria-pressed="false"
               title="Volledig scherm (kan geblokkeerd zijn in een LMS-venster)">
         <span class="fs-icon" aria-hidden="true">⛶</span>

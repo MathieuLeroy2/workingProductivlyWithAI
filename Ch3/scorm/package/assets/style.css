@@ -842,3 +842,85 @@ details.solution[open] { padding-bottom: .8rem; }
   .boss-hp span { transition: none; }
   .feedback.ok, .feedback.no { animation: none; }
 }
+
+/* ---------- Donker thema ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1a1f;
+  --surface: #16242b;
+  --ink: #e4eef1;
+  --muted: #a3b5bd;
+  --line: #2c4049;
+  --accent: #4fd1c0;
+  --accent-dark: #7fe3d6;
+  --accent-soft: #143a38;
+  --ok: #6fd99a;
+  --ok-soft: #12301f;
+  --warn: #f3c27a;
+  --warn-soft: #33260f;
+  --err: #ff9b9b;
+  --err-soft: #3a1717;
+  --focus: #8ab4ff;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 18px rgba(0, 0, 0, .35);
+}
+:root[data-theme="dark"] .topbar { background: #08161b; }
+:root[data-theme="dark"] .block { background: #1a2a31; }
+:root[data-theme="dark"] .block.learn { border-color: #22524c; }
+:root[data-theme="dark"] .block.success { border-color: #24543a; }
+:root[data-theme="dark"] .block.warn,
+:root[data-theme="dark"] .preview-banner { border-color: #5a4620; }
+:root[data-theme="dark"] .block.note,
+:root[data-theme="dark"] th,
+:root[data-theme="dark"] .btn-ghost:hover:not(:disabled) { background: #1d3038; }
+:root[data-theme="dark"] p code,
+:root[data-theme="dark"] li code,
+:root[data-theme="dark"] td code,
+:root[data-theme="dark"] .checkpoint .cp-state,
+:root[data-theme="dark"] .run-stats span { background: #24363e; color: var(--ink); }
+:root[data-theme="dark"] pre { background: #0a1418; }
+:root[data-theme="dark"] .checkpoint,
+:root[data-theme="dark"] details.solution { background: #172830; }
+:root[data-theme="dark"] .feedback.ok { border-color: #24543a; }
+:root[data-theme="dark"] .feedback.no { border-color: #6a2a2a; }
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] input[type="text"],
+:root[data-theme="dark"] input[type="number"],
+:root[data-theme="dark"] select { background: #0f1a1f; }
+:root[data-theme="dark"] .navbar { background: rgba(15, 26, 31, .96); border-color: var(--line); }
+:root[data-theme="dark"] .step-link:disabled,
+:root[data-theme="dark"] .badge.locked,
+:root[data-theme="dark"] .badge.locked .badge-state { color: #6c8089; }
+:root[data-theme="dark"] .mission-card { background: linear-gradient(135deg, #12302d 0%, #16282c 100%); border-color: #22524c; }
+:root[data-theme="dark"] .mission-chip { border-color: #22524c; background: #16242b; }
+:root[data-theme="dark"] .bonus-card { background: linear-gradient(160deg, #221a35 0%, #1a1730 60%, #16242b 100%); }
+:root[data-theme="dark"] .boss-hp { background: #2c2147; border-color: #4a3a75; }
+:root[data-theme="dark"] .boss-state { background: #2c2147; color: #d6c2fb; }
+:root[data-theme="dark"] .bonus-checkpoint { border-top-color: #4a3a75; }
+:root[data-theme="dark"] .bonus-checkpoint .item { border-top-color: #3a2d5c; }
+:root[data-theme="dark"] .hint-box { background: #33260f; border-color: #5a4620; }
+/* Schema's blijven licht: de tekeningen hebben vaste lichte kleuren. */
+:root[data-theme="dark"] .diagram-figure svg { border-color: #2c4049; }
+.theme-icon { font-size: 1rem; line-height: 1; }
+
+:root[data-theme="dark"] .step-dot,
+:root[data-theme="dark"] .btn-ghost,
+:root[data-theme="dark"] .option,
+:root[data-theme="dark"] .selfcheck,
+:root[data-theme="dark"] .route-option,
+:root[data-theme="dark"] .mission-chip,
+:root[data-theme="dark"] .order-item,
+:root[data-theme="dark"] .order-controls button,
+:root[data-theme="dark"] .match-row { background: var(--surface); }
+:root[data-theme="dark"] .skip-link,
+:root[data-theme="dark"] .step-link.done .step-dot,
+:root[data-theme="dark"] .btn-primary,
+:root[data-theme="dark"] .btn-download,
+:root[data-theme="dark"] .checkpoint .cp-state.done { color: #08161b; }
+:root[data-theme="dark"] .option.correct { background: var(--ok-soft); }
+:root[data-theme="dark"] .option.incorrect { background: var(--err-soft); }
+:root[data-theme="dark"] .route-option.selected { background: var(--accent-soft); }
+:root[data-theme="dark"] .step-link.done .step-dot { background: var(--ok); }
+
+/* Codeblok in een lijst of tabel: geen inline-codestijl. */
+pre code,
+:root[data-theme="dark"] pre code { background: transparent; color: inherit; padding: 0; border-radius: 0; font-size: inherit; }

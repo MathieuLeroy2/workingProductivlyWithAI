@@ -15,7 +15,8 @@ SCORM 1.2-pakket voor hoofdstuk 1 van de cursus *Productief werken met AI* (eers
 | `package/assets/engine.js` | Gedeelde motor: navigatie, controlepunten, opslag, XP en badges. |
 | `package/assets/content.js` | Inhoud van hoofdstuk 1. |
 | `package/downloads/miniVault.zip` | Alleen de oorspronkelijke `lesnotities.md`. |
-| `package/downloads/referentieVault.zip` | De vijf gecontroleerde eindbestanden. |
+| `package/downloads/referentieVault.zip` | De vijf eindbestanden (met `prompt.md`) en de map `labo/` met de uitwerking van de uitdaging. |
+| `package/downloads/labo.zip` | De labonotitie voor de uitdaging in de eindcontrole. |
 | `package/downloads/lesnotities.md` | Losse oefenbron. |
 | `package/downloads/oefenuitvoer.md` | Antwoord A, antwoord B en de fictieve beleidskaart. |
 | `package/downloads/docentdraaiboek.md` | Draaiboek per slide, vaste antwoorden, tijdsindeling en veelgemaakte fouten voor een docent die het OPO voor het eerst geeft. |
@@ -33,9 +34,9 @@ Het pakket meldt:
 
 - `cmi.core.lesson_location`: de laatst bezochte stap.
 - `cmi.suspend_data`: de gekozen route, de behaalde controlepunten en de hervatpositie.
-- `cmi.core.lesson_status`: `incomplete` bij de start en `completed` pas na alle tien controlepunten en de eindcontrole.
+- `cmi.core.lesson_status`: `incomplete` bij de start en `completed` pas na alle zeven stappen en de uitdaging in de eindcontrole.
 
-Vrije antwoorden en het procesbewijs blijven op het toestel van de student. Ze worden niet in `suspend_data` opgenomen. Alleen een vlag dat een veld is ingevuld, gaat mee voor de voortgang.
+Vrije antwoorden blijven op het toestel van de student. Ze worden niet in `suspend_data` opgenomen. Alleen een vlag dat een veld is ingevuld, gaat mee voor de voortgang.
 
 ## Lokaal previewen zonder LMS
 
@@ -46,12 +47,12 @@ Open `package/index.html` rechtstreeks in een browser. Zonder LMS-API verschijnt
 
 ## Lokaal uitgevoerde controles
 
-- **Manifest:** XML is welgevormd; één organisatie, één SCO en tien bestandsverwijzingen. Er is geen XSD-validator beschikbaar in de werkomgeving, dus de XSD-validatie zelf is niet uitgevoerd.
+- **Manifest:** XML is welgevormd; één organisatie, één SCO en elf bestandsverwijzingen. Er is geen XSD-validator beschikbaar in de werkomgeving, dus de XSD-validatie zelf is niet uitgevoerd.
 - **Startpagina en scripts:** `index.html` laadt zonder JavaScript-fouten in een DOM-test (jsdom).
 - **Schema's:** elf inline SVG-diagrammen (route, vault, keuze, twee routes, promptonderdelen, vergelijking, tijdlijn, bronlinks, gegevensstroom, formaten en eindcontrole). Elk diagram heeft een `title` en `desc` voor schermlezers en werkt zonder externe afbeeldingen.
 - **Volledig scherm:** knop in de topbalk om volledig scherm te openen en te sluiten. Het label en `aria-pressed` wisselen mee. In een LMS-venster kan de browser fullscreen blokkeren; de knop meldt dan kort “Geblokkeerd”.
 - **Gamification:** elke stap geeft XP en een badge; de topbalk toont XP, niveau en de reeks juiste antwoorden. De zijbalk toont badges en prestaties. XP, reeks en badges staan in `suspend_data`, maar er wordt geen LMS-score gerapporteerd.
-- **Spellaag:** de startpagina heeft een missiekaart met doelen en statistieken. De motor geeft bonus-XP voor een reeks van vijf, een eerste poging en een perfecte stap, toont confetti en een level-upmelding. De optionele baasuitdaging op de eindcontrole heeft een eigen badge en werkt met `order`-, `bucket`- en `single`-opdrachten.
+- **Spellaag:** de startpagina heeft een missiekaart met doelen en statistieken. De motor geeft bonus-XP voor een reeks van vijf, een eerste poging en een perfecte stap, toont confetti en een level-upmelding. De optionele baasuitdaging op de eindcontrole heeft een eigen badge en werkt met een `bucket`-opdracht op de labonotitie.
 - **Nieuwe sectie:** de sectie “Wat heb je hieraan?” uit `Ch1/leerpad.md` staat in de intro.
 - **Docentuitbreiding:** in de intro staat een uitklapbaar blok “Voor de docent · draaiboek en vaste antwoorden” met een download van `docentdraaiboek.md`. Het blok is optioneel voor studenten en verandert de controlepunten niet.
 - **Beide leerroutes:** de chatroute en de offline oefenroute zijn volledig doorlopen tot en met de eindcontrole en de voltooiing.
@@ -59,7 +60,7 @@ Open `package/index.html` rechtstreeks in een browser. Zonder LMS-API verschijnt
 - **Voltooiing:** `lesson_status` wordt pas `completed` na de eindcontrole. Tussentijds afsluiten en hervatten op de opgeslagen stap werkt, met behoud van afgeronde controlepunten.
 - **Route en voortgang:** de gekozen route en de controlepunten worden in `suspend_data` bewaard.
 - **Privacy:** vrije tekst en redenen komen niet in `suspend_data` terecht.
-- **Downloads:** `miniVault.zip` bevat alleen `lesnotities.md`; `referentieVault.zip` bevat de vijf eindbestanden. `docentdraaiboek.md` staat als losse download in het pakket.
+- **Downloads:** `miniVault.zip` bevat alleen `lesnotities.md`; `referentieVault.zip` bevat de vijf eindbestanden en `labo/`; `labo.zip` bevat de labonotitie. `docentdraaiboek.md` staat als losse download in het pakket.
 - **Toegankelijkheid:** toetsenbordbediening, zichtbare focus en feedback met tekstlabels (Goed / Nog niet) naast kleur.
 
 ## Nog te controleren in Toledo
@@ -82,3 +83,7 @@ sh scorm/build.sh Ch1/scorm ch1DoelgerichtWerkenMetAi "Doelgericht werken met AI
 ```
 
 De inhoud staat in `Ch1/scorm/package/assets/content.js`. De gedeelde motor staat in `scorm/template/package/assets/engine.js`. Zie `scorm/README.md` voor de volledige werkwijze.
+
+## Herwerking december 2026
+
+Op vraag van de docent is het hoofdstuk minder repetitief gemaakt: zeven stappen met één tot drie korte controles in plaats van tien stappen met veel quizvragen. `procesbewijs.md` en de eindquiz die vroeg welke bestanden je had, zijn vervangen door `prompt.md` (de herbruikbare prompt) en een uitdaging: een nieuwe labonotitie verwerken met de eigen prompt en de twee fouten in antwoord C vinden. De lokale jsdom-test (`scorm/test/run.js`) slaagt op 11 december 2026. Een import in Toledo is nog niet getest.

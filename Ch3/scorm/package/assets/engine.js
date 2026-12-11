@@ -1542,9 +1542,17 @@
     state.screen = screen;
     saveState(true);
     render();
-    window.scrollTo(0, 0);
     var main = document.getElementById("main");
-    if (main) { main.focus(); }
+    if (main) {
+      try { main.focus({ preventScroll: true }); } catch (e) { main.focus(); }
+    }
+    scrollToTop();
+  }
+
+  function scrollToTop() {
+    /* Direct naar boven: een vloeiende scroll wordt anders onderbroken. */
+    try { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); } catch (e) { window.scrollTo(0, 0); }
+    if (document.scrollingElement) { document.scrollingElement.scrollTop = 0; }
   }
 
   function next() {
@@ -1570,7 +1578,7 @@
     saveState(true);
     Scorm.commit();
     render();
-    window.scrollTo(0, 0);
+    scrollToTop();
   }
 
   function render() {
@@ -1624,6 +1632,25 @@
   /* ------------------------------------------------------------------ */
   /* Volledig scherm                                                    */
   /* ------------------------------------------------------------------ */
+
+  function setupTheme() {
+    var btn = document.getElementById("btnTheme");
+    if (!btn) { return; }
+    var root = document.documentElement;
+    function update() {
+      var dark = root.getAttribute("data-theme") === "dark";
+      btn.setAttribute("aria-pressed", dark ? "true" : "false");
+      btn.querySelector(".theme-label").textContent = dark ? "Licht" : "Donker";
+      btn.querySelector(".theme-icon").textContent = dark ? "☀" : "☾";
+    }
+    btn.addEventListener("click", function () {
+      var dark = root.getAttribute("data-theme") !== "dark";
+      if (dark) { root.setAttribute("data-theme", "dark"); } else { root.setAttribute("data-theme", "light"); }
+      try { localStorage.setItem("scorm.theme", dark ? "dark" : "light"); } catch (e) {}
+      update();
+    });
+    update();
+  }
 
   function setupFullscreen() {
     var fsBtn = document.getElementById("btnFullscreen");
@@ -1728,6 +1755,7 @@
     });
 
     setupFullscreen();
+    setupTheme();
     render();
   }
 

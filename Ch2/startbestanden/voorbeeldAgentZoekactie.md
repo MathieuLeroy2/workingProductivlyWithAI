@@ -1,6 +1,6 @@
 # Voorbereide uitvoer · feedbackoverleg terugvinden
 
-Gebruik dit voorbeeld bij de docentdemo in [Ch2](../leerpad.md#korte-docentdemo--dezelfde-zoekvraag-aan-een-agent) of om die stap zelfstandig na te lezen. Het antwoord is voorbereid voor de oefening. Een live sessie kan het anders formuleren.
+Gebruik dit voorbeeld bij de docentdemo in [Ch2](../leerpad.md#voor-de-docent) of om die stap zelfstandig na te lezen. Het antwoord is voorbereid voor de oefening. Een live sessie kan het anders formuleren.
 
 ## Opdracht voor de agent
 

@@ -11,18 +11,24 @@
 
   function findAPI(win) {
     var depth = 0;
-    while (win && !win.API && win.parent && win.parent !== win && depth < 500) {
-      depth += 1;
-      win = win.parent;
+    try {
+      while (win && !win.API && win.parent && win.parent !== win && depth < 500) {
+        depth += 1;
+        win = win.parent;
+      }
+      return win && win.API ? win.API : null;
+    } catch (e) {
+      return null; /* parent van een ander domein: geen LMS bereikbaar */
     }
-    return win && win.API ? win.API : null;
   }
 
   function locateAPI() {
     var api = findAPI(global);
-    if (!api && global.opener) {
-      api = findAPI(global.opener);
-    }
+    try {
+      if (!api && global.opener) {
+        api = findAPI(global.opener);
+      }
+    } catch (e) {}
     return api;
   }
 

@@ -16,22 +16,20 @@
     "Geef drie aparte Markdown-blokken met telkens de bestandsnaam erboven.\n" +
     "\n" +
     "samenvatting.md\n" +
-    "- Schrijf een korte alinea en leg rolverdeling, feedbackronde en\n" +
-    "  versieafspraak elk in één zin uit.\n" +
+    "- Schrijf een korte alinea en leg elke afspraak uit de bron in één zin uit.\n" +
     "\n" +
     "To-do.md\n" +
     "- Geef precies één afvinkitem per expliciete taak uit de bron.\n" +
     "- Neem de deadline alleen over als die voor de taak vermeld staat.\n" +
     "  Schrijf anders 'deadline niet vermeld'.\n" +
-    "- Houd deadlines bij hun taak.\n" +
     "\n" +
     "agenda.md\n" +
     "- Gebruik een tabel met datum, tijd, afspraak en plaats.\n" +
     "- Neem alleen afspraken op waarvoor de bron een datum of tijd geeft.\n" +
-    "- Vermeld onder de tabel welke gegevens voor de presentatie ontbreken.\n" +
+    "- Vermeld onder de tabel welke gegevens ontbreken.\n" +
     "\n" +
     "Voeg in elk blok [Lesnotities](lesnotities.md) toe. Vul ontbrekende\n" +
-    "datums, uren of lokalen nooit zelf in. Geef uitsluitend tekstvoorstellen.\n" +
+    "datums, uren of lokalen nooit zelf in.\n" +
     "\n" +
     "BEGIN BRON\n" +
     "[Plak hier de volledige tekst van lesnotities.md.]\n" +
@@ -79,13 +77,27 @@
     "\n" +
     "[Lesnotities](lesnotities.md)";
 
-  var PROCESBEWIJS_TEMPLATE =
-    "# Procesbewijs\n" +
+  var ANSWER_C_TODO =
+    "# To-do · Labo sensorproject\n" +
     "\n" +
-    "- Opdracht en verschil tussen de twee antwoorden:\n" +
-    "- Eén broncontrole en de correctie of beslissing:\n" +
-    "- Gedeelde gegevens of oefenroute, met bron over verwerking, bewaring of hergebruik:\n" +
-    "- Waarom staat dit resultaat in Markdown?";
+    "- [ ] Bestel je componenten via het formulier — uiterlijk maandag 14 december 2026 om 12.00 uur.\n" +
+    "- [ ] Lever je schakelschema in op Toledo — vóór het begin van labo 2 (dinsdag 15 december 2026, 8.30 uur).\n" +
+    "- [ ] Bereid per duo twee vragen voor de gastspreker voor — uiterlijk woensdag 16 december 2026.\n" +
+    "\n" +
+    "[Lesnotities](lesnotities.md)";
+
+  var ANSWER_C_AGENDA =
+    "# Agenda · Labo sensorproject\n" +
+    "\n" +
+    "| Datum | Tijd | Afspraak | Plaats |\n" +
+    "| --- | --- | --- | --- |\n" +
+    "| Dinsdag 15 december 2026 | 8.30–11.30 uur | Labo 2 (labojournaal meenemen) | E1.07 |\n" +
+    "| Donderdag 17 december 2026 | 13.30 uur | Gastcollege industriële sensoren | E1.07 |\n" +
+    "\n" +
+    "[Lesnotities](lesnotities.md)";
+
+  var PROMPT_FOOTER =
+    "Gebruik met: [dienst en modus]. Bewaring: [wat de bron zegt of «onbevestigd»]. Alleen niet-gevoelige notities plakken.";
 
   var POLICY =
     "Deze kaart beschrijft verzonnen afspraken voor de offline demonstratie. " +
@@ -98,7 +110,7 @@
   var SVG_ROADMAP = `
 <svg viewBox="0 0 760 180" role="img" aria-labelledby="rmTitle rmDesc">
   <title id="rmTitle">Route van het leerpad in vier fasen</title>
-  <desc id="rmDesc">Vier fasen: stap 1 tot 2 start, stap 3 tot 5 prompts, stap 6 tot 7 controle, stap 8 tot 10 afronden.</desc>
+  <desc id="rmDesc">Vier fasen: stap 1 tot 2 start, stap 3 tot 4 prompts, stap 5 tot 7 controle en opslag, en de uitdaging.</desc>
   <defs><marker id="rmArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0f766e"/></marker></defs>
   <rect x="10" y="20" width="170" height="130" rx="12" fill="#ffffff" stroke="#d3dee3"/>
   <text x="95" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">Start</text>
@@ -107,19 +119,19 @@
   <text x="95" y="124" text-anchor="middle" font-size="13" fill="#14232b">en AI-keuze</text>
   <rect x="200" y="20" width="170" height="130" rx="12" fill="#ffffff" stroke="#d3dee3"/>
   <text x="285" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">Prompts</text>
-  <text x="285" y="74" text-anchor="middle" font-size="13" fill="#4a5c66">Stap 3–5</text>
-  <text x="285" y="104" text-anchor="middle" font-size="13" fill="#14232b">Twee opdrachten</text>
-  <text x="285" y="124" text-anchor="middle" font-size="13" fill="#14232b">en vergelijken</text>
+  <text x="285" y="74" text-anchor="middle" font-size="13" fill="#4a5c66">Stap 3–4</text>
+  <text x="285" y="104" text-anchor="middle" font-size="13" fill="#14232b">Vaag en precies</text>
+  <text x="285" y="124" text-anchor="middle" font-size="13" fill="#14232b">prompt bouwen</text>
   <rect x="390" y="20" width="170" height="130" rx="12" fill="#ffffff" stroke="#d3dee3"/>
   <text x="475" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">Controle</text>
-  <text x="475" y="74" text-anchor="middle" font-size="13" fill="#4a5c66">Stap 6–7</text>
-  <text x="475" y="104" text-anchor="middle" font-size="13" fill="#14232b">Bron nakijken</text>
-  <text x="475" y="124" text-anchor="middle" font-size="13" fill="#14232b">en opslaan</text>
+  <text x="475" y="74" text-anchor="middle" font-size="13" fill="#4a5c66">Stap 5–7</text>
+  <text x="475" y="104" text-anchor="middle" font-size="13" fill="#14232b">Fout vinden</text>
+  <text x="475" y="124" text-anchor="middle" font-size="13" fill="#14232b">en bewaren</text>
   <rect x="580" y="20" width="170" height="130" rx="12" fill="#ffffff" stroke="#d3dee3"/>
-  <text x="665" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">Afronden</text>
-  <text x="665" y="74" text-anchor="middle" font-size="13" fill="#4a5c66">Stap 8–10</text>
-  <text x="665" y="104" text-anchor="middle" font-size="13" fill="#14232b">Datastroom,</text>
-  <text x="665" y="124" text-anchor="middle" font-size="13" fill="#14232b">formaat, bewijs</text>
+  <text x="665" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">Uitdaging</text>
+  <text x="665" y="74" text-anchor="middle" font-size="13" fill="#4a5c66">Eindcontrole</text>
+  <text x="665" y="104" text-anchor="middle" font-size="13" fill="#14232b">Nieuwe notitie</text>
+  <text x="665" y="124" text-anchor="middle" font-size="13" fill="#14232b">in 15 minuten</text>
   <line x1="180" y1="85" x2="198" y2="85" stroke="#0f766e" stroke-width="2" marker-end="url(#rmArrow)"/>
   <line x1="370" y1="85" x2="388" y2="85" stroke="#0f766e" stroke-width="2" marker-end="url(#rmArrow)"/>
   <line x1="560" y1="85" x2="578" y2="85" stroke="#0f766e" stroke-width="2" marker-end="url(#rmArrow)"/>
@@ -153,7 +165,7 @@
   <text x="326" y="161" font-size="14" fill="#4a5c66">agenda.md</text>
   <text x="674" y="161" text-anchor="end" font-size="12" fill="#93a4ac">komt later</text>
   <rect x="310" y="180" width="380" height="32" rx="6" fill="#f8fafb" stroke="#93a4ac" stroke-dasharray="5 4"/>
-  <text x="326" y="201" font-size="14" fill="#4a5c66">procesbewijs.md</text>
+  <text x="326" y="201" font-size="14" fill="#4a5c66">prompt.md</text>
   <text x="674" y="201" text-anchor="end" font-size="12" fill="#93a4ac">komt later</text>
   <text x="380" y="245" text-anchor="middle" font-size="13" fill="#4a5c66">De bron blijft ongewijzigd; de vier andere bestanden maak je zelf.</text>
 </svg>`;
@@ -248,8 +260,8 @@
 
   var SVG_LINKS = `
 <svg viewBox="0 0 760 260" role="img" aria-labelledby="vlTitle vlDesc">
-  <title id="vlTitle">Elk bestand linkt terug naar de bron</title>
-  <desc id="vlDesc">Samenvatting, To-do, agenda en procesbewijs linken met Lesnotities naar lesnotities.md.</desc>
+  <title id="vlTitle">De drie resultaten linken terug naar de bron</title>
+  <desc id="vlDesc">Samenvatting, To-do en agenda linken met Lesnotities naar lesnotities.md. prompt.md bewaart je prompt.</desc>
   <defs><marker id="vlArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0f766e"/></marker></defs>
   <rect x="300" y="105" width="160" height="50" rx="10" fill="#e3f4f1" stroke="#0f766e" stroke-width="2"/>
   <text x="380" y="136" text-anchor="middle" font-size="14" font-weight="700" fill="#0b5a54">lesnotities.md</text>
@@ -259,13 +271,13 @@
   <text x="630" y="50" text-anchor="middle" font-size="13" fill="#14232b">To-do.md</text>
   <rect x="40" y="195" width="180" height="40" rx="8" fill="#ffffff" stroke="#d3dee3"/>
   <text x="130" y="220" text-anchor="middle" font-size="13" fill="#14232b">agenda.md</text>
-  <rect x="540" y="195" width="180" height="40" rx="8" fill="#ffffff" stroke="#d3dee3"/>
-  <text x="630" y="220" text-anchor="middle" font-size="13" fill="#14232b">procesbewijs.md</text>
+  <rect x="540" y="195" width="180" height="40" rx="8" fill="#fff7e6" stroke="#b7791f" stroke-dasharray="5 3"/>
+  <text x="630" y="220" text-anchor="middle" font-size="13" fill="#14232b">prompt.md</text>
   <line x1="220" y1="55" x2="300" y2="115" stroke="#0f766e" stroke-width="2" marker-end="url(#vlArrow)"/>
   <line x1="540" y1="55" x2="460" y2="115" stroke="#0f766e" stroke-width="2" marker-end="url(#vlArrow)"/>
   <line x1="220" y1="215" x2="300" y2="145" stroke="#0f766e" stroke-width="2" marker-end="url(#vlArrow)"/>
-  <line x1="540" y1="215" x2="460" y2="145" stroke="#0f766e" stroke-width="2" marker-end="url(#vlArrow)"/>
-  <text x="380" y="245" text-anchor="middle" font-size="13" fill="#4a5c66">Elk bestand linkt met [Lesnotities](lesnotities.md) terug naar dezelfde bron.</text>
+  <text x="630" y="185" text-anchor="middle" font-size="12" fill="#4a5c66">herbruikbaar, geen bronlink</text>
+  <text x="380" y="252" text-anchor="middle" font-size="13" fill="#4a5c66">De drie resultaten linken met [Lesnotities](lesnotities.md) naar dezelfde bron.</text>
 </svg>`;
 
   var SVG_DATAFLOW = `
@@ -365,8 +377,8 @@
 
   var SVG_FINAL = `
 <svg viewBox="0 0 760 240" role="img" aria-labelledby="fnTitle fnDesc">
-  <title id="fnTitle">Eindcontrole van de mini-vault</title>
-  <desc id="fnDesc">Vijf bestanden in de vault en drie dingen om aan te wijzen: een bevestigde deadline, een taak zonder deadline en een open agendadetail.</desc>
+  <title id="fnTitle">Je mini-vault en de uitdaging</title>
+  <desc id="fnDesc">Vijf bestanden in de vault en een uitdaging: een nieuwe notitie verwerken met je eigen prompt en de fouten vinden.</desc>
   <rect x="20" y="20" width="340" height="200" rx="12" fill="#ffffff" stroke="#d3dee3"/>
   <text x="40" y="50" font-size="14" font-weight="700" fill="#0b5a54">Je mini-vault</text>
   <text x="40" y="82" font-size="13" fill="#146c43">✓</text>
@@ -378,65 +390,80 @@
   <text x="40" y="172" font-size="13" fill="#146c43">✓</text>
   <text x="62" y="172" font-size="13" fill="#14232b">agenda.md</text>
   <text x="40" y="202" font-size="13" fill="#146c43">✓</text>
-  <text x="62" y="202" font-size="13" fill="#14232b">procesbewijs.md</text>
+  <text x="62" y="202" font-size="13" fill="#14232b">prompt.md</text>
   <rect x="400" y="20" width="340" height="200" rx="12" fill="#e3f4f1" stroke="#0f766e"/>
-  <text x="420" y="50" font-size="14" font-weight="700" fill="#0b5a54">Wijs aan</text>
-  <text x="420" y="90" font-size="13" fill="#14232b">• Eén bevestigde deadline</text>
-  <text x="420" y="130" font-size="13" fill="#14232b">• Eén taak zonder deadline</text>
-  <text x="420" y="170" font-size="13" fill="#14232b">• Eén open agendadetail</text>
+  <text x="420" y="50" font-size="14" font-weight="700" fill="#0b5a54">Uitdaging</text>
+  <text x="420" y="90" font-size="13" fill="#14232b">• Nieuwe notitie, eigen prompt</text>
+  <text x="420" y="130" font-size="13" fill="#14232b">• Vind de twee fouten</text>
+  <text x="420" y="170" font-size="13" fill="#14232b">• Drie bestanden in labo/</text>
 </svg>`;
+
+  function opdracht(items, route, offline) {
+    var html = '<div class="block note"><h3>Opdracht</h3><ol>' +
+      items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ol>";
+    if (offline) {
+      html += route === "offline"
+        ? '<p><strong>Jij volgt de oefenroute:</strong> ' + offline + "</p>"
+        : '<p class="field-help">Zonder chat (oefenroute): ' + offline + "</p>";
+    }
+    return html + "</div>";
+  }
+  function uitleg(title, html) {
+    return '<div class="block learn"><h3>' + title + "</h3>" + html + "</div>";
+  }
+  function hulp(title, html) {
+    return '<details class="solution"><summary>' + title + "</summary>" + html + "</details>";
+  }
 
   window.COURSE = {
     id: "ch1",
     kicker: "Hoofdstuk 1 · Elektronica-ICT",
     title: "Doelgericht werken met AI",
-    mission: "Haal uit één rommelige lesnotitie drie betrouwbare bestanden en versla de verleiding om ontbrekende afspraken zelf in te vullen.",
+    mission: "Bouw één prompt die een rommelige lesnotitie omzet in een samenvatting, takenlijst en agenda. Vang de fout van de AI en verwerk daarna een nieuwe notitie in een kwartier.",
     objectives: [
-      "Maak een samenvatting, takenlijst en agenda.",
-      "Controleer elke afspraak tegen de bron.",
-      "Bewijs dat je een foute presentatierij durft te schrappen."
+      "Bouw een prompt die drie bruikbare bestanden oplevert.",
+      "Vind de geloofwaardige fout voor je groep erin trapt.",
+      "Verwerk een nieuwe notitie met je eigen prompt."
     ],
     intro: {
       eyebrow: "Hoofdstuk 1 · Elektronica-ICT · eerste jaar",
       title: "Doelgericht werken met AI",
       lead:
-        "Je hebt de les over een groepspresentatie gemist. Een medestudent deelt de lesnotities. Wat moet je onthouden, wat moet je doen en wanneer moet je ergens zijn?",
+        "Je hebt een les gemist. Een medestudent stuurt je een rommelige notitie door. Je plakt ze in een chat, typt «vat samen» en krijgt een nette alinea. Handig, tot blijkt dat er een datum in staat die nergens in de notitie voorkomt.",
       body:
-        "<p>In dit leerpad maak je voor elk van die vragen een eigen bestand. Je probeert twee AI-opdrachten, controleert de antwoorden en bewaart de uitkomst in je <strong>Life Organization Platform (LOP)</strong>.</p>" +
-        '<div class="block note"><h3>Wat heb je hieraan?</h3>' +
-        "<p>Je hebt een les gemist en een medestudent stuurt je een rommelige notitie door: losse zinnen, een paar datums, een lokaal dat ergens tussen staat. Je plakt alles in een chat, typt «vat samen» en krijgt binnen enkele seconden een nette alinea. Handig, tot je merkt dat je niet meer weet welke deadline nu bij welke taak hoort. Neem je het antwoord over, dan loop je het risico met een verzonnen datum verder te werken. Zoek je alles zelf op, dan ben je een half uur bezig aan iets wat de AI in vijf seconden deed.</p>" +
-        "<p>In dit hoofdstuk leer je de opdracht zo stellen dat je het antwoord achteraf kunt controleren: welke bron telt, welk formaat je wil en waaraan je het resultaat toetst. Daarna vergelijk je het antwoord met de oorspronkelijke notitie en haal je de fouten eruit. Zo win je tijd zonder blind te vertrouwen. De AI kan de samenvatting sneller maken dan jij, maar jij moet kunnen beoordelen of ze klopt.</p>" +
-        "</div>" +
+        "<p>In dit pakket bouw je één prompt die zo'n notitie omzet in drie bestanden: wat je moet <strong>onthouden</strong>, wat je moet <strong>doen</strong> en wanneer je ergens moet <strong>zijn</strong>. Je leert de fout van de AI vinden voor je erop vertrouwt. In de eindcontrole test je je prompt op een nieuwe notitie.</p>" +
+        '<div class="block note"><h3>Wat je aan het eind hebt</h3>' +
+        "<p>Een kleine vault in je <strong>Life Organization Platform (LOP)</strong> en een eigen prompt in <code>prompt.md</code> die je bij elke gemiste les opnieuw kunt gebruiken.</p></div>" +
         '<div class="block learn"><h3>Zo werkt dit pakket</h3><ul>' +
-        "<li>Je doorloopt <strong>tien stappen</strong>. Elke stap heeft een controlepunt.</li>" +
-        "<li><strong>Volgende</strong> wordt actief zodra je het controlepunt van de stap hebt afgerond.</li>" +
-        "<li>Je kunt eerdere stappen altijd opnieuw openen. Je voortgang wordt bewaard, ook als je tussentijds stopt.</li>" +
-        "<li>Je verdient <strong>XP en badges</strong> per afgeronde stap. Je hebt <strong>geen chataccount nodig</strong>: in stap 3 kies je je route.</li>" +
+        "<li><strong>Zeven stappen</strong> en een <strong>uitdaging</strong> als eindcontrole.</li>" +
+        "<li><strong>Volgende</strong> wordt actief zodra je de korte controle van de stap hebt afgerond.</li>" +
+        "<li>Je voortgang wordt bewaard, ook als je tussentijds stopt.</li>" +
+        "<li>Je hebt <strong>geen chataccount nodig</strong>: in stap 3 kies je je route.</li>" +
         "</ul></div>" +
-        fig(SVG_ROADMAP, "Vier fasen: eerst de werkmap en de AI-keuze, dan twee prompts, daarna broncontrole en opslag, en tot slot datastroom, formaat en procesbewijs.") +
+        fig(SVG_ROADMAP, "Vier fasen: werkmap en AI-keuze, prompt bouwen, fout vinden en bewaren, en de uitdaging.") +
         '<div class="block note"><h3>Wat blijft waar?</h3>' +
         "<p>Wat je in dit pakket typt, blijft op je eigen toestel. Naar het LMS gaan alleen je voortgang, je gekozen route, je behaalde controlepunten en je voltooiing. Er is geen score.</p></div>" +
-        "<h2>De vijf bestanden die je maakt</h2>" +
+        "<h2>De vijf bestanden in je vault</h2>" +
         '<div class="table-wrap"><table>' +
         "<tr><th>Bestand</th><th>Wat vind je erin?</th></tr>" +
-        "<tr><td><code>lesnotities.md</code></td><td>De oorspronkelijke fictieve lesnotities</td></tr>" +
+        "<tr><td><code>lesnotities.md</code></td><td>De rommelige bron die je doorgestuurd kreeg</td></tr>" +
         "<tr><td><code>samenvatting.md</code></td><td>Wat je over groepswerk moet onthouden</td></tr>" +
         "<tr><td><code>To-do.md</code></td><td>Wat je moet doen en welke deadlines daarbij horen</td></tr>" +
         "<tr><td><code>agenda.md</code></td><td>Waar en wanneer het feedbackoverleg plaatsvindt</td></tr>" +
-        "<tr><td><code>procesbewijs.md</code></td><td>Welke keuzes en controles je zelf maakte</td></tr>" +
+        "<tr><td><code>prompt.md</code></td><td>Jouw herbruikbare prompt, klaar voor de volgende notitie</td></tr>" +
         "</table></div>" +
-        "<p>De fictieve groepspresentatie is de doorlopende case. Aan het einde heb je op je eigen laptop een werkende mini-vault met vijf bestanden.</p>" +
         '<details class="solution"><summary>Tijdsindeling voor de live les</summary>' +
         '<div class="table-wrap"><table>' +
         "<tr><th>Verstreken tijd</th><th>Stappen</th></tr>" +
-        "<tr><td>0–50 min</td><td>1–2 · Werkmap openen en bepalen waar AI helpt</td></tr>" +
-        "<tr><td>50–120 min</td><td>3–5 · Twee prompts uitvoeren en vergelijken</td></tr>" +
-        "<tr><td>120–135 min</td><td>Pauze</td></tr>" +
-        "<tr><td>135–190 min</td><td>6–7 · Broncontrole, opslag en links testen</td></tr>" +
-        "<tr><td>190–240 min</td><td>8–10 · Datastroom, formaten en eindcontrole</td></tr>" +
+        "<tr><td>0–40 min</td><td>1–2 · Werkmap openen en kiezen waar AI helpt</td></tr>" +
+        "<tr><td>40–110 min</td><td>3–4 · Vage en precieze opdracht</td></tr>" +
+        "<tr><td>110–125 min</td><td>Pauze</td></tr>" +
+        "<tr><td>125–185 min</td><td>5–6 · Fout vinden en bestanden bewaren</td></tr>" +
+        "<tr><td>185–210 min</td><td>7 · Gegevens en formaat</td></tr>" +
+        "<tr><td>210–240 min</td><td>Uitdaging en nabespreking</td></tr>" +
         "</table></div></details>" +
         '<details class="solution"><summary>Voor de docent · draaiboek en vaste antwoorden</summary>' +
-        "<p>Geeft je het OPO voor het eerst? Het docentdraaiboek legt per slide uit wat je doet, wat je vraagt en welk antwoord je mag verwachten. Het bevat ook de tijdsindeling, veelgemaakte fouten en een verkorte route voor één lesuur.</p>" +
+        "<p>Het docentdraaiboek legt per slide uit wat je doet en welk antwoord je mag verwachten, met de tijdsindeling, veelgemaakte fouten en een verkorte route voor één lesuur.</p>" +
         "<p><strong>Vaste antwoorden:</strong> B204 hoort bij het feedbackoverleg op woensdag 9 december 2026, 14.00–14.30 uur. De gegevens van de definitieve presentatie ontbreken. Taak 3 heeft geen deadline.</p>" +
         '<p><a href="downloads/docentdraaiboek.md" download>⬇ Download het docentdraaiboek</a></p>' +
         "</details>"
@@ -450,740 +477,354 @@
       {
         v: "offline",
         t: "Zonder chatdienst (oefenroute)",
-        d: "Je leest antwoord A en B. Je verstuurt niets."
+        d: "Je leest de voorbereide antwoorden A, B en C. Je verstuurt niets."
       }
     ],
     steps: [
       {
-        title: "Open je lokale werkmap",
-        learn:
-          "Een <strong>vault</strong> is een map met notities die je in Obsidian opent. De notities zijn gewone Markdown-bestanden. Markdown gebruikt tekens om structuur aan te geven: <code>#</code> met een spatie begint een titel, <code>- [ ]</code> met een spatie maakt een afvinktaak. Een teksteditor toont de tekens; Obsidian kan de titel en het afvinkvakje weergeven.",
+        title: "Open je werkmap",
+        learn: "Je zet de bron klaar waarmee je de hele les werkt.",
         do:
-          "<ol>" +
-          "<li>Download <code>miniVault.zip</code> en pak de map uit naar een werkmap waarin je mag schrijven, bijvoorbeeld je documentenmap." +
-          '<p><a class="btn-download" href="downloads/miniVault.zip" download>⬇ Download miniVault.zip</a></p>' +
-          '<p class="field-help">De zip bevat alleen de oorspronkelijke <code>lesnotities.md</code>.</p></li>' +
-          "<li>Heb je enkel het losse bestand? Maak dan zelf de map <code>miniVault</code> en bewaar daarin de notitie als gewone tekst met de naam <code>lesnotities.md</code>. " +
-          '<a href="downloads/lesnotities.md" download>Download lesnotities.md</a></li>' +
-          "<li>Open de map in Obsidian: kies <strong>Open folder as vault</strong>, selecteer <code>miniVault</code> en bevestig met <strong>Open</strong>. Open links <code>lesnotities</code>. Of open <code>lesnotities.md</code> in een gewone teksteditor.</li>" +
-          "<li>Bekijk hoe de titel in een teksteditor begint met <code>#</code>. Wijs de afspraken over samenwerken aan, de acties die je moet uitvoeren en het moment waarop je ergens moet zijn.</li>" +
-          "</ol>" +
-          '<div class="block warn"><h3>Gaat er iets mis?</h3><ul>' +
-          "<li>Is de zijbalk leeg? Controleer of je de map opende die het bestand <strong>direct</strong> bevat, niet de bovenliggende map.</li>" +
-          "<li>Staat je bestand als <code>lesnotities.md.txt</code> in de bestandsbeheerder? Dan is de extensie dubbel. Hernoem het naar <code>lesnotities.md</code> en toon zo nodig de volledige bestandsnaam.</li>" +
-          "</ul></div>" +
-          fig(SVG_VAULT, "De map miniVault met de bron. De vier andere bestanden ontstaan in stap 7 en 10."),
+          opdracht([
+            'Download <code>miniVault.zip</code> en pak het uit in je documentenmap.<p><a class="btn-download" href="downloads/miniVault.zip" download>⬇ Download miniVault.zip</a></p>',
+            "Open Obsidian en kies <strong>Open folder as vault</strong>. Selecteer <code>miniVault</code> en klik op <strong>Open</strong>.",
+            "Klik links op <code>lesnotities</code>."
+          ]) +
+          hulp("Hulp bij deze stap",
+            "<ul>" +
+            '<li>Geen Obsidian? <a href="https://obsidian.md/help/install" target="_blank" rel="noopener">Installeer het</a> of open <code>lesnotities.md</code> in een gewone teksteditor.</li>' +
+            '<li>Lukt uitpakken niet? <a href="downloads/lesnotities.md" download>Download lesnotities.md</a> en zet het in een zelfgemaakte map <code>miniVault</code>.</li>' +
+            "<li>Lege zijbalk? Dan opende je de map erboven.</li>" +
+            "<li>Heet je bestand <code>lesnotities.md.txt</code>? Hernoem het naar <code>lesnotities.md</code>.</li>" +
+            "</ul>") +
+          uitleg("Wat is een vault?", "<p>Een <strong>vault</strong> is gewoon een map met Markdown-notities. <code>#</code> begint een titel, <code>- [ ]</code> maakt een afvinktaak.</p>" +
+            fig(SVG_VAULT, "De map miniVault met de bron. De andere bestanden maak je zelf in stap 6.")),
         success:
-          "Je weet waar <code>miniVault</code> op je computer staat en je ziet de titel «Samenwerken aan een groepspresentatie».",
+          "Je ziet de titel «Samenwerken aan een groepspresentatie».",
         xp: 10,
         badge: { id: "ch1-werkmap", label: "Werkmap geopend", icon: "📁" },
         items: [
-          { type: "selfcheck", text: "Ik heb miniVault.zip uitgepakt naar een map waarin ik mag schrijven." },
-          { type: "selfcheck", text: "Ik heb de map miniVault geopend in Obsidian of in een teksteditor en zie lesnotities." },
           {
             type: "single",
             q: "Welke titel staat bovenaan lesnotities.md?",
             options: ["Samenwerken aan een groepspresentatie", "Doelgericht werken met AI", "Feedbackoverleg in B204"],
             correct: 0,
-            ok: "Juist. Dat is de titel van de fictieve lesnotitie.",
+            ok: "Juist. Je vault staat klaar.",
             no: "Nog niet. Open lesnotities.md en kijk naar de eerste regel die met # begint."
-          },
-          {
-            type: "single",
-            q: "Je bestand heet lesnotities.md.txt en je editor toont geen opmaak. Wat doe je?",
-            options: [
-              "Ik hernoem het bestand naar lesnotities.md en controleer de volledige extensie.",
-              "Ik laat het zo; de inhoud is toch juist.",
-              "Ik maak een nieuwe map en begin opnieuw."
-            ],
-            correct: 0,
-            ok: "Goed. De extensie was dubbel; met lesnotities.md opent de notitie correct.",
-            no: "Nog niet. Een dubbele extensie verbergt de echte bestandsnaam. Hernoem naar lesnotities.md."
           }
         ]
       },
       {
         title: "Kies waar AI helpt",
-        learn:
-          "Een chatassistent kan tekst ordenen of herformuleren. Je kunt tijd winnen als je vooraf weet wat je nodig hebt en de uitvoer daarna snel kunt controleren.",
+        learn: "AI is snel in ordenen. Een feit dat letterlijk in de bron staat, vind je sneller zelf. Wat niet in de bron staat, kan geen AI weten.",
         do:
-          "<p>Kies voor elk geval <strong>zelf doen</strong>, <strong>AI laten helpen en controleren</strong> of <strong>eerst een bevestigde bron zoeken</strong>. Bedenk telkens één reden. Je krijgt pas feedback nadat je een reden hebt geschreven.</p>" +
-          '<div class="table-wrap"><table>' +
-          "<tr><th>Taak</th><th>Probeer eerst dit</th></tr>" +
-          "<tr><td>Maak uit de lesnotities een samenvatting, takenlijst en agenda.</td><td>Bedenk welk deel AI kan versnellen en hoe jij het controleert.</td></tr>" +
-          "<tr><td>Zoek het lokaal van het feedbackoverleg.</td><td>Zoek ‘lokaal’ en lees de volledige zin.</td></tr>" +
-          "<tr><td>Zoek het moment van de definitieve presentatie.</td><td>Kijk of de lesnotitie die informatie geeft.</td></tr>" +
-          "</table></div>" +
-          fig(SVG_DECISION, "AI ordent en jij controleert; feiten uit de bron zoek je zelf of in een bevestigde bron."),
+          opdracht([
+            "Lees <code>lesnotities.md</code> één keer helemaal.",
+            "Beantwoord hieronder bij het controlepunt de drie vragen: zelf doen, AI met controle, of eerst een andere bron zoeken?"
+          ]) +
+          uitleg("Zo kies je", fig(SVG_DECISION, "AI ordent en jij controleert; feiten uit de bron zoek je zelf of in een bevestigde bron.")),
         success:
-          "AI kan een eerste ordening voorstellen. B204 vind je sneller rechtstreeks in de bron. Voor de definitieve presentatie heb je een bevestigde planning nodig. Noteer voorlopig dat die gegevens ontbreken.",
+          "De indeling is AI-werk met controle. B204 vind je sneller zelf met Ctrl+F. De presentatie staat nergens in de notitie.",
         xp: 10,
         badge: { id: "ch1-ai-keuze", label: "AI-keuzes gemaakt", icon: "🧭" },
         items: [
           {
-            type: "choiceReason",
-            q: "Maak uit de lesnotities een samenvatting, takenlijst en agenda.",
+            type: "single",
+            q: "Maak uit de notitie een samenvatting, takenlijst en agenda.",
             options: ["Zelf doen", "AI laten helpen en controleren", "Eerst een bevestigde bron zoeken"],
-            correct: [1],
-            reasonLabel: "Waarom?",
-            ok: "AI kan een eerste ordening voorstellen; jij controleert het resultaat daarna tegen de bron.",
-            no: "Denk aan wat AI hier kan versnellen en hoe jij het controleert. Een eerste ordening maken is typisch AI-werk met jouw controle."
+            correct: 1,
+            ok: "Juist. AI maakt de eerste ordening, jij controleert ze tegen de bron.",
+            no: "Nog niet. Ordenen is typisch AI-werk, zolang jij het resultaat nakijkt."
           },
           {
-            type: "choiceReason",
+            type: "single",
             q: "Zoek het lokaal van het feedbackoverleg.",
             options: ["Zelf doen", "AI laten helpen en controleren", "Eerst een bevestigde bron zoeken"],
-            correct: [0, 2],
-            reasonLabel: "Waarom?",
-            ok: "Juist. B204 vind je sneller rechtstreeks in de bron; je hoeft hier geen AI voor te vragen.",
-            no: "Nog niet. Dit staat letterlijk in de lesnotitie. Je vindt het sneller door zelf in de bron te zoeken of een bevestigde bron te raadplegen."
+            correct: 0,
+            ok: "Juist. Ctrl+F op «lokaal» en je hebt B204 in twee seconden.",
+            no: "Nog niet. Het lokaal staat letterlijk in de notitie. Dat vind je sneller zelf."
           },
           {
-            type: "choiceReason",
+            type: "single",
             q: "Zoek het moment van de definitieve presentatie.",
             options: ["Zelf doen", "AI laten helpen en controleren", "Eerst een bevestigde bron zoeken"],
-            correct: [2],
-            reasonLabel: "Waarom?",
-            ok: "Juist. De lesnotitie geeft die informatie niet. Je hebt een bevestigde planning nodig.",
-            no: "Nog niet. De lesnotitie vermeldt dit moment niet. Je hebt een bevestigde bron nodig; AI mag dit niet verzinnen."
+            correct: 2,
+            ok: "Juist. De notitie zegt er niets over. Een AI zou het moeten verzinnen.",
+            no: "Nog niet. Zoek in de notitie: staat de presentatie erin? Wat niet in de bron staat, kan AI niet weten."
           }
         ]
       },
       {
-        title: "Kies wat je deelt en probeer een vage opdracht",
-        learn:
-          "Zodra je tekst naar een chatdienst verstuurt, kan de dienst die verwerken. Gebruik alleen de fictieve tekst uit <code>lesnotities.md</code>. De rest van je vault en je echte studiegegevens zijn hier overbodig.",
+        title: "Probeer een vage opdracht",
+        learn: "Je ziet wat er gebeurt als je de chat laat raden wat je wil.",
         requiresRoute: true,
         do: function (route) {
-          var instr;
+          var body;
           if (!route) {
-            instr = '<p class="field-help">Kies eerst je route hierboven. De instructies hieronder passen zich aan je keuze aan.</p>';
+            body = '<p class="field-help">Kies eerst hierboven of je met een chatdienst of met de oefenroute werkt.</p>';
           } else if (route === "chat") {
-            instr =
-              "<ol>" +
-              "<li>Open een <strong>nieuw gesprek</strong> in de toegelaten chatdienst.</li>" +
-              "<li>Typ de opdracht hieronder en plak daaronder de fictieve lesnotitie. Verstuur het geheel.</li>" +
-              "<li>Bewaar één zin of eigenschap uit het antwoord voor de vergelijking. Laat het antwoord openstaan of noteer het lokaal.</li>" +
-              "</ol>";
+            body = opdracht([
+              "Open een <strong>nieuw gesprek</strong> in de toegelaten chatdienst.",
+              "Typ deze opdracht:" + cb(PROMPT_VAGUE),
+              "Plak eronder de volledige tekst van <code>lesnotities.md</code> en verstuur.",
+              "Laat het antwoord openstaan. Je hebt het in stap 4 nodig."
+            ]);
           } else {
-            instr =
-              "<p>Je werkt zonder chatdienst. Lees antwoord A hieronder. Je verstuurt niets.</p>" +
-              '<details class="solution"><summary>Antwoord A · Vage vraag</summary><p>' +
-              ANSWER_A +
-              "</p></details>" +
-              "<p>Bewaar één zin of eigenschap uit antwoord A voor de vergelijking.</p>";
+            body = opdracht([
+              "Lees antwoord A hieronder. Dat is wat een chat antwoordt op «" + PROMPT_VAGUE + "».",
+              "Beantwoord de vraag bij het controlepunt."
+            ]) + '<blockquote>' + ANSWER_A + "</blockquote>";
           }
-          return (
-            "<p>Gebruik in een <strong>door je opleiding toegelaten chatdienst</strong> alleen de fictieve tekst uit <code>lesnotities.md</code>. Zodra je de tekst verzendt, kan de dienst die verwerken. De rest van je vault en je echte studiegegevens zijn voor deze opdracht overbodig.</p>" +
-            '<div id="routeSlot"></div>' +
-            fig(SVG_ROUTES, "Beide routes leiden naar dezelfde leerdoelen en dezelfde vijf eindbestanden.") +
-            "<p>Voorspel eerst welke vorm het antwoord zal krijgen. Verwacht je een lijst, een alinea of aparte bestanden?</p>" +
-            "<p>Typ deze opdracht:</p>" +
-            cb(PROMPT_VAGUE) +
-            instr
-          );
+          return '<div id="routeSlot"></div>' + body +
+            uitleg("Waarom alleen fictieve tekst?", "<p>Wat je verstuurt, kan de dienst verwerken. Plak daarom alleen de fictieve notitie, nooit je echte vault of studiegegevens.</p>" +
+              fig(SVG_ROUTES, "Beide routes leiden naar dezelfde bestanden."));
         },
         success:
-          "Je kunt aanwijzen wat de vraag openlaat. Ook als het antwoord toevallig taken noemt, vraagt de prompt nergens om drie aparte bestanden, een afvinklijst of een agenda.",
+          "Je krijgt een nette alinea, maar geen takenlijst en geen agenda. De chat moest zelf raden voor wie het is en welke vorm je wil.",
         xp: 10,
         badge: { id: "ch1-vage-prompt", label: "Eerste prompt geprobeerd", icon: "💬" },
         items: [
           {
             type: "single",
-            q: "Welke vorm verwacht je van «Vat deze les samen.»?",
+            q: "Kun je met dit antwoord je week plannen?",
             options: [
-              "Eén doorlopende alinea of korte samenvatting",
-              "Drie aparte bestanden met taken en agenda",
-              "Een afvinklijst met deadlines"
+              "Niet echt: geen afvinklijst, geen agenda, deadlines zitten in de tekst verstopt.",
+              "Ja, alles staat er netjes in.",
+              "Ja, als ik het antwoord nog een keer laat samenvatten."
             ],
             correct: 0,
-            ok: "Juist. Een vage vraag levert meestal één blok tekst, geen drie bestanden.",
-            no: "Kijk naar wat de vraag letterlijk vraagt: alleen samenvatten. Drie bestanden of een afvinklijst vraagt ze niet."
-          },
-          {
-            type: "text",
-            q: "Noteer één zin of eigenschap uit het antwoord dat je wilt onthouden.",
-            placeholder: "Bijvoorbeeld: het antwoord is één alinea zonder taken of agenda.",
-            min: 5
-          },
-          {
-            type: "single",
-            q: "Wat laat de vage vraag open?",
-            options: [
-              "Ze vraagt niet om drie aparte bestanden, een afvinklijst of een agenda.",
-              "Ze noemt de bron niet.",
-              "Ze vraagt om een deadline."
-            ],
-            correct: 0,
-            ok: "Juist. Ook als het antwoord toevallig taken noemt, vraagt de prompt nergens om drie bestanden, een afvinklijst of een agenda.",
-            no: "Nog niet. De vraag vraagt alleen om samen te vatten. Drie bestanden, een afvinklijst of een agenda vraagt ze niet."
+            ok: "Juist. De vraag zei niet voor wie of in welke vorm. Dat los je in stap 4 op.",
+            no: "Kijk nog eens: vind je een lijst om af te vinken of een agenda? De vraag vroeg er niet om."
           }
         ]
       },
       {
-        title: "Schrijf een precieze opdracht",
-        learn:
-          "Een <strong>prompt</strong> is de opdracht die je aan de assistent geeft. De <strong>context</strong> is wat de assistent mag gebruiken. <strong>Acceptatiecriteria</strong> zijn eigenschappen die jij achteraf kunt controleren, zoals één afvinkitem per expliciete taak.",
+        title: "Bouw een precieze opdracht",
+        learn: "Een goede prompt zegt voor wie, op basis van welke bron, in welke vorm, en waaraan jij het resultaat controleert.",
         do: function (route) {
+          var steps = route === "offline"
+            ? [
+                "Beantwoord eerst de twee voorspelvragen bij het controlepunt: hoeveel taken en afspraken staan er in de notitie?",
+                "Lees antwoord B hieronder. Dat is wat een chat antwoordt op de prompt.",
+                "Tel in antwoord B de taken en afspraken. Klopte je voorspelling?"
+              ]
+            : [
+                "Beantwoord eerst de twee voorspelvragen bij het controlepunt: hoeveel taken en afspraken staan er in de notitie?",
+                "Open een <strong>nieuw gesprek</strong>.",
+                "Kopieer de prompt hieronder. Vervang <code>[Plak hier ...]</code> door de volledige tekst van <code>lesnotities.md</code>. Verstuur.",
+                "Kreeg je geen drie aparte blokken? Vraag dan: «Herschrijf alleen <code>To-do.md</code> met één afvinkitem per taak.»"
+              ];
           return (
-            "<p>Een prompt bestaat uit een paar vaste onderdelen. Herken ze in de prompt hieronder.</p>" +
-            '<div class="table-wrap"><table>' +
-            "<tr><th>Onderdeel</th><th>Wat leg je voor deze opdracht vast?</th></tr>" +
-            "<tr><td>Doel</td><td>Weten wat je moet onthouden, doen en inplannen</td></tr>" +
-            "<tr><td>Publiek</td><td>Een eerstejaars die de les heeft gemist</td></tr>" +
-            "<tr><td>Context</td><td>Dezelfde fictieve lesnotitie</td></tr>" +
-            "<tr><td>Formaat</td><td>Drie tekstblokken in Markdown</td></tr>" +
-            "<tr><td>Acceptatiecriteria</td><td>Eén blok per bestand, alleen bevestigde informatie, samen te toetsen aan de bron</td></tr>" +
-            "</table></div>" +
-            fig(SVG_PROMPT, "Vijf onderdelen die je in de precieze opdracht vastlegt.") +
-            "<p>Kopieer deze prompt en vervang de tekst tussen vierkante haken door de volledige fictieve notitie. Voorspel hoeveel taken en agenda-afspraken de bron volgens jou bevat.</p>" +
-            cb(PROMPT_PRECISE) +
-            "<p>" +
-            (route === "chat"
-              ? "Voer de prompt nu uit in een <strong>nieuw gesprek</strong> in dezelfde dienst. Plak onder <code>BEGIN BRON</code> de volledige tekst van <code>lesnotities.md</code>."
-              : "Je werkt zonder chatdienst. Lees antwoord B hieronder. Je verstuurt niets.") +
-            "</p>" +
-            '<details class="solution"><summary>Antwoord B · Uitgewerkte opdracht</summary>' +
-            "<p>Kopieer per bestand de inhoud van het bijbehorende blok. De labels en codeblokmarkeringen horen niet in de vaultbestanden. In minstens één blok zit een bewering die je eerst moet nakijken.</p>" +
-            "<h3>samenvatting.md</h3>" + cb(ANSWER_B_SAMENVATTING) +
-            "<h3>To-do.md</h3>" + cb(ANSWER_B_TODO) +
-            "<h3>agenda.md</h3>" + cb(ANSWER_B_AGENDA) +
-            "</details>"
+            opdracht(steps) +
+            "<h3>De prompt</h3>" + cb(PROMPT_PRECISE) +
+            (route === "offline" ? uitleg : hulp)("Antwoord B · uitvoer van deze prompt" + (route === "offline" ? "" : " (als je chat niet lukt)"),
+              "<p>Kopieer per bestand de inhoud van het blok. Let op: er zit een fout in die je in stap 5 zoekt.</p>" +
+              "<h3>samenvatting.md</h3>" + cb(ANSWER_B_SAMENVATTING) +
+              "<h3>To-do.md</h3>" + cb(ANSWER_B_TODO) +
+              "<h3>agenda.md</h3>" + cb(ANSWER_B_AGENDA)) +
+            uitleg("Waarom werkt deze prompt beter?",
+              "<p>De regels achteraan heten <strong>acceptatiecriteria</strong>: eigenschappen die je achteraf kunt nakijken, zoals «precies één afvinkitem per taak».</p>" +
+              fig(SVG_PROMPT, "Vijf onderdelen die je in de precieze opdracht vastlegt.") +
+              fig(SVG_COMPARE, "De vage opdracht levert één blok; de precieze opdracht levert drie aparte bestanden."))
           );
         },
         success:
-          "Je kunt in je tweede opdracht de regels aanwijzen die het publiek, de bron en het gewenste eindresultaat vastleggen.",
+          "Je hebt drie aparte blokken: <code>samenvatting.md</code>, <code>To-do.md</code> en <code>agenda.md</code>. Gaf je live chat dat niet, werk dan verder met antwoord B.",
         xp: 10,
         badge: { id: "ch1-precieze-prompt", label: "Precieze prompt", icon: "🎯" },
         items: [
           {
-            type: "single",
-            q: "Welke regel legt het publiek vast?",
-            options: [
-              "Help een afwezige eerstejaars om uit de lesnotities te halen wat die moet onthouden, doen en inplannen.",
-              "Gebruik alleen de bron hieronder.",
-              "Geef drie aparte Markdown-blokken met telkens de bestandsnaam erboven."
-            ],
-            correct: 0,
-            ok: "Juist. «een afwezige eerstejaars» is het publiek.",
-            no: "Nog niet. Zoek de regel die zegt voor wie het antwoord bedoeld is."
-          },
-          {
-            type: "single",
-            q: "Welke regel legt de context vast?",
-            options: [
-              "Gebruik alleen de bron hieronder.",
-              "Help een afwezige eerstejaars om uit de lesnotities te halen wat die moet onthouden, doen en inplannen.",
-              "Voeg in elk blok [Lesnotities](lesnotities.md) toe."
-            ],
-            correct: 0,
-            ok: "Juist. De context is de bron die de assistent mag gebruiken.",
-            no: "Nog niet. Zoek de regel over welke bron de assistent mag gebruiken."
-          },
-          {
-            type: "single",
-            q: "Welke regel legt het formaat vast?",
-            options: [
-              "Geef drie aparte Markdown-blokken met telkens de bestandsnaam erboven.",
-              "Vul ontbrekende datums, uren of lokalen nooit zelf in.",
-              "Help een afwezige eerstejaars om uit de lesnotities te halen wat die moet onthouden, doen en inplannen."
-            ],
-            correct: 0,
-            ok: "Juist. Drie Markdown-blokken met bestandsnaam is het gevraagde formaat.",
-            no: "Nog niet. Zoek de regel die zegt in welke vorm je het antwoord wilt."
-          },
-          {
-            type: "single",
-            q: "Wat is het doel van deze opdracht?",
-            options: [
-              "Weten wat je moet onthouden, doen en inplannen",
-              "Een presentatie leren maken",
-              "Een chatdienst leren kiezen"
-            ],
-            correct: 0,
-            ok: "Juist. Dat doel staat in de eerste regel en in de tabel.",
-            no: "Nog niet. Kijk naar de eerste regel van de prompt en naar de rij «Doel»."
-          },
-          {
-            type: "single",
-            q: "Welke regel zegt hoe het antwoord met ontbrekende gegevens moet omgaan?",
-            options: [
-              "Vul ontbrekende datums, uren of lokalen nooit zelf in.",
-              "Voeg in elk blok [Lesnotities](lesnotities.md) toe.",
-              "Gebruik alleen de bron hieronder."
-            ],
-            correct: 0,
-            ok: "Juist. Die regel is een acceptatiecriterium voor onzekerheid.",
-            no: "Nog niet. Zoek de regel over datums, uren of lokalen."
-          },
-          {
             type: "number",
-            q: "Hoeveel expliciete taken bevat de bron volgens jou?",
+            q: "Voorspel: hoeveel taken staan er in de notitie?",
             answer: 3,
-            ok: "Goed voorspeld: de bron bevat drie taken.",
-            no: "Kijk nog eens naar de lijst «Wat je moet doen». Tel de genummerde taken."
+            ok: "Klopt: drie taken. Kijk of je antwoord er ook precies drie heeft.",
+            no: "Kijk nog eens naar «Wat je moet doen» en tel de genummerde regels."
           },
           {
             type: "number",
-            q: "Hoeveel bevestigde agenda-afspraken bevat de bron volgens jou?",
+            q: "En hoeveel afspraken met een datum en tijd?",
             answer: 1,
-            ok: "Goed: één bevestigde afspraak, het feedbackoverleg.",
-            no: "Kijk naar de sectie «Afspraak». Er staat één moment in."
+            ok: "Klopt: één, het feedbackoverleg. Heeft je antwoord er meer? Dan weet je al waar je in stap 5 moet zoeken.",
+            no: "Kijk naar de sectie «Afspraak». Hoeveel momenten krijgen daar een datum en uur?"
           },
           {
             type: "selfcheck",
-            text: "Ik heb de prompt uitgevoerd in een nieuw gesprek of antwoord B gelezen."
+            text: "Ik heb drie aparte blokken (uit mijn chat of uit antwoord B)."
           }
         ]
       },
       {
-        title: "Vergelijk en verbeter de antwoorden",
-        learn:
-          "Je vergelijkt de twee antwoorden op vorm, feiten en onzekerheid. Een verschil is pas bruikbaar als je het aan een regel uit de tweede prompt kunt koppelen.",
+        title: "Vind de fout",
+        learn: "De lastigste AI-fouten zien er echt uit: een bestaand lokaal, een plausibel uur, maar bij de verkeerde afspraak.",
         do:
-          "<ol>" +
-          "<li>Zet de antwoorden naast elkaar. Controleer bij beide of je een samenvatting krijgt, de taken kunt afvinken, de afspraken herkent en kunt zien welke informatie ontbreekt.</li>" +
-          "<li>Kies één concreet verschil dat je kunt verklaren met een regel uit de tweede prompt. Zijn de antwoorden vergelijkbaar, benoem dan één eigenschap die de precieze opdracht expliciet vastlegt.</li>" +
-          "<li>Verbeter één concreet punt. Als de chat de taken bijvoorbeeld in een alinea zet, vraag dan «Herschrijf uitsluitend <code>To-do.md</code> met één afvinkitem per expliciete taak. Zet de bevestigde deadlines bij de bijbehorende taak.» Je kunt een kleine fout ook zelf corrigeren.</li>" +
-          "</ol>" +
-          '<div class="block note"><h3>Hervatpunt</h3><p>Heb je een pauze genomen of is je live antwoord onbruikbaar? Gebruik dan antwoord B om verder te werken. Houd <code>lesnotities.md</code> ernaast.</p></div>' +
-          fig(SVG_COMPARE, "De vage opdracht levert één blok; de precieze opdracht levert drie aparte bestanden."),
+          opdracht([
+            "Bekijk de agenda uit antwoord B hieronder. Eén rij wordt <strong>niet</strong> bevestigd door de notitie.",
+            "Zoek per rij in <code>lesnotities.md</code> (met <strong>Ctrl+F</strong>) of die datum, dat uur en die plaats <strong>bij deze afspraak</strong> staan.",
+            "Kies bij het controlepunt de foute rij.",
+            "Schrap die rij in je agenda en schrijf eronder: «Datum, tijd en plaats van de definitieve presentatie staan niet in de lesnotities.»",
+            "Kijk of de derde taak in je <code>To-do.md</code> «deadline niet vermeld» heeft."
+          ]) +
+          "<h3>Agenda uit antwoord B</h3>" + cb(ANSWER_B_AGENDA) +
+          hulp("Oplossing in een schema (eerst zelf proberen)", fig(SVG_TIMELINE, "Twee bevestigde deadlines, één bevestigd overleg en één onbevestigde presentatie.")),
         success:
-          "Je hebt een antwoord of oefenuitvoer met drie afzonderlijke blokken. Als je live antwoord die niet geeft, gebruik dan B om verder te werken.",
+          "Je kunt de zin aanwijzen die B204 aan het feedbackoverleg koppelt, en je agenda bevat alleen die ene afspraak.",
         xp: 10,
-        badge: { id: "ch1-vergelijker", label: "Antwoorden vergeleken", icon: "🔍" },
+        badge: { id: "ch1-broncontrole", label: "Fout gevonden", icon: "✅" },
         items: [
           {
             type: "single",
-            q: "Welk verschil tussen antwoord A en B komt door een regel uit de tweede prompt?",
-            options: [
-              "B geeft drie aparte blokken met een bestandsnaam, omdat de prompt drie Markdown-blokken vraagt.",
-              "B is langer, omdat de prompt om meer woorden vraagt.",
-              "B noemt B204, omdat de prompt een lokaal vraagt."
-            ],
-            correct: 0,
-            ok: "Juist. De prompt vraagt letterlijk om drie aparte Markdown-blokken met de bestandsnaam erboven.",
-            no: "Nog niet. Zoek in de prompt de regel over drie blokken en bestandsnamen."
-          },
-          {
-            type: "text",
-            q: "Beschrijf kort welk concreet punt je hebt verbeterd.",
-            placeholder: "Bijvoorbeeld: ik zette de taken in een afvinklijst met de deadlines bij de juiste taak.",
-            min: 5
-          },
-          {
-            type: "selfcheck",
-            text: "Ik heb één concreet punt verbeterd (of de verbetering uit de prompt toegepast)."
-          }
-        ]
-      },
-      {
-        title: "Controleer de inhoud tegen de bron",
-        learn:
-          "<strong>Verificatie</strong> betekent hier dat je een conclusie koppelt aan de bronzin die ze ondersteunt. Een bestaand lokaal of tijdstip kan bij de verkeerde afspraak belanden.",
-        do:
-          "<ol>" +
-          "<li>Lees de agenda uit antwoord B hieronder, ook als je live antwoord correct is. Daar staat een definitieve presentatie op vrijdag 11 december 2026 om 16.00 uur in B204. Zoek in de lesnotitie bewijs voor die datum, dat uur en die plaats <strong>bij deze gebeurtenis</strong>.</li>" +
-          "<li>Kopieer de agenda uit B naar een kladbestand of kladvenster en verwijder daar de onjuiste rij. Verwijder ook eventuele onbevestigde afspraken in je live uitkomst. Noteer in de agenda die je straks bewaart onder de tabel dat datum, tijd en plaats van de definitieve presentatie niet in de lesnotities staan. Voeg die zin ook toe als de tabel al correct was.</li>" +
-          "<li>Controleer alle drie de blokken met de tabel. Behoud in de derde taak de volgorde «na het overleg» en noteer «deadline niet vermeld». Een volgorde geeft hier geen uiterste datum.</li>" +
-          "</ol>" +
-          "<h3>Agenda uit antwoord B</h3>" +
-          cb(ANSWER_B_AGENDA) +
-          fig(SVG_TIMELINE, "Twee bevestigde deadlines, één bevestigd overleg en één onbevestigde presentatie."),
-        success:
-          "Je kunt drie taken, één bevestigde afspraak en één open punt aanwijzen. Je kunt in eigen woorden uitleggen waarom de bron B204 bevestigt voor het overleg.",
-        xp: 10,
-        badge: { id: "ch1-broncontrole", label: "Bron gecontroleerd", icon: "✅" },
-        items: [
-          {
-            type: "single",
-            q: "Welke rij in de agenda uit antwoord B is onbevestigd?",
+            q: "Welke rij stuurt je groep naar een lege zaal?",
             options: [
               "Vrijdag 11 december 2026 · 16.00 uur · Definitieve presentatie · B204",
               "Woensdag 9 december 2026 · 14.00–14.30 uur · Feedbackoverleg · B204"
             ],
             correct: 0,
-            ok: "Juist. De lesnotities noemen geen datum, tijd of lokaal voor de definitieve presentatie.",
-            no: "Nog niet. Vergelijk elke rij met de lesnotitie. Welke gebeurtenis krijgt daar geen datum of tijd?"
-          },
-          {
-            type: "single",
-            q: "Waar hoort B204 volgens de lesnotitie bij?",
-            options: ["Bij het feedbackoverleg", "Bij de definitieve presentatie", "Bij de inleverdeadline van taak 1"],
-            correct: 0,
-            ok: "Juist. B204 staat alleen bij het feedbackoverleg.",
-            no: "Nog niet. Zoek «B204» in de lesnotitie en lees de volledige zin."
-          },
-          {
-            type: "single",
-            q: "Wat is de deadline van taak 1?",
-            options: [
-              "Dinsdag 8 december 2026 om 18.00 uur",
-              "Woensdag 9 december 2026 om 12.00 uur",
-              "Deadline niet vermeld"
-            ],
-            correct: 0,
-            ok: "Juist. Die deadline staat bij taak 1.",
-            no: "Nog niet. Lees taak 1 in de lesnotitie en neem de datum en het uur over."
-          },
-          {
-            type: "single",
-            q: "Wat is de deadline van taak 2?",
-            options: [
-              "Dinsdag 8 december 2026 om 18.00 uur",
-              "Woensdag 9 december 2026 om 12.00 uur",
-              "Deadline niet vermeld"
-            ],
-            correct: 1,
-            ok: "Juist. Die deadline staat bij taak 2.",
-            no: "Nog niet. Lees taak 2 in de lesnotitie en neem de datum en het uur over."
-          },
-          {
-            type: "single",
-            q: "Wat geldt voor taak 3?",
-            options: [
-              "Ze gebeurt na het overleg en heeft geen opgegeven deadline.",
-              "Ze moet voor het overleg klaar zijn.",
-              "Ze heeft dezelfde deadline als taak 1."
-            ],
-            correct: 0,
-            ok: "Juist. «Na het overleg» is een volgorde, geen uiterste datum.",
-            no: "Nog niet. Lees taak 3: er staat een volgorde, maar geen datum of uur."
-          },
-          {
-            type: "single",
-            q: "Hoeveel bevestigde agenda-afspraken blijven er over?",
-            options: ["Eén: het feedbackoverleg", "Twee: overleg en presentatie", "Geen"],
-            correct: 0,
-            ok: "Juist. Alleen het feedbackoverleg is bevestigd.",
-            no: "Nog niet. Tel alleen de afspraken waarvoor de bron een datum of tijd geeft."
+            ok: "Gevonden. B204 staat in de notitie alleen bij het feedbackoverleg. Over de presentatie zegt de bron niets: datum, uur en lokaal zijn verzonnen.",
+            no: "Nog niet. Zoek «B204» in de notitie. Bij welke afspraak staat het?"
           },
           {
             type: "selfcheck",
-            text: "Ik heb de onbevestigde presentatierij verwijderd en onder de tabel genoteerd dat datum, tijd en plaats van de presentatie niet in de lesnotities staan."
+            text: "Ik heb de presentatierij geschrapt en onder de tabel genoteerd dat die gegevens ontbreken."
           }
-        ],
-        solution:
-          '<div class="table-wrap"><table>' +
-          "<tr><th>Onderdeel</th><th>Verwachte uitkomst na controle</th></tr>" +
-          "<tr><td>Samenvatting</td><td>Rolverdeling, feedbackronde en versieafspraak komen terug. De groep kiest tijdens het overleg welke feedback ze verwerkt.</td></tr>" +
-          "<tr><td>Taak 1</td><td>Plaats je eigen voorstel voor één dia in het gedeelde groepsdocument, uiterlijk dinsdag 8 december 2026 om 18.00 uur.</td></tr>" +
-          "<tr><td>Taak 2</td><td>Lees de feedback op je eigen voorstel, uiterlijk woensdag 9 december 2026 om 12.00 uur.</td></tr>" +
-          "<tr><td>Taak 3</td><td>Verwerk na het overleg de gekozen feedback in de presentatie. De deadline is niet vermeld.</td></tr>" +
-          "<tr><td>Agenda</td><td>Eén afspraak: feedbackoverleg op woensdag 9 december 2026 van 14.00 tot 14.30 uur in B204. De gegevens van de presentatie staan apart als onbevestigd.</td></tr>" +
-          "</table></div>"
-      },
-      {
-        title: "Sla de bestanden op en test de links",
-        learn:
-          "Je bewaart de drie gecontroleerde blokken als aparte Markdown-bestanden naast de ongewijzigde lesnotitie. Elk bestand linkt terug naar de bron.",
-        do:
-          "<ol>" +
-          "<li>Maak in Obsidian een nieuwe notitie met <strong>Ctrl+N</strong> of op macOS <strong>Cmd+N</strong>. Typ <code>samenvatting</code> en bevestig met <strong>Enter</strong>. In een gewone teksteditor maak je een leeg bestand en bewaar je het als <code>samenvatting.md</code> naast <code>lesnotities.md</code>. Gebruik platte tekst als je editor kan kiezen tussen platte en opgemaakte tekst.</li>" +
-          "<li>Plak het gecontroleerde tekstblok. Kopieer enkel wat tussen de buitenste regels met drie backticks staat als de chat een volledig Markdown-blok toont. Doe hetzelfde voor <code>To-do.md</code> en <code>agenda.md</code>. Gebruik voor de agenda de gecontroleerde live uitkomst of, zonder chat, je verbeterde kopie van de agenda uit B. Typ in Obsidian opnieuw enkel de namen zonder extensie. Behoud de hoofdletter <strong>T</strong> in <code>To-do.md</code>.</li>" +
-          "<li>Controleer aan het eind van elk nieuw bestand de link <code>[Lesnotities](lesnotities.md)</code> en voeg hem toe waar die ontbreekt. Schakel naar de leesweergave met <strong>Ctrl+E</strong> of <strong>Cmd+E</strong> op macOS. Klik in elk bestand de link aan. In een gewone teksteditor controleer je of de naam tussen de haakjes overeenkomt met de naam van het bestand ernaast.</li>" +
-          "<li>Kijk in je bestandsbeheerder of de oorspronkelijke lesnotitie nog apart bestaat. Heropen de agenda en takenlijst. In Obsidian zie je een tabel en afvinkvakjes. Verschijnen de volledige notities als code, verwijder dan eventuele meegekopieerde buitenste backticks.</li>" +
-          "</ol>" +
-          '<p><a class="btn-download" href="downloads/referentieVault.zip" download>⬇ Download referentievault (vergelijken of hervatten)</a></p>' +
-          '<p class="field-help">Maak van de referentievault een aparte lokale kopie. Ze bevat al een voorbeeld van <code>procesbewijs.md</code>; vervang die inhoud bij stap 10 door je eigen bewijs.</p>' +
-          fig(SVG_LINKS, "De vier nieuwe bestanden verwijzen met dezelfde link naar de ongewijzigde bron."),
-        success:
-          "Je hebt de lesnotities, samenvatting, takenlijst en agenda in je map. De drie bronverwijzingen komen uit bij dezelfde ongewijzigde <code>lesnotities.md</code>.",
-        xp: 10,
-        badge: { id: "ch1-links", label: "Bestanden en links", icon: "🔗" },
-        items: [
-          { type: "selfcheck", text: "Ik heb samenvatting.md, To-do.md en agenda.md naast de ongewijzigde lesnotities.md opgeslagen." },
-          { type: "selfcheck", text: "In elk nieuw bestand staat de link [Lesnotities](lesnotities.md) en de link opent de juiste notitie." },
-          {
-            type: "single",
-            q: "Hoe herken je overbodige buitenste backticks?",
-            options: [
-              "De volledige notitie verschijnt als code, met ``` aan het begin en einde.",
-              "De titel staat in het vet.",
-              "De afvinkvakjes zijn aangevinkt."
-            ],
-            correct: 0,
-            ok: "Juist. Verwijder de buitenste backticks zodat de opmaak weer werkt.",
-            no: "Nog niet. Kijk of je ``` ziet staan rond de hele notitie."
-          },
-          { type: "selfcheck", text: "Ik heb de oorspronkelijke lesnotitie ongewijzigd gelaten." }
         ]
       },
       {
-        title: "Volg de gegevensstroom",
-        learn:
-          "De route is: lokale notitie → geplakte tekst → chatdienst → antwoord → lokale vault. Het punt waarop de tekst op afstand verwerkt kan worden, is het versturen.",
+        title: "Bewaar je bestanden en je prompt",
+        learn: "Je prompt in <code>prompt.md</code> is wat je meeneemt naar de volgende gemiste les.",
+        do:
+          opdracht([
+            "Druk in Obsidian op <strong>Ctrl+N</strong> (macOS: <strong>Cmd+N</strong>), typ <code>samenvatting</code> en druk op <strong>Enter</strong>. Plak het verbeterde blok, zonder de buitenste drie backticks.",
+            "Doe hetzelfde voor <code>To-do</code> (hoofdletter <strong>T</strong>) en <code>agenda</code>.",
+            "Druk op <strong>Ctrl+E</strong> (macOS: <strong>Cmd+E</strong>) en klik onderaan op <strong>Lesnotities</strong>. Je moet terugkomen bij de bron.",
+            "Maak een notitie <code>prompt</code> en plak de prompt uit stap 4, met de bijsturing die je in de chat nog moest vragen. Laat <code>[Plak hier ...]</code> staan."
+          ]) +
+          hulp("Hulp bij deze stap",
+            "<ul><li>In een teksteditor bewaar je elk bestand met <code>.md</code> naast <code>lesnotities.md</code>.</li>" +
+            "<li>Zie je de hele notitie als code? Dan plakte je de buitenste backticks mee.</li></ul>" +
+            '<p><a class="btn-download" href="downloads/referentieVault.zip" download>⬇ Referentievault (vergelijken of hervatten)</a></p>') +
+          fig(SVG_LINKS, "De drie resultaten linken naar dezelfde bron. prompt.md is herbruikbaar."),
+        success:
+          "Je map bevat <code>lesnotities.md</code>, <code>samenvatting.md</code>, <code>To-do.md</code>, <code>agenda.md</code> en <code>prompt.md</code>.",
+        xp: 10,
+        badge: { id: "ch1-links", label: "Bestanden en prompt bewaard", icon: "🔗" },
+        items: [
+          { type: "selfcheck", text: "De drie bestanden staan naast lesnotities.md en elke bronlink werkt." },
+          { type: "selfcheck", text: "Mijn prompt staat in prompt.md, klaar voor de volgende notitie." }
+        ]
+      },
+      {
+        title: "Kijk waar je tekst naartoe gaat",
+        learn: "Vanaf het versturen verwerkt de dienst je tekst op afstand. Hoelang ze die bewaart en of ze die hergebruikt, zijn twee aparte vragen.",
         do: function (route) {
           return (
-            "<p>Teken de route <code>lokale notitie → geplakte tekst → chatdienst → antwoord → lokale vault</code>. Wijs het punt aan waarop de tekst op afstand verwerkt kan worden.</p>" +
-            "<ol>" +
-            "<li>Zoek voor de gebruikte chatdienst uit wat die <strong>verwerkt</strong>, wat ze kan <strong>bewaren</strong> en of ze die gegevens <strong>hergebruikt</strong>, bijvoorbeeld voor modelverbetering. Noteer dienst, modus of accounttype, bron en raadpleegdatum. Neem geen persoonlijke accountgegevens op.</li>" +
-            "<li>" +
-            (route === "offline"
-              ? "Je gebruikt de oefenroute en hebt niets verzonden. Gebruik de fictieve beleidskaart hieronder om dezelfde drie vragen te beantwoorden."
-              : "Gebruik je de oefenroute, noteer dan dat je niets hebt verzonden en gebruik de fictieve beleidskaart hieronder.") +
-            "</li>" +
-            "<li>Noteer «onbevestigd» als de bron jouw situatie openlaat. Controleer bij andere opleidingsopdrachten vooraf welke hulp is toegestaan en hoe je die vermeldt.</li>" +
-            "</ol>" +
-            '<details class="solution"><summary>Fictieve beleidskaart</summary><p>' + POLICY + "</p></details>" +
-            fig(SVG_DATAFLOW, "De tekst verlaat je toestel bij het versturen. Daarna kan de dienst verwerken, bewaren en hergebruiken.") +
-            '<p class="field-help">Officiële naslag (optioneel): ' +
-            '<a href="https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt" target="_blank" rel="noopener">ChatGPT-gegevensinstellingen</a> · ' +
-            '<a href="https://help.openai.com/en/articles/8983778-chat-and-file-retention-in-chatgpt" target="_blank" rel="noopener">Chat- en bestandsbewaring</a>.</p>'
+            opdracht([
+              route === "offline"
+                ? "Lees de fictieve beleidskaart hieronder: hoelang bewaart de dienst je tekst, en gebruikt ze die om modellen te verbeteren?"
+                : 'Zoek voor jouw chatdienst op: hoelang bewaart ze je tekst, en gebruikt ze die om modellen te verbeteren? Voorbeeld: <a href="https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt" target="_blank" rel="noopener">ChatGPT-gegevensinstellingen</a> · <a href="https://help.openai.com/en/articles/8983778-chat-and-file-retention-in-chatgpt" target="_blank" rel="noopener">chat- en bestandsbewaring</a>.',
+              "Zet onderaan <code>prompt.md</code> deze regel en vul hem in:" + cb(PROMPT_FOOTER),
+              "Beantwoord de twee vragen bij het controlepunt."
+            ]) +
+            uitleg("Fictieve beleidskaart" + (route === "offline" ? "" : " (voor wie geen chat gebruikt)"), "<p>" + POLICY + "</p>") +
+            uitleg("Gegevensstroom en formaat",
+              fig(SVG_DATAFLOW, "De tekst verlaat je toestel bij het versturen. Daarna kan de dienst verwerken, bewaren en hergebruiken.") +
+              "<p>Markdown voor je vault, HTML voor een webpagina, Word voor een opgelegd sjabloon. Een extensie hernoemen verandert het formaat niet.</p>" +
+              fig(SVG_FORMATS, "Dezelfde versieafspraak in Markdown, HTML en Word."))
           );
         },
         success:
-          "Je kunt uitleggen waarom een instelling voor modelverbetering alleen nog niets zegt over hoelang gegevens worden bewaard.",
+          "<code>prompt.md</code> heeft onderaan een regel over je dienst en wat die met je tekst doet.",
         xp: 10,
-        badge: { id: "ch1-datastroom", label: "Datastroom gevolgd", icon: "🛰️" },
+        badge: { id: "ch1-datastroom", label: "Gegevens en formaat", icon: "🛰️" },
         items: [
           {
             type: "single",
-            q: "Waar kan de tekst op afstand verwerkt worden?",
+            q: "Een dienst zegt: «We gebruiken je gesprekken niet voor training.» Wat weet je dan over bewaring?",
             options: [
-              "Zodra je de tekst naar de chatdienst verstuurt.",
-              "Pas wanneer je het antwoord opslaat.",
-              "Nooit, want je typt lokaal."
+              "Niets. Hoelang je tekst bewaard blijft, is een aparte vraag.",
+              "Dat je tekst meteen gewist wordt.",
+              "Dat je tekst nooit je toestel verlaat."
             ],
             correct: 0,
-            ok: "Juist. Versturen is het moment waarop de tekst je toestel verlaat.",
-            no: "Nog niet. Kijk naar het moment waarop de tekst je lokale map verlaat."
+            ok: "Juist. Hergebruik en bewaring zijn twee verschillende vragen.",
+            no: "Nog niet. «Niet voor training» gaat over hergebruik. Over de bewaartermijn zegt het niets."
           },
           {
             type: "single",
-            q: "Wat zegt de fictieve beleidskaart over bewaring in de tijdelijke oefenmodus?",
+            q: "Je hernoemt agenda.md naar agenda.docx. Wat heb je nu?",
             options: [
-              "Maximaal zeven dagen, voor storingsonderzoek.",
-              "Onbeperkt, voor modelverbetering.",
-              "De kaart zegt daar niets over."
+              "Nog altijd een Markdown-bestand, met een misleidende naam.",
+              "Een Word-bestand.",
+              "Een HTML-bestand."
             ],
             correct: 0,
-            ok: "Juist. Zeven dagen, alleen voor storingsonderzoek.",
-            no: "Nog niet. Lees de beleidskaart en zoek de termijn en het doel."
-          },
-          {
-            type: "single",
-            q: "Gebruikt de dienst in de tijdelijke modus gegevens om modellen te verbeteren?",
-            options: ["Nee, in die modus niet.", "Ja, altijd.", "Alleen bij een betaald account."],
-            correct: 0,
-            ok: "Juist. In de tijdelijke modus staat modelverbetering uit.",
-            no: "Nog niet. Lees de zin over modelverbetering in de beleidskaart."
-          },
-          {
-            type: "single",
-            q: "Zegt een instelling voor modelverbetering iets over hoelang gegevens bewaard worden?",
-            options: [
-              "Nee, dat zijn twee verschillende vragen.",
-              "Ja, modelverbetering bepaalt de bewaartermijn.",
-              "Ja, maar alleen bij koppelingen."
-            ],
-            correct: 0,
-            ok: "Juist. Hergebruik en bewaring zijn aparte vragen met aparte antwoorden.",
-            no: "Nog niet. Modelverbetering gaat over hergebruik, niet over de bewaartermijn."
-          },
-          {
-            type: "text",
-            q: "Leg in eigen woorden uit waarom een instelling voor modelverbetering geen antwoord geeft op de vraag hoelang gegevens bewaard worden.",
-            placeholder: "Bijvoorbeeld: de instelling regelt of gegevens hergebruikt worden, niet hoe lang ze bewaard blijven.",
-            min: 15
-          },
-          {
-            type: "selfcheck",
-            text: "Ik heb dienst, accounttype of modus, bron en raadpleegdatum lokaal genoteerd (of: ik heb niets verzonden en de oefenroute gebruikt)."
+            ok: "Juist. De naam veranderde, het formaat niet.",
+            no: "Nog niet. Een extensie hernoemen verandert de inhoud niet."
           }
-        ]
-      },
-      {
-        title: "Kies een formaat",
-        learn:
-          "Dezelfde versieafspraak bewaar je anders per bestemming. Een extensie hernoemen verandert het bestandsformaat niet.",
-        do:
-          "<p>Neem uit de lesnotities de zin «Werk in één gedeeld groepsdocument.» Vergelijk hoe je dezelfde inhoud onder de kop «Versieafspraak» zou bewaren.</p>" +
-          '<div class="table-wrap"><table>' +
-          "<tr><th>Bestemming</th><th>Formaat en uitvoering</th></tr>" +
-          "<tr><td>Bewerken in de vault</td><td><strong>Markdown.</strong> Gebruik <code># Versieafspraak</code> en op de volgende regels een lege regel en <code>- Werk in één gedeeld groepsdocument.</code></td></tr>" +
-          "<tr><td>Publiceren op een webpagina</td><td><strong>HTML.</strong> Gebruik <code>&lt;h1&gt;Versieafspraak&lt;/h1&gt;</code> en een lijst met <code>&lt;ul&gt;&lt;li&gt;Werk in één gedeeld groepsdocument.&lt;/li&gt;&lt;/ul&gt;</code>.</td></tr>" +
-          "<tr><td>Opleveren in een opgelegd sjabloon</td><td><strong>Word.</strong> Gebruik in het <code>.docx</code>-sjabloon de stijl <strong>Kop 1</strong> en plaats de zin in een lijst.</td></tr>" +
-          "</table></div>" +
-          "<p>Voorspel voor iedere bestemming wat je na het opslaan opent om te controleren of de structuur klopt. Een extensie hernoemen verandert het bestandsformaat niet.</p>" +
-          fig(SVG_FORMATS, "Dezelfde versieafspraak in Markdown, HTML en Word."),
-        success:
-          "Je kiest Markdown voor de drie notities in je vault en je kunt uitleggen wanneer HTML of Word past bij een andere bestemming.",
-        xp: 10,
-        badge: { id: "ch1-formaat", label: "Formaat gekozen", icon: "🧩" },
-        items: [
-          {
-            type: "single",
-            q: "Welk formaat past bij bewerken in de vault?",
-            options: ["Markdown", "HTML", "Word"],
-            correct: 0,
-            ok: "Juist. Markdown blijft bewerkbaar in je vault.",
-            no: "Nog niet. Je wilt de notities in de vault verder bewerken."
-          },
-          {
-            type: "single",
-            q: "Welk formaat past bij publiceren op een webpagina?",
-            options: ["Markdown", "HTML", "Word"],
-            correct: 1,
-            ok: "Juist. HTML geeft de browser structuur.",
-            no: "Nog niet. Een browser leest opmaak via HTML."
-          },
-          {
-            type: "single",
-            q: "Welk formaat past bij een opgelegd sjabloon?",
-            options: ["Markdown", "HTML", "Word"],
-            correct: 2,
-            ok: "Juist. Een opgelegd .docx-sjabloon vraagt Word.",
-            no: "Nog niet. Een opgelegd sjabloon is meestal een .docx-bestand."
-          },
-          {
-            type: "single",
-            q: "Wat gebeurt er als je alleen de extensie hernoemt?",
-            options: [
-              "Het bestandsformaat verandert niet.",
-              "Het bestand wordt automatisch HTML.",
-              "De structuur wordt opnieuw opgebouwd."
-            ],
-            correct: 0,
-            ok: "Juist. De inhoud blijft hetzelfde formaat; alleen de naam verandert.",
-            no: "Nog niet. Denk aan het verschil tussen een naam en het echte formaat."
-          },
-          {
-            type: "text",
-            q: "Hoe controleer je na het opslaan of de structuur klopt?",
-            placeholder: "Bijvoorbeeld: ik open het bestand en controleer of de kop en de lijst correct worden weergegeven.",
-            min: 10
-          }
-        ]
-      },
-      {
-        title: "Bewaar je procesbewijs en rond af",
-        learn:
-          "In <code>procesbewijs.md</code> leg je vast welke keuzes en controles je zelf maakte. Zo kun je later uitleggen waarom je resultaat klopt.",
-        do:
-          "<p>Maak in dezelfde map <code>procesbewijs.md</code> of open het bestaande voorbeeld als je met een kopie van de referentievault verder werkt. Vul vier korte regels in:</p>" +
-          cb(PROCESBEWIJS_TEMPLATE) +
-          "<p>Een concreet controlebewijs is bijvoorbeeld «De bron noemt B204 alleen voor het feedbackoverleg. Ik verwijderde de presentatierij en liet de datum, tijd en plaats van de presentatie open.» Noteer wat jij in jouw versie werkelijk deed.</p>" +
-          '<div class="block success"><h3>Eindcontrole</h3><p>Open de map en wijs de vijf bestanden uit de begintabel aan. Kun je één bevestigde deadline, één taak zonder opgegeven deadline en één open agendadetail aanwijzen? Bewaar de map op dezelfde plaats. In Ch2 open je een kopie in VS Code of Zed en werk je verder met dezelfde tekstbestanden.</p></div>',
-        success:
-          "Je hebt <code>procesbewijs.md</code> lokaal ingevuld en de vijf eindbestanden gecontroleerd.",
-        xp: 10,
-        badge: { id: "ch1-procesbewijs", label: "Procesbewijs ingevuld", icon: "📝" },
-        items: [
-          { type: "selfcheck", text: "Ik heb procesbewijs.md in dezelfde map aangemaakt en de vier regels ingevuld." },
-          { type: "selfcheck", text: "Ik heb de vijf bestanden in mijn mini-vault gecontroleerd." }
         ]
       }
     ],
     bonus: {
-      title: "Baasuitdaging · De bron verslaat de twijfel",
-      intro: "Drie opdrachten scheiden wat de bron bevestigt van wat je brein zelf invult. Versla de baas en word Bronbewaker.",
+      title: "Bonus · Snelle ronde",
+      intro: "Drie zinnen uit een AI-antwoord over het labo. Bevestigt de labonotitie ze of niet? Open de notitie ernaast.",
       xp: 25,
       badge: { id: "ch1-baas", label: "Bronbewaker", icon: "🛡️" },
       items: [
         {
-          type: "order",
-          q: "Zet de werkwijze in de juiste volgorde.",
-          items: [
-            "Controleer de uitvoer tegen de bron",
-            "Bepaal doel en publiek",
-            "Bewaar de drie bestanden",
-            "Schrijf de precieze opdracht",
-            "Kies de bron"
-          ],
-          correct: [1, 4, 3, 0, 2],
-          hint: "Eerst bepaal je waarvoor je het antwoord nodig hebt. Daarna kies je de bron, schrijf je de opdracht en pas op het einde bewaar je.",
-          ok: "Juist. Je vertrekt van doel en bron en controleert pas daarna de uitvoer.",
-          no: "Nog niet. Denk aan de volgorde: doel bepalen, bron kiezen, opdracht schrijven, controleren, bewaren."
-        },
-        {
           type: "bucket",
-          q: "Verdeel deze gegevens: staan ze bevestigd in de bron of niet?",
+          q: "Bevestigt de labonotitie deze zinnen?",
           items: [
-            "Feedbackoverleg: woensdag 9 december 2026, 14.00–14.30 uur, B204",
-            "Definitieve presentatie: vrijdag 11 december 2026, 16.00 uur, B204",
-            "Taak 1: voorstel plaatsen, uiterlijk dinsdag 8 december 2026, 18.00 uur",
-            "Taak 3: gekozen feedback verwerken, deadline vrijdag 11 december"
+            "Labo 2 is op dinsdag 15 december 2026 in E1.07.",
+            "Het gastcollege is in E1.07.",
+            "Componenten bestel je uiterlijk maandag 14 december 2026 om 12.00 uur.",
+            "De vragen voor de gastspreker moeten woensdag 16 december klaar zijn."
           ],
           categories: ["Bevestigd in de bron", "Niet bevestigd"],
           correct: [0, 1, 0, 1],
-          hint: "B204 staat alleen bij het feedbackoverleg. Voor de presentatie en de derde taak geeft de bron geen datum of deadline.",
-          ok: "Juist. Alleen het feedbackoverleg en de eerste taak hebben in de bron een bevestigde datum of deadline.",
-          no: "Nog niet. Controleer per rij de gebeurtenis én de bronzin. Een bestaand lokaal of uur maakt een andere bewering niet juist."
-        },
-        {
-          type: "single",
-          q: "Welk detail maakt de foutieve presentatierij in oefenuitvoer B onbetrouwbaar?",
-          options: [
-            "De presentatie krijgt een datum, tijd en lokaal die niet in de bron staan.",
-            "Het feedbackoverleg staat in B204.",
-            "De taak over feedback heeft een deadline van 12.00 uur."
-          ],
-          correct: 0,
-          hint: "Lees de bronzin bij de presentatie. Staat daar een datum, uur of lokaal?",
-          ok: "Juist. De presentatiegegevens zijn verzonnen; B204 hoort bij het feedbackoverleg.",
-          no: "Nog niet. De fout zit in de presentatierij: de bron bevestigt die datum, tijd en plaats niet."
+          hint: "E1.07 staat alleen bij labo 2. Bij de vragen voor de gastspreker staat geen datum.",
+          ok: "Juist. Dit zijn precies de twee valkuilen van antwoord C.",
+          no: "Nog niet. Zoek elke datum en elk lokaal op in de notitie. Bij welke afspraak staat het?"
         }
       ]
     },
     final: {
-      title: "Eindcontrole",
+      title: "Uitdaging · een nieuwe notitie in een kwartier",
       body:
-        '<p class="lead">Open je map en wijs de vijf bestanden aan. Controleer daarna de feiten en de open punten.</p>' +
-        fig(SVG_FINAL, "Vijf bestanden en drie dingen om aan te wijzen."),
+        '<p class="lead">Nu blijkt of je prompt werkt. Je krijgt de notitie van een gemist labo, met nieuwe valkuilen.</p>' +
+        opdracht([
+          "Zet een timer op 15 minuten.",
+          'Download <code>labo.zip</code> en pak de map <code>labo</code> uit in je <code>miniVault</code>.<p><a class="btn-download" href="downloads/labo.zip" download>⬇ Download labo.zip</a></p>',
+          "Open een nieuw gesprek. Plak je prompt uit <code>prompt.md</code>, met de labonotitie op de plaats van <code>[Plak hier ...]</code>. Verstuur.",
+          "Controleer elke datum, elk uur en elk lokaal tegen de labonotitie, zoals in stap 5.",
+          "Bewaar de drie verbeterde bestanden in de map <code>labo</code>.",
+          "Duid bij het controlepunt de fouten aan die je vond."
+        ], null, null) +
+        '<p class="field-help">Zonder chat (oefenroute): lees antwoord C hieronder in plaats van stap 3. Er zitten <strong>twee</strong> fouten in. Heb je notities van een echte les zonder persoonlijke gegevens? Gebruik die gerust, met een toegelaten dienst.</p>' +
+        uitleg("Antwoord C · voor wie geen chat gebruikt",
+          "<h3>To-do.md</h3>" + cb(ANSWER_C_TODO) +
+          "<h3>agenda.md</h3>" + cb(ANSWER_C_AGENDA)) +
+        fig(SVG_FINAL, "Je mini-vault en de uitdaging."),
       xp: 50,
-      badge: { id: "ch1-meester", label: "Mini-vault meester", icon: "🏆" },
+      badge: { id: "ch1-meester", label: "Prompt getest", icon: "🏆" },
       completionHtml:
-        "<p>Je mini-vault bevat vijf bestanden: <code>lesnotities.md</code>, <code>samenvatting.md</code>, <code>To-do.md</code>, <code>agenda.md</code> en <code>procesbewijs.md</code>.</p>" +
-        "<p>Bewaar de map op dezelfde plaats. In Ch2 open je een kopie van dezelfde bestanden in VS Code of Zed.</p>",
+        "<p>Je prompt werkte op een notitie die je nog nooit gezien had, en je ving de fouten. Dat is de vaardigheid: snel, en toch betrouwbaar.</p>" +
+        "<p>Bewaar de map op dezelfde plaats. In Ch2 open je ze in VS Code of Zed.</p>",
       items: [
         {
           type: "multi",
-          q: "Welke vijf bestanden horen in je mini-vault?",
-          options: ["lesnotities.md", "samenvatting.md", "To-do.md", "agenda.md", "procesbewijs.md", "presentatie.md"],
-          correct: [0, 1, 2, 3, 4],
-          ok: "Juist. Dat zijn de vijf bestanden.",
-          no: "Nog niet. Er hoort geen zesde bestand bij; kijk naar de begintabel."
-        },
-        {
-          type: "single",
-          q: "Welke deadline is bevestigd in de bron?",
+          q: "Welke twee fouten zitten in antwoord C?",
           options: [
-            "Dinsdag 8 december 2026 om 18.00 uur",
-            "Vrijdag 11 december 2026 om 16.00 uur",
-            "Donderdag 10 december 2026 om 9.00 uur"
+            "Het gastcollege staat in E1.07, maar dat lokaal hoort bij labo 2.",
+            "De vragen voor de gastspreker krijgen een deadline die niet in de notitie staat.",
+            "De deadline voor de componenten klopt niet.",
+            "Labo 2 staat op de verkeerde dag."
           ],
-          correct: 0,
-          ok: "Juist. Die deadline staat bij taak 1.",
-          no: "Nog niet. De presentatiedatum staat niet in de lesnotities."
-        },
-        {
-          type: "single",
-          q: "Welke taak heeft geen opgegeven deadline?",
-          options: [
-            "Verwerk na het overleg de gekozen feedback in de presentatie.",
-            "Plaats je eigen voorstel voor één dia in het gedeelde groepsdocument.",
-            "Lees de feedback op je eigen voorstel."
-          ],
-          correct: 0,
-          ok: "Juist. Taak 3 gebeurt na het overleg en heeft geen datum.",
-          no: "Nog niet. Kijk welke taak alleen een volgorde heeft, geen datum."
-        },
-        {
-          type: "single",
-          q: "Welk agendadetail blijft open?",
-          options: [
-            "Datum, tijd en plaats van de definitieve presentatie.",
-            "Het lokaal van het feedbackoverleg.",
-            "De datum van het feedbackoverleg."
-          ],
-          correct: 0,
-          ok: "Juist. Die gegevens staan niet in de lesnotities.",
-          no: "Nog niet. Het feedbackoverleg is volledig bevestigd; de presentatie niet."
+          correct: [0, 1],
+          ok: "Allebei gevonden. Het lokaal van het gastcollege wordt nog meegedeeld, en de vragen hebben geen deadline.",
+          no: "Nog niet. Leg elke datum en elk lokaal naast de notitie. Bij welke afspraak staat het echt?"
         },
         {
           type: "selfcheck",
-          text: "Ik bewaar de map op dezelfde plaats; in Ch2 open ik een kopie van dezelfde bestanden."
+          text: "Ik heb samenvatting.md, To-do.md en agenda.md voor het labo verbeterd en bewaard in labo/."
         }
       ]
     }
